@@ -1,0 +1,2816 @@
+                                                            Mirković-Vilonen polytopes and
+                                                           Khovanov-Lauda-Rouquier algebras
+                                                       Peter Tingley                                  Ben Webster
+                                            Department of Mathematics and Statistics,           Department of Mathematics,
+                                                   Loyola University Chicago                      University of Virginia
+                                                     ptingley @ luc.edu                         bwebster @ virginia.edu
+arXiv:1210.6921v5 [math.RT] 24 Jun 2015
+
+
+
+
+                                                      Dedicated to the memory of Andrei Zelevinsky (1953-2013).
+
+                                              Abstract. We describe how Mirković-Vilonen polytopes arise naturally from
+                                              the categorification of Lie algebras using Khovanov-Lauda-Rouquier alge-
+                                              bras. This gives an explicit description of the unique crystal isomorphism
+                                              between simple representations of KLR algebras and MV polytopes.
+                                                 MV polytopes, as defined from the geometry of the affine Grassmannian,
+                                              only make sense in finite type. Our construction on the other hand gives a
+                                              map from the infinity crystal to polytopes for all symmetrizable Kac-Moody
+                                              algebras. However, to make the map injective and have well-defined crystal
+                                              operators on the image, we must in general decorate the polytopes with some
+                                              extra information. We suggest that the resulting “KLR polytopes” are the
+                                              general-type analogues of MV polytopes.
+                                                 We give a combinatorial description of the resulting decorated polytopes in
+                                              all affine cases, and show that this recovers the affine MV polytopes recently
+                                              defined by Baumann, Kamnitzer and the first author in symmetric affine
+                                              types. We also briefly discuss the situation beyond affine type.
+
+                                                                               Contents
+                                          Introduction                                                                          2
+                                          Acknowledgements                                                                      5
+                                          1. Background                                                                         5
+                                          1.1. Crystals                                                                         5
+                                          1.2. Convex orders and charges                                                        7
+                                          1.3. Pseudo-Weyl polytopes                                                           13
+                                          1.4. Finite type MV polytopes                                                        14
+                                          1.5. Rank 2 affine MV polytopes                                                      15
+                                          1.6. Khovanov-Lauda-Rouquier algebras                                                18
+                                          1.7. Crystal structure on KLR modules                                                21
+                                          2. Cuspidal decompositions                                                           23
+                                          2.1. Cuspidal decompositions for charges                                             23
+                                          2.2. Cuspidal decompositions for general convex orders                               27
+                                          2.3. Saito reflections on KLR                                                        30
+                                          3. KLR polytopes and MV polytopes                                                    33
+                                          3.1. KLR polytopes                                                                   33
+
+                                                                                    1
+       Mirković-Vilonen polytopes and Khovanov-Lauda-Rouquier algebras
+
+  3.2. Face crystals                                                                     37
+  3.3. Affine face crystals                                                              41
+  3.4. Affine KLR polytopes                                                              46
+  3.5. Proof of Theorems B and C                                                         51
+  3.6. An example                                                                        53
+  3.7. Beyond affine type                                                                54
+  References                                                                             56
+
+
+
+                                      Introduction
+   Let g be a complex semi-simple Lie algebra. The crystal B(−∞) is a combinatorial
+object associated to the algebra U+ (g). This crystal has an axiomatic definition, but
+many explicit realizations of it have appeared in the literature, and for many purposes
+it suffices to work with these. Here we consider the relationship between two such
+realizations:
+   (1) the set B(−∞) is in canonical bijection with the set KLR of simple gradable
+       modules of Khovanov-Lauda-Rouquier (KLR) algebras, and
+   (2) the set B(−∞) is in canonical bijection the set MV of Mirković-Vilonen poly-
+       topes.
+  This certainly defines a bijection between KLR and MV, but does not describe it
+explicitly. One of our main results is a simple description of this bijection: There is a
+                                                        P
+KLR algebra R(ν) attached to each positive sum ν = ai αi of simple roots. For any
+two such ν1 , ν2, there is a natural inclusion R(ν1 ) ⊗ R(ν2 ) ֒→ R(ν1 + ν2 ). Define the
+character polytope PL of an R(ν)-module L to be the convex hull of the weights ν′
+such that Resνν′ ,ν−ν′ L , 0.
+
+Theorem A The map L → PL is the unique crystal isomorphism from KLR to MV.
+
+  We feel Theorem A is interesting in its own right, but perhaps more important is
+the fact that KLR naturally indexes B(−∞) for any symmetrizable Kac-Moody algebra.
+Thus, one can try to use the map above to define Mirković-Vilonen polytopes outside
+of finite type. However, there are pairs of non-isomorphic simples with the same
+polytopes; for g = bsl2 , in the notation of (3.6), this happens for L(2, 2) and L(2, 1, 1).
+Thus, the polytopes alone are not enough information to parametrize B(−∞).
+  As suggested by Dunlap [Dun10] and developed in [BKT14], this problem can be
+overcome by decorating the edges of PL with extra information. In the current setting,
+the most natural data to associate to an edge is a “semi-cuspidal” representation of
+a smaller KLR algebra (see Definition 2.3). In complete generality, there are many
+different semi-cuspidal representations that can decorate a given edge, and we do
+not know a fully combinatorial description of the resulting object.
+
+                                             2
+                               Peter Tingley and Ben Webster
+
+   For edges parallel to real roots it turns out that there is only one possible semi-
+cuspidal representation, and so it is safe to leave off the decoration. Thus, in finite
+type the decoration is redundant.
+   Next consider the case when g is affine of rank r + 1. Then the only non-real roots
+are multiples of δ, so the only edges of the polytope that must be decorated are those
+parallel to δ. The semi-cuspidal representations that can be associated to such an
+edge are naturally indexed by an r-tuple of partitions (see Corollary 3.45). In fact,
+we can reduce the amount of information even further: as in [BKT14], the (possibly
+degenerate) r-faces of PL parallel to δ are naturally indexed by the chamber coweights
+γ of an underlying finite type root system. Denote the face of PL corresponding to γ
+      γ
+by PL . We in fact decorate PL with just the data of a partition πγ for each chamber
+coweight γ (see Definition 3.46) in such a way that, for any edge E parallel to δ,
+                                                    X
+(0.1)                     E is a translate of            dγ |πγ |δ,
+                                                              γ
+                                                       γ : E⊂PL
+
+where dγ are scalars attached to the facet defined in Definition 3.35. The representa-
+                                                                                       γ
+tion attached to such an edge E is determined in a natural way by {πγ : E ⊂ PL }.
+   Define an affine pseudo-Weyl polytope1 to be a pair consisting of
+      • a polytope P in the root lattice of g with all edges parallel to roots, and
+      • a choice of partition πγ for each chamber coweight γ of the underlying finite
+        type root system which satisfies condition (0.1) for each edge parallel to δ.
+To each representation L of R we associate its affine MV polytope (see Definition
+3.48), which is a special decorated affine pseudo-Weyl polytope. Let PMV be the set
+of these decorated polytopes. We seek a combinatorial characterization of PMV . As
+in finite type, this can be done in terms of conditions on the 2-faces.
+   For every 2-face F of an affine pseudo-Weyl polytope, the roots parallel to F form
+a rank 2 sub-root system ∆F of either finite or affine type. If ∆F is of affine type,
+then F generally has two edges parallel to δ, which are of the form Eγ = F ∩ Pγ and
+Eγ′ = F ∩ Pγ′ for unique chamber coweights γ, γ′. One naive guess is that we would
+obtain a rank-2 pseudo-Weyl polytope by decorating these imaginary edges with πγ
+        ′
+and πγ , but this fails to satisfy (0.1), since Eγ and Eγ′ are too long. Instead, F is the
+                                         P                   
+                                                           ξ
+Minkowski sum of the line segment            ξ:F⊂P ξ d ξ |π  | δ with a decorated pseudo-Weyl
+                                                                                                  ′
+polytope F̃, obtained by shortening Eγ and Eγ′ and decorating them with πγ and πγ .
+We will show that:
+
+Theorem B For g an affine Lie algebra, the affine MV polytopes are precisely the
+decorated affine pseudo-Weyl polytopes where every 2-dimensional face F satisfies
+  1
+   In [BKT14], the analogous object is called a “decorated GGMS (Gelfand-Goresky-MacPherson-
+Serganova) polyotpe.” Since we work purely algebraicly without reference to the geometric structures
+studied in [GGMS87], we think it more appropriate to follow the usage of [Kam10, BK12], and use
+“pseudo-Weyl polytope.”
+
+                                                 3
+       Mirković-Vilonen polytopes and Khovanov-Lauda-Rouquier algebras
+
+     • If ∆F is a finite type root system, then F is an MV polytope for that root system
+       (i.e. it satisfies the tropical Plücker relations from [Kam10]).
+     • If ∆F is of affine type, then F̃ is an MV polytope for that rank 2 affine algebra
+       (either b sl2 or A(2)
+                         2
+                             ) as defined in [BDKT13].
+
+The description of rank 2 affine MV polytopes in [BDKT13] is combinatorial, so
+Theorem B gives a combinatorial characterization of KLR polytopes in all affine
+cases.
+  In [BKT14], analogues of MV polytopes were constructed in all symmetric affine
+types as decorated Harder-Narasimhan polytopes, and it was shown that these are
+characterized by their 2-faces. Thus Theorem B also allows us to understand the
+relationship between our decorated polytopes and those defined in [BKT14]:
+
+Theorem C Assume g is of affine type with symmetric Cartan matrix. Fix b ∈
+B(−∞) and let L be the corresponding element of KLR. The affine MV polytope PL
+and the decorated Harder-Narasimhan polytope HNb from [BKT14] have identical
+underlying polytopes. Furthermore, for each chamber coweight γ in the underlying
+finite type root system, the partition λγ decorating HNb as defined in [BKT14, Sections
+1.5 and 7.6] is the transpose of our πγ .
+
+   It is natural to ask for an intrinsic characterization of the polytopes PL in the gen-
+eral Kac-Moody case. We do not even have a conjecture for a true combinatorial
+characterization, since the polytopes are decorated with various semi-cuspidal rep-
+resentations, which at the moment are not well-understood. Some difficulties that
+come up outside of affine type are discussed in §3.7. However, our construction does
+still satisfy the most basic properties one would expect, as we now summarize (see
+Corollaries 3.10 and 3.11 for precise statements).
+
+Theorem D For g an arbitrary symmetrizable Kac-Moody algebra, the map from
+KLR to polytopes with edges labeled by semi-cuspidal representations is injective.
+Furthermore, for each convex order on roots, the elements of KLR are parameterized
+by the possible tuples of semi-cuspidal representations of smaller KLR algebras
+decorating the edges along a corresponding path through the polytope, generalizing
+the parameterization of crystals in finite type by Lusztig data.
+
+   As we were completing this paper, some independent work on similar problems
+appeared: McNamara [McNa] proved a version of Theorem D in finite type (amongst
+other theorems on the structure of these representations) and Kleshchev [Kle14] gave
+a generalization of this to affine type. While there was some overlap with the present
+paper, these other works are focused on a single convex order, rather than giving a
+description of how different orders interact as we do in Theorems A, B and C.
+
+
+                                           4
+                              Peter Tingley and Ben Webster
+
+                                   Acknowledgements
+  We thank Arun Ram for first suggesting this connection to us, Joel Kamnitzer and
+Dinakar Muthiah for many interesting discussions, Monica Vazirani for pointing
+out the example of §3.6, Scott Carnahan for directing us to a useful reference on
+Borcherds algebras [Car], and Hugh Thomas for pointing out a minor error in our
+discussion of convex orders for infinite root systems. P. T. was supported by NSF
+grants DMS-0902649, DMS-1162385 and DMS-1265555; B. W. was supported by the
+NSF under Grant DMS-1151473 and the NSA under Grant H98230-10-1-0199.
+
+                                      1. Background
+1.1. Crystals. Fix a symmetrizable Kac-Moody algebra g. Let Γ = (I, E) be its Dynkin
+diagram and U(g) its quantized universal enveloping algebra. Let {Ei , Fi : i ∈ I} be
+the Chevalley generators, and U+ (g) be the part of this algebra generated by the Ei .
+Let P be the weight lattice, {αi } the simple roots, {α∨i } the simple co-roots, and h·, ·i the
+pairing between weight space and coweight space.
+   We are interested in the crystal B(−∞) associated with U+ (g). This is a combina-
+torial object arising from the theory of crystal bases for the corresponding quantum
+group This section contains a brief explanation of the results we need, roughly fol-
+lowing [Kas95] and [HK02], to which we refer the reader for details. We start with
+a combinatorial notion of crystal that includes many examples which do not arise
+from representations, but which is easy to characterize.
+
+Definition 1.1 (see [Kas95, Section 7.2]) A combinatorial crystal is a set B along with
+functions wt : B → P (where P is the weight lattice), and, for each i ∈ I, εi , ϕi : B →
+Z ∪ {−∞} and ẽi , f˜i : B → B ⊔ {∅}, such that
+    (i) ϕi (b) = εi (b) + hwt(b), α∨i i.
+   (ii) ẽi increases ϕi by 1, decreases εi by 1 and increases wt by αi .
+  (iii) f˜i b = b′ if and only if ẽi b′ = b.
+  (iv) If ϕi (b) = −∞, then ẽi b = f˜i b = ∅.
+We often denote a combinatorial crystal simply by B, suppressing the other data.
+
+Definition 1.2 A lowest weight combinatorial crystal is a combinatorial crystal
+which has a distinguished element b− (the lowest weight element) such that
+    (i) The lowest weight element b− can be reached from any b ∈ B by applying a
+        sequence of f˜i for various i ∈ I.
+   (ii) For all b ∈ B and all i ∈ I, ϕi (b) = max{n : f˜in (b) , ∅}.
+
+  Notice that, for a lowest weight combinatorial crystal, the functions ϕi , εi and wt
+are determined by the f˜i and the weight wt(b− ) of just the lowest weight element.
+  The following notion is not common in the literature, but will be very convenient.
+
+                                              5
+        Mirković-Vilonen polytopes and Khovanov-Lauda-Rouquier algebras
+
+Definition 1.3 A bicrystal is a set B with two different crystal structures whose weight
+functions agree. We will always use the convention of placing a star superscript on
+all data for the second crystal structure, so ẽ∗i , f˜i∗ , ϕ∗i , etc. We say that an element of a
+bicrystal is lowest weight if it is killed by both fi and fi∗ for all i.
+
+     We will consider one very important example of a bicrystal: B(−∞) along with the
+usual crystal operators and Kashiwara’s ∗-crystal operators, which are the conjugates
+ẽ∗i = ∗ẽi ∗, f˜i∗ = ∗ f˜i ∗ of the usual operators by Kashiwara’s involution ∗ : B(−∞) → B(−∞)
+(see [Kas93, 2.1.1]). The involution ∗ is a crystal limit of a corresponding involution
+of the algebra U+ (g), but it also has a simple combinatorial definition in each of the
+models we consider.
+     The following is a rewording of [KS97, Proposition 3.2.3] designed to make the
+roles of the usual crystal operators and the ∗-crystal operators more symmetric:
+
+Proposition 1.4 Fix a bicrystal B. Assume (B, ẽi , f˜i ) and (B, ẽ∗i , f˜i∗ ) are both lowest
+weight combinatorial crystals with the same lowest weight element b− , where the
+other data is determined by setting wt(b− ) = 0. Assume further that, for all i , j ∈ I
+and all b ∈ B,
+     (i) ẽi (b), ẽ∗i (b) , 0.
+    (ii) ẽ∗i ẽ j (b) = ẽ j ẽ∗i (b),
+  (iii) For all b ∈ B, ϕi (b) + ϕ∗i (b) − hwt(b), α∨i i ≥ 0
+   (iv) If ϕi (b) + ϕ∗i (b) − hwt(b), α∨i i = 0 then ẽi (b) = ẽ∗i (b),
+    (v) If ϕi (b) + ϕ∗i (b) − hwt(b), α∨i i ≥ 1 then ϕ∗i (ẽi (b)) = ϕ∗i (b) and ϕi (e∗i (b)) = ϕi (b).
+  (vi) If ϕi (b) + ϕ∗i (b) − hwt(b), α∨i i ≥ 2 then ẽi ẽ∗i (b) = ẽ∗i ẽi (b).
+then (B, ẽi , f˜i ) ≃ (B, ẽ∗ , f˜∗ ) ≃ B(−∞), and ẽ∗ = ∗ẽi ∗, f˜∗ = ∗ f˜i ∗, where ∗ is Kashiwara’s
+                         i   i                         i             i
+involution. Furthermore, these conditions are always satisfied by B(−∞) along with
+its operators ẽi , f˜i , ẽ∗i , f˜i∗ .
+
+Proof. We simply explain how [KS97, Proposition 3.2.3] implies our statement, refer-
+ring the reader there for specialized notation. Define the map
+                                     B → B ⊗ Bi
+                                                   ∗            ϕ∗ (b)
+                                     b 7→ ( f˜i∗ )ϕi (b) (b) ⊗ ẽi i bi .
+One can check that our conditions imply all the conditions from [KS97, Proposition
+3.2.3], so that result implies the crystal structure on B defined by ẽi , f˜i is isomorphic
+to B(−∞). The remaining statements then follow from [KS97, Theorem 3.2.2].                
+ The following is immediate from Proposition 1.4, but perhaps organizes the infor-
+mation in an easier way:
+
+Corollary 1.5 For any i ∈ I, and any b ∈ B(−∞), the subset of B(−∞) generated by the
+operators ẽi , f˜i, ẽ∗i , f˜i∗ is of the form:
+
+                                                       6
+                                 Peter Tingley and Ben Webster
+
+
+
+                           •           •            •           •           •
+
+                           •           •            •           •           •
+                                 •            •           •           •
+                                       •            •           •
+                                              •           •
+                                                    •
+
+where the solid and dashed arrows show the action of ẽi , and the dotted or dashed ar-
+rows denote the action of ẽ∗i . Here the width of the diagram at the top is −hwt(bv ), α∨i i,
+where bv is the bottom vertex (in the example above the width is 4).                        
+
+  We will also make use of Saito’s crystal reflections from [Sai94].
+
+Definition 1.6 Fix b ∈ B(−∞) with ϕ∗i (b) = 0. The Saito reflection of b is σi b =
+                 ϕ (b)
+(ẽ∗i )ǫi (b) f˜i i b. There is also a dual notion of Saito reflection defined by σ∗i (b) := ∗(σi (∗b)),
+                                      ∗        ∗
+or equivalently σ∗ (b) = (ẽi )ǫi (b) ˜( fi∗ )ϕi (b) b, which is defined for those b such that ϕi (b) = 0.
+
+The operation σi does in fact reflect the weight of b by si , as the name suggests
+(although this fails if the condition ϕ∗i (b) = 0 does not hold).
+   Finally, we need the notion of string data for an element of B(−∞). This appeared
+early on in the literature on crystals, implicitly in work of Kashiwara [Kas93] and
+more explicitly in work of Berenstein and Zelevinsky [BZ93]. It was also studied in
+in the context of KLR algebras (i.e. the context we use) in [KL09, §3.2] and [Web,
+§3.3].
+   Choose a list i = i1 , i2 , . . . of simple roots in which each simple root occurs infinitely
+many times (for instance, one could choose an order on the roots and cycle).
+
+Definition 1.7 For any b ∈ B(−∞) the string data of b with respect to i is the lexico-
+graphically maximal list of integers (a1 , a2 , . . . ) such that . . . f˜i2a2 f˜i1a1 b , ∅.
+
+  Clearly all but finitely many of the ak must be zero in any given string datum. Note
+also that the element b can easily be recovered from its string datum: b = ẽia1 1 ẽia2 2 · · · b− .
+
+1.2. Convex orders and charges. A convex order on roots is generally defined to be
+a total order such that, if α, β and α + β are all roots, then α + β is between α and
+β. Here we need a more geometric definition, and we need to expand to have a
+notion of convex pre-orders. In fact, our definition makes sense for collections of
+vectors which do no necessarily come from root systems, and we will set it up in that
+generality. We will then see that in the case of finite type root systems our definition
+is equivalent to the usual one.
+   For this section, fix a finite dimensional vector space V and a set of vectors Γ in V.
+
+                                                    7
+       Mirković-Vilonen polytopes and Khovanov-Lauda-Rouquier algebras
+
+Definition 1.8 A convex preorder is a pre-order ≻ on Γ such that,
+    (i) For any equivalence class C , any a ∈ spanR≥0 C and any non-zero x ∈ spanZ≥0 {β ∈
+        Γ | β ≻ C }, we have that a + x < spanZ≥0 {β ∈ Γ | β  C }.
+   (ii) For any equivalence class C , any a ∈ spanR≥0 C and any non-zero x ∈ spanZ≥0 {β ∈
+        Γ | β ≺ C }, we have that a + x < spanZ≥0 {β ∈ Γ | β  C }.
+A convex order is a convex pre-order which is a total order.
+
+Remark 1.9 In the case of a total order, Definition 1.8 is equivalent to requiring that,
+for any S, S′ ⊂ Γ such that α ≻ α′ for all α ∈ S, α′ ∈ S′ , spanR≥0 S ∩ spanR≥0 S′ = {0}.
+
+Lemma 1.10 A pre-order ≻ on a countable set of vectors Γ in a vector space V is
+convex if and only if, for any equivalence class C , there is a sequence of cooriented
+hyperplanes Hn ⊂ V for n ∈ Z>0 such that C ⊂ Hn for all n, and each α ∈ Γ lies
+     • on the positive side of Hn for n ≫ 0 if α ≻ C and
+     • on the negative side of Hn for n ≫ 0 if α ≺ C .
+
+Remark 1.11 We need to allow a sequence of hyperplanes because Γ may be infinite.
+
+Proof. Fix any finite subset U of Γ\C . Let U± denote the subsets U consisting of vectors
+which are greater/less than C according to ≻. Consider the quotient h/span(C ), and
+the cones C1 = spanR≥0 {ᾱ : α ∈ U− } and C2 = spanR≥0 {ᾱ : α ∈ U+ } in this space.
+Convexity implies that ᾱ , 0 for all α ∈ U.
+  Any point in C1 ∩ C2 has a preimage in
+                         spanR≥0 [C ∪ U+ ] ∩ spanR≥0 [C ∪ U− ],
+which by convexity must in fact lie in spanR≥0 C . Hence C1 ∩ C2 = {0}.
+   Similarly, neither C1 nor C2 contains a line since if x + y = 0 for x, y ∈ C1 , then
+x and y have preimages in x′ , y′ ∈ spanR≥0 (U+ ∪ C ) which we can choose so that
+x′ + y′ ∈ spanR≥0 C . Convexity thus implies that x′ , y′ ∈ spanR≥0 C , so x = y = 0.
+   Thus, C1 and C2 are closed finite polyhedral cones in a finite dimensional vector
+space whose intersection consists exactly of the origin, neither of which contains a
+line. Two such cones are always separated by a hyperplane since their duals are
+full dimensional and span the whole space, and therefore contain elements in their
+interiors that sum to 0.
+   The preimage of this hyperplane in h separates the elements of U as desired; thus
+as we let U grow, we will obtain the desired sequence of hyperplanes.
+   It is easy to see that, if such a sequence exists for every equivalence class C , then
+the order must be convex.                                                               
+
+  We now define charges, which are our main tool for constructing and studying
+convex orders.
+
+
+                                           8
+                                Peter Tingley and Ben Webster
+
+Definition 1.12 A charge is a linear function c : V → C such that the image c(Γ) is
+contained in some open half-plane defined by a line through the origin.
+
+  Every charge defines a preorder >c on Γ by setting α ≥c β if and only if arg(c(α)) ≥
+arg(c(β)), where arg is the usual argument function on the complex numbers, taking
+a branch cut of log which does not lie in the positive span of c(Γ). This order is
+independent of the position of the branch cut. This preorder is clearly convex, and
+for generic c, it is a total order.
+
+Lemma 1.13 Assume that Γ is countable, that it does not contain any pair of parallel
+vectors, and that Γ is contained in an open half-space H+ . Then there is a convex total
+order on Γ.
+
+Proof. Choose a basis B = {b0 , b1 , . . . , bn } such that bi for i ≥ 0 lies in the hyperplane
+H = ∂H+ , and b0 lies in H+ .
+   We can define a charge c by sending bi to elements of R and b0 to the upper half-
+plane. Since Γ is countable, all the coefficients of Γ in terms of B lie in a countable
+subfield K of R. Choose a0 ∈ C+ and a1 , . . . , an ∈ R such that {Re(a0 ), Im(a0 ), a1 , . . . an } is
+linearly independent over K, and consider the charge defined by c(bi ) = ai . This sends
+no two elements of Γ to points with the same argument, since otherwise, writing the
+                    P             P
+two vectors as v = vi ai , v′ = v′i ai , we would have
+              X          X                                 X                 X
+                 vi ai =     vi c(bi ) = c(v) = pc(v′i ) =     v′i c(bi )p =   pv′i ai
+
+for some p ∈ R. Comparing imaginary parts this is only possible if v0 = pv′0 , so p ∈ K.
+This implies that vi = pv′i for all i by the linear independence of {Re(a0 ), a1 , . . . an }, so
+v and v′ are parallel, and we assumed Γ does not contain parallel vectors. Thus, c
+defines a total order.                                                                          
+
+Lemma 1.14 Assume that Γ is countable, that it does not contain any pair of parallel
+vectors, and that Γ lies in an open half-plane H+ . Then every convex pre-order on
+Γ can be refined to a convex order. Furthermore, this can be done by choosing any
+convex order on each equivalence class.
+
+Proof. Fix a convex pre-order ≻ on Γ and an equivalence class D. By Lemma 1.13 we
+can choose a convex total order >D on D. Let ≻′ be the refinement of ≻ using the
+order >D on D. Definition 1.8 clearly holds for any class C which doesn’t lie in D.
+Thus, we may reduce to the case where C = {β} for some β ∈ D.
+  We need to show that if x ∈ spanR≥0 {γ ≻′ β}, then x + β < spanR≥0 {γ ′ β}. We can
+write x = x′ + x′′ with x′ ∈ spanR≥0 {γ ≻ D} and x′′ ∈ spanR≥0 {γ >D β}. If x′ , 0, then
+convexity implies that
+
+                 x + β = x′ + (x′′ + β) < spanR≥0 {γ  D} ⊃ spanR≥0 {γ ′ β}.
+
+                                                  9
+         Mirković-Vilonen polytopes and Khovanov-Lauda-Rouquier algebras
+
+  On the other hand, if x′ = 0, then we have reduced to the same situation using only
+roots from D, so it follows from the convexity of >D .                              
+   Now fix a symmetrizable Kac-Moody algebra g with root system ∆ and Cartan
+subalgebra h. Let ∆min
+                     +   be the set of positive roots α such that xα is not a root for
+any 0 < x < 1 (this is all positive roots in finite type). From now on we will only
+consider convex orders on ∆min+ . In this case the conditions of Lemmata 1.13 and 1.14
+clearly hold. Notice also that, since any root can be expressed as a non-negative linear
+combination of simple roots, for any convex total order the minimal and maximal
+elements must be simple.
+   We will need the following notion of “reflection” for convex orders and charges.
+
+Definition 1.15 Fix a convex preorder ≻ such that αi is the unique lowest (reps.
+greatest) root. Define a new convex order ≻si by
+                                  β ≻ γ ⇔ s i β ≻ si s i γ            if     β, γ , αi
+and αi greatest (resp. lowest) for ≻si .
+  Similarly, for a charge c such that arg αi is lowest (resp. greatest) amongst positive
+roots, define a new charge csi by csi (ν) = c(si (ν)).
+
+  It is straightforward to check that reflections for charges and convex orders are
+compatible in the sense that, for all charges c such that αi is greatest or lowest, (>c )si
+and >csi coincide.
+  The following result is well known with the usual definition of convex order. The
+fact that it holds for our definition as well shows that the two definitions agree in the
+case of convex orders on finite type root systems.
+
+Proposition 1.16 Assume g is of finite type. There is a bijection between convex
+orders on ∆+ and expressions i = i1 · · · iN for the longest word w0 , which is given by
+sending i to the order αi1 ≻ si1 αi2 ≻ si1 si2 αi3 ≻ · · · ≻ si1 · · · siN−1 αiN .
+
+Proof. First, fix a reduced expression. It is well known that
+                                 {αi1 , si1 αi2 , si1 si2 αi3 , · · · , si1 · · · siN−1 αiN }
+is an enumeration of the positive roots, so we have defined a total ordering on
+positive roots. For any root β = si1 · · · sir−1 αir , the hyperplane defined by the zeros of
+si1 · · · sir−1 (ρ∨ − ω∨ir ) separates those larger than it from those smaller than it, so this
+order is convex by Lemma 1.10.
+    Now fix a convex order ≻. The greatest root must be a simple root αi1 . The
+convex order ≻si1 as defined above also has a greatest root αi2 . Define i3 in the
+same way using ≻s1 s2 and continue as many times as there are positive roots. The
+list αi1 , si1 αi2 , si1 si2 αi3 , . . . , si1 · · · siN−1 αiN is a complete, irredundant list of positive roots.
+This implies that i is a reduced expression for w0 . Furthermore, if we apply the
+
+                                                             10
+                                   Peter Tingley and Ben Webster
+
+procedure in the statement to create an order on positive roots from this expression,
+we clearly end up with our original convex order.                                  
+  Of course, if g is of infinite type, the technique in the proof of Proposition 1.16
+will result not in a reduced word for the longest element (which does not exist), but
+an infinite reduced word i1 , i2 , i3 , . . . in I as well as a dual sequence . . . , i−3 , i−2 , i−1
+constructed from looking at lowest elements. The corresponding lists of roots
+         αi1 ≻ si1 αi2 ≻ si1 si2 αi3 ≻ · · ·   and     · · · ≻ si−1 si−2 αi−3 ≻ si−1 αi−2 ≻ αi−1
+are totally ordered, but don’t contain every root. We call the roots that appear in
+the list αi1 ≻ si1 αi2 ≻ si1 si2 αi3 ≻ · · · accessible from below, and those in the other list
+accessible from above. The terminology is due to the fact that the roots in the first
+list will correspond to edges near the bottom of the MV polytope, and those in the
+second list will correspond to edges near the top. The roots that are accessible from
+above or below are exactly those that are finitely far from one end of the order ≻.
+
+Remark 1.17 In the affine case, for most convex orders, only δ is neither accessible
+from above nor accessible from below; this happens exactly for the one-row orders
+from [Ito01], which includes all orders induced by charges. In more general types,
+one typically misses many roots, including many real roots. In many cases, one even
+misses simple roots.
+
+Definition 1.18 Fix a convex order ≻. For each b ∈ B(−∞) and each real root α
+which is accessible from above, define an integer a≻α (b) by setting a≻αi (b) = ϕi (b) if αi is
+minimal for ≻, and
+                               a≻α (b) = a≻si αi (σ∗i ( f˜iϕi (b) b))
+                                              s
+
+
+
+for all other accessible from above roots.
+   Similarly, define a≻α for all α which are accessible from below by a≻αi (b) = ϕ∗i (b) if αi
+is maximal for ≻, and
+                                  a≻α (b) = a≻si αi (σi (( f˜i∗ )ϕi (b) b))
+                                                 s                ∗
+
+
+
+for other accessible from below roots.
+  We call the collection {a≻α (b)}α∈∆min
+                                     +
+                                         the crystal-theoretic Lusztig data for b with
+respect to ≻.
+
+   In infinite types, no root is accessible both from above and below, but in finite type
+all are. Thus, in order to justify our notation, we must prove that the two definitions
+we have given for a≻α agree. In fact, we now show that both agree with the exponents
+in Lusztig’s PBW basis element corresponding to b for the reduced expression of w0
+giving the convex order ≻. This connection explains the term “Lusztig data.”
+
+Proposition 1.19 In finite type, for any b ∈ B(−∞), the two definitions of a≻α (b) in
+Definition 1.18 agree. Furthermore:
+
+                                                 11
+       Mirković-Vilonen polytopes and Khovanov-Lauda-Rouquier algebras
+
+    (i) Let i be the reduced expression for w0 corresponding to the convex order ≻.
+        Then Lusztig’s PBW monomial corresponding to b as in [Lus96, Proposition
+                a≻β (b) a≻β (b)   a≻β (b)
+        8.2] is Fβ1 1 Fβ2 2 · · · FβNN .
+   (ii) For all α, the geometric Lusztig data a≻α (P) of the MV polytope corresponding
+        to b agrees with a≻α (b).
+
+Proof. It follows by applying [Sai94, Proposition 3.4.7] repeatedly that the definitions
+of a≻α (b) both read off the exponent of Fα in Lusztig’s PBW monomial corresponding
+to b for the order ≻ (with one definition one starts reading from the right of the
+monomial and with the other one starts reading from the left). Hence they agree and
+satisfy (i). It is shown in [Kam10, Kam07] that a≻α (P) also satisfies (i), from which it is
+immediate that a≻α (P) = a≻α (b).                                                         
+
+  The following notion of compatibility allows us to study an arbitrary convex order
+on ∆min
+    +   using charges.
+
+Definition 1.20 Fix a triple (C , ≻, n), where ≻ is a convex pre-order on ∆min
+                                                                            + , C is an
+equivalence class for ≻, and n > 0. A charge c is said to be (C , ≻, n) compatible if all
+roots in C have the same argument with respect to >c and, for all β ∈ ∆+ of depth
+≤ n, we have C ≺ β if and only if C <c β and C ≻ β if and only if C >c β.
+
+Lemma 1.21 For every triple (C , ≻, n) as in Definition 1.20 there is a (C , ≻, n) com-
+patible charge.
+
+Proof. Choose a sequence of hyperplanes Hm as in Lemma 1.10, and choose m large
+enough that all β’s of depth ≤ n are on the correct side of Hm . One can choose a
+charge c such that Hm is the inverse image of the imaginary line, and such that some
+root α ≻ C has argument greater then π/2. This must in fact be a (C , ≻, n) compatible
+charge.                                                                             
+
+Lemma 1.22 Fix a convex pre-order > and a cooriented hyperplane H such that α > β
+whenever α is on the positive side of H and β is on the negative. Consider a simple
+root αi on the positive side of H. Then there is a convex pre-order ≻ such that:
+     • αi is the unique maximal root, and
+     • for all α, β ∈ ∆min
+                       + with α on the non-positive side of H , α ≻ β if and only of
+       α > β, and α ≺ β if and only if α < β. That is, the relative position of any root
+       on the non-positive side of H with any other root remains unchanged.
+If > is a total order then ≻ can be taken to be a total order as well.
+
+Proof. Let f be any function whose vanishing locus is H with the correct coorientation.
+Consider the function ft = t f + (1 − t)si ρ∨ for t ∈ [0, 1]. At t = 0, the only root on
+
+                                            12
+                              Peter Tingley and Ben Webster
+
+which ft has a positive value is αi ; for every other root β on the positive side of H,
+there is a unique t(β) ∈ (0, 1) such that ft (β) = 0.
+  Define α  β if
+    (i) α ≥ β and f (β) ≤ 0, or
+   (ii) f (α), f (β) > 0 and t(α) ≤ t(β), or
+  (iii) α = αi .
+This is a convex pre-order since all equivalence classes and initial/final segments are
+either defined as the vectors lying in or on one side of a hyperplane, or as equivalence
+classes or segments for >. Certainly the relative position of any root on the negative
+side of H with any other root agrees with the relative position for > .
+   By Lemma 1.14, if the order > is total, we can refine ≻ to a total order by using >
+to order within each equivalence class.                                                
+
+1.3. Pseudo-Weyl polytopes.
+
+Definition 1.23 A pseudo-Weyl polytope is a convex polytope P in h∗ with all edges
+parallel to roots.
+
+Definition 1.24 For a pseudo-Weyl polytope P, let µ0 (P) be the vertex of P such that
+hµ0 (P), ρ∨ i is lowest, and µ0 (P) the vertex where this is highest (these are vertices as
+for all roots hα, ρ∨ i , 0).
+
+Lemma 1.25 Fix a pseudo-Weyl polytope P and a convex order ≻ on ∆min      + . There
+                   ≻                                              0
+is a unique path P through the 1-skeleton of P from µ0 (P) to µ (P) which passes
+through at most one edge parallel to each root, and these appear in decreasing order
+according to ≻ as one travels from µ0 (P) to µ0 (P).
+
+Proof. Let {β1 , β2 , . . . , βr } ∈ ∆min
+                                      + be the minimal roots that are parallel to edges in P,
+ordered by β1 ≻ β2 ≻ · · · ≻ βr . Since ≻ is convex, for each 1 ≤ k ≤ r − 1, one can
+find φk ∈ h such that hβr , φk i > 0 for r ≤ k, and hβr , φk i < 0 for r > k. Let φ0 = ρ∨
+and φr = −ρ∨ . Construct a path φt in coweight space for t ranging from 0 to r by, for
+t = k + q for 0 ≤ q < 1 letting φt = (1 − q)φk + qφk+1 . As t varies from 0 to r, the locus
+in the polytope where φt takes on its lowest value is generically a vertex of P, but
+occasionally defines an edge. The set of edges that come up is the required path. 
+
+Definition 1.26 Fix a pseudo-Weyl polytope P and a convex order ≻. For each
+                   ≻
+α ∈ ∆min
+     + , define aα (P) to be the unique non-negative number such that the edge in
+P≻ parallel to α is a translate of a≻α (P)α. We call the collection {a≻α (P)} the geometric
+Lusztig data of P with respect to ≻.
+
+Lemma 1.27 Let P be a pseudo-Weyl polytope and E an edge of P. Then there exists
+a charge c such that >c is a total order and E ⊂ P>c . In particular, a pseudo-Weyl
+
+                                               13
+        Mirković-Vilonen polytopes and Khovanov-Lauda-Rouquier algebras
+
+polytope P is uniquely determined by its geometric Lusztig data with respect to all
+convex orders >c coming from charges.
+
+Proof. Since E is an edge of P, there is a functional φ ∈ h such that
+                               E = {p ∈ P : hp, φi is greatest}.
+Since P is a pseudo-Weyl polytope, E is parallel to some root β, and so hβ, φi = 0.
+Furthermore, φ may be chosen so that hβ′ , φi , 0 for all other β′ which are parallel to
+edges of P. For any linear function f : h → R such that f (∆+ ) ⊂ R+ , define a charge
+c f by
+                                 c f (p) = φ(p) + f (p)i.
+For generic f , the charge c f satisfies the required conditions.                               
+   The following should be thought of as a general-type analogue of the fact that,
+in finite type, any reduced expression for w0 can be obtained from any other by a
+finite number of braid moves. In fact, this statement can be generalized to include
+all convex orders, not just those coming from charges, but we only need the simpler
+version.
+   There is a natural height function on any pseudo-Weyl polytope given by ρ∨ . Thus
+for each face there is a notion of top and bottom vertices.
+
+Lemma 1.28 Let P be a pseudo-Weyl polytope and c, c′ two generic charges. Then
+there is a sequence of generic charges c0 , c1, . . . ck such that P>c0 = P>c , P>ck = P>c′ , and,
+                    >         >
+for all k ≤ j < k, P c j and P c j+1 differ by moving from the bottom vertex to the top
+vertex of a single 2-face of P in the two possible directions.
+
+Proof. Let ∆res be the set of root directions that appear as edges in P. For 0 ≤ t ≤ 1,
+let ct = (1 − t)c + tc′ . Clearly this is a charge. We can deform c, c′ slightly, without
+changing the order of any of the roots in ∆res , such that
+     • For all but finitely many t, ct induces a total order on ∆res .
+     • For those t where ct does not induce a total order, there is exactly one argument
+       0 < at < π such that more then one root in ∆res has argument at . Furthermore,
+       the span of the roots with argument at is 2 dimensional.
+Denote the values of t where ct does not induce a total order by ϑ1 , . . . ϑk−1 . Fix
+t1 , . . . , tk with
+                     0 = t0 < ϑ1 < t1 < ϑ2 . . . < tk−1 < ϑk−1 < tk = 1.
+Then c j = ct j is the required sequence.                                                       
+
+1.4. Finite type MV polytopes. Mirković-Vilonen (MV) polytopes are polytopes in
+the weight space of a complex-simple Lie algebra which first arose as moment map
+images of the MV cycles in the affine Grassmannian, as studied by Mirković and
+Vilonen [MV07]. Anderson [And03] and Kamnitzer [Kam10, Kam07] developed
+
+                                               14
+                                Peter Tingley and Ben Webster
+
+a realization of B(−∞) using these polytopes as the underlying set. Here we will
+not need details of these constructions, but will only use certain characterization
+theorems.
+  The following is discussed implicitly in [BK12].
+
+Proposition 1.29 For finite type g, there is a unique map b → Pb from B(−∞) to
+pseudo-Weyl polytopes such that
+    (i) wt(b) = µ0 (Pb ) − µ0 (Pb ).
+   (ii) If ≻ is a convex order with minimal root αi , then, for all β , αi , a≻β (Pẽi (b) ) = a≻β (Pb ),
+        and a≻αi (Pẽi (b) ) = a≻αi (Pb ) + 1.
+  (iii) If ≻ is a convex order with minimal root αi and ϕi (Pb ) = 0, then, for all β , αi ,
+                         si                  s
+        a≻β (Pb ) = a≻si (β) (Pσi b ) and a≻αi i (Pσi b ) = 0.
+Here σi is the Saito reflection from Definition 1.6. This map is the unique bicrystal
+isomorphism between B(−∞) and the set of MV polytopes.
+
+Proof. The first step is to show that there is at most one map b → Pb satisfying the con-
+ditions. To see this we proceed by induction. Consider the reverse-lexicographical
+order on collections of integers a = (ak )1≤k≤N . Assume a is minimal such that, for
+some convex order
+                                   β1 ≻ β2 ≻ · · · · · · ≻ βN ,
+and for two maps b → Pb and b → P′b satisfying the conditions, a≻βk (Pb ) = ak for all k,
+but a≻βk (P′b ) , ak for some k.
+   If aN , 0 we can reduce to a smaller such example using condition (ii). Otherwise,
+as long as some ak , 0, we can reduce to a smaller such example using (iii). Clearly
+the map is unique if all ak = 0, so this proves uniqueness.
+   It remains to show that b → MVb does satisfy the conditions. But this is immediate
+from [Sai94, Proposition 3.4.7] and the fact that the integers a≻βk (MVb ) agree with the
+exponents in the Lusztig’s PBW monomial corresponding to b, which is shown in
+[Kam10, Theorem 7.2].                                                                   
+  We also need the following standard facts about MV polytopes:
+
+Theorem 1.30 ([Kam10, Theorem D]) The MV polytopes are exactly those pseudo-
+Weyl polytopes such that all 2-faces are MV polytopes for the corresponding rank 2
+root system.                                                                    
+
+Theorem 1.31 ([Kam10, 4.2]) An MV polytope is uniquely determined by its geo-
+metric Lusztig data with respect to any one convex order on positive roots. 
+
+1.5. Rank 2 affine MV polytopes. We briefly review the MV polytopes associated to
+the affine root systems b
+                        sl2 and A(2)
+                                 2
+                                     in [BDKT13], and recall a characterization of the
+resulting polytopes developed in [MT14].
+
+                                                  15
+          Mirković-Vilonen polytopes and Khovanov-Lauda-Rouquier algebras
+
+  The b
+      sl2 and A(2)
+               2
+                   root systems correspond to the affine Dynkin diagrams
+                           •      •
+                   b                            A2 : •        •
+                                                 (2)
+                    sl2 :
+                           0      1 ,                   0     1 .
+The corresponding symmetrized Cartan matrices are
+                                 !                                                         !
+              b            2  −2                                                      2 −4
+              sl2 : N =            ,   A(2) : N=                                             .
+                          −2 2           2                                           −4 8
+                                                                               (2)
+Denote the simple roots by α0 , α1 , where in the case of A2 the short root is α0 . Define
+δ = α0 + α1 for b
+                                                 (2)
+                       sl2 and δ = 2α0 + α1 for A2 .
+   The dual Cartan subalgebra h∗ of g is a three dimensional vector space containing
+α0 , α1 . This has a standard non-degenerate bilinear form (·, ·) such that (αi , α j ) = Ni, j.
+Notice that (α0 , δ) = (α1 , δ) = 0. Fix fundamental coweights ω0 , ω1 which satisfy
+(αi , ω j ) = δi, j , where we are identifying coweight space with weight space using (·, ·).
+   The set of positive roots for b     sl2 is
+(1.1)          {α0 , α0 + δ, α0 + 2δ, . . .} ⊔ {α1 , α1 + δ, α1 + 2δ, . . .} ⊔ {δ, 2δ, 3δ . . .},
+where the first two families consist of real roots and the third family of imaginary
+roots. The set of positive roots for A(2)
+                                      2
+                                          is
+(1.2) ∆+re = {α0 +kδ, α1 +2kδ, α0 +α1 +kδ, 2α0 +(2k+1)δ | k ≥ 0}                       and ∆+im = {kδ | k ≥ 1},
+where ∆+re consists of real roots and ∆+im of imaginary roots. We draw these as
+                                                               ...
+                                                            2α0 + 3δ                 kδ
+                ..   ..   kδ      ..   ..
+                 .    .    .
+                           ..      .    .                                                        α1 + 2δ
+            α0 + 3δ                α1 + 3δ
+            α0 + 2δ                α1 + 2δ                   2α0 + δ
+             α0 + δ                α1 + δ
+                α0                 α1                                                            α1
+                                                                          α0
+
+                          b
+                          sl2                                                        A(2)
+                                                                                      2
+
+
+Definition 1.32 Label the positive real roots by rk , rk for k ∈ Z>0 by:
+    • For b
+          sl2 : rk = α1 + (k − 1)δ and rk = α0 + (k − 1)δ.
+        • For A(2)
+                 2
+                    :
+               (                                                   (
+                 α̃1 + (k − 1)δ̃  if k is odd,                k        α̃0 + k−1
+                                                                              2
+                                                                                 δ̃     if k is odd,
+          rk =               k−2                             r =
+                 α̃0 + α̃1 + 2 δ̃ if k is even,                        2α̃0 + (k − 1)δ̃ if k is even.
+
+There are exactly two convex orders on ∆min
+                                        + : the order ≻+
+
+                                r1 ≻ + r2 ≻ + · · · ≻ + δ ≻ + · · · ≻ + r2 ≻ + r1 ,
+
+                                                       16
+                                  Peter Tingley and Ben Webster
+
+and the reverse of this order, which we denote by ≻− .
+
+Definition 1.33 A rank 2 affine decorated pseudo-Weyl polytope is a pseudo-Weyl
+polytope along with a choice of two partitions aδ = (λ1 ≥ λ2 ≥ · · · ) and aδ = (λ1 ≥
+                                                ∞
+λ2 ≥ · · · ) such that µ∞ − µ∞ = |aδ |δ and µ − µ∞ = |aδ |δ. Here |aδ | = λ1 + λ2 + · · · and
+                                            ∞
+|aδ | = λ1 + λ2 + · · · and µ∞ , µ∞ , µ∞ , µ are as in Figure 1.
+
+Definition 1.34 The right Lusztig data of a decorated pseudo-Weyl polytope P is
+the refinement a = (aα )α∈∆min
+                            +
+                                of the Lusztig data from §1.3 with respect to ≻+ (which
+records the lengths of the edges parallel to each root up one side of P), where, for
+α , δ, aα = a≻α + (P), and aδ is the partition from Definition 1.33. Similarly the left
+Lusztig data is a = (aα )α∈∆min
+                             +
+                                where, for α , δ, aα = a≻α − (P), and aδ is as in Definition
+1.33.
+
+  In [BDKT13], the first author and collaborators combinatorially define a set MV
+of decorated pseudo-Weyl polytopes, which they call rank 2 affine MV polytopes.
+We will not need the details of this construction, but will instead use the following
+result from [MT14].
+  Assume g is of rank 2 affine type. Define ℓ0 and ℓ1 by δ = ℓ0 α0 + ℓ1 α1 (so ℓ0 = ℓ1 = 1
+for b
+                                  (2)
+    sl2 , and ℓ0 = 2, ℓ1 = 1 for A2 ).
+
+Theorem 1.35 [MT14, Theorem 3.11] There is a unique map b → Pb from B(−∞) to
+type g decorated pseudo-Weyl polytopes (considered up to translation) such that, for
+all b ∈ B(−∞), the following hold.
+     (i) wt(b) = µ0 (Pb ) − µ0 (Pb ).
+ (ii.1) aα0 (Pẽ0 b ) = aα0 (Pb ) + 1, and for all other root directions aα (Pẽ0 b ) = aα (Pb );
+ (ii.2) aα1 (Pẽ1 b ) = aα1 (Pb ) + 1, and for all other root directions aα (Pẽ1 b ) = aα (Pb );
+ (ii.3) aα1 (Pẽ∗1 b ) = aα1 (Pb ) + 1, and for all other root directions aα (Pẽ∗1 b ) = aα (Pb );
+ (ii.4) aα0 (Pẽ∗0 b ) = aα0 (Pb ) + 1, and for all other root directions aα (Pẽ∗0 b ) = aα (Pb ).
+Let σ0 , σ1 denote Saito’s reflections.
+(iii.1) If aα0 (Pb ) = 0, then for all α , α0 , aα (Pb ) = as0 (α) (Pσ0 (b) ) and aα0 (Pσ0 (b) ) = 0;
+(iii.2) if aα1 (Pb ) = 0, then for all α , α1 , aα (Pb ) = as1 (α) (Pσ1 (b) ) and aα1 (Pσ1 (b) ) = 0;
+(iii.3) if aα0 (Pb ) = 0, then for all α , α0 , aα (Pb ) = as0 (α) (Pσ∗0 (b) ) and aα0 (Pσ∗0 (b) ) = 0;
+(iii.4) if aα1 (Pb ) = 0, then for all α , α1 , aα (Pb ) = as1 (α) (Pσ∗1 (b) ) and aα1 (Pσ∗1 (b) ) = 0.
+   (iv) If aβ (Pb ) = 0 for all real roots β and aδ (Pb ) = λ , 0 then:
+                        aα1 (Pb ) = ℓ1 λ1 ;   aδ (Pb ) = λ\λ1 ;     aα0 (Pb ) = ℓ0 λ1 ;
+                                                                  ˜ +.
+                                   aβ (Pb ) = 0 for all other β ∈ ∆
+This map sends b to the corresponding affine MV polytope in the realization of B(−∞)
+from [BDKT13]. In particular, the image is exactly MV.                             
+
+
+                                                      17
+        Mirković-Vilonen polytopes and Khovanov-Lauda-Rouquier algebras
+
+
+                                                          α1
+                                                                     • α•0
+                                                                                α0 + 2δ
+                                    α1 + δ    •                                 • µ∞
+                                       •                                        •
+                           α1 + 3δ
+                                                                                •
+                              ∞
+                                •                                               •
+                          µ
+                                •
+                              δ •                                                   δ
+
+                          µ∞ •
+                           α0 + 3δ
+
+                                       •
+                                  α0 + 2δ
+                                                                                • µ∞
+                                              •                                 α1 + 2δ
+                                                                         •
+                                            α0 + δ
+                                                          • •        • α1 + δ
+                                                           α0   α1
+                                                     α0         α1
+
+       Figure 1. An b sl2 MV polytope. The partitions labeling the vertical
+       edges are indicated by including extra vertices on the vertical edges,
+       such that the edge is cut into the pieces indicated by the partition. The
+       root parallel to each non-vertical edge is indicated. The Lustig data
+       a = a≻+ records the path on the right side, and a = a≻− records the path
+       on the left. Hence
+           aα1 = 2, aα1 +δ = 1, aα1 +2δ = 1, aδ = (9, 2, 1, 1), aα0 +2δ = 1, aα0 = 1,
+  aα0 = 1, aα0 +δ = 2, aα0 +2δ = 1, aα0 +3δ = 1, aδ = (2, 1, 1), aα1 +3δ = 1, aα1 +δ = 1, aα1 = 5,
+       and all others are 0.
+
+
+
+Remark 1.36 Theorem 1.35 implies that, for any rank-2 affine MV polytope and
+any convex order ≻, the crystal theoretic Lusztig data a≻α agrees with the geometric
+Lusztig data a≻α for the corresponding MV polytope for all accessible roots α. In fact,
+it follows from Corollary 3.15 below that this remains true in higher rank affine cases.
+
+1.6. Khovanov-Lauda-Rouquier algebras. The construction in this section is due to
+[KL09, Rou] for Kac-Moody algebras, and was extended to the case of Borcherds
+algebras in [KOP12].
+  The Khovanov-Lauda-Rouquier (KLR) algebra is built out of generic string dia-
+grams, i.e. immersed 1-dimensional sub-manifolds of R2 whose boundary lies on
+the lines y = 0 and y = 1, where each string (i.e each immersed copy of the interval)
+
+                                                          18
+                                Peter Tingley and Ben Webster
+
+projects homeomorphically to [0, 1] under the projection to the y-axis (so in particular
+there are no closed loops). These are assumed to be generic in the sense that
+      • no points lie on 3 or more components
+      • no components intersect non-transversely.
+Each string is labeled with a simple root of the corresponding Kac-Moody algebra,
+and each string is allowed to carry dots at any point where it does not intersect another
+(but with only finitely many dots in each diagram). All diagrams are considered up
+to isotopy preserving all these conditions.
+   Define a product on the space of k-linear combinations of these diagrams, where
+the product ab of two diagrams is formed by stacking a on top of b, shrinking vertically
+by a factor of 2, and smoothing kinks; if the labels of the line y = 0 for a and y = 1 for
+b cannot be isotoped to match, the product is 0.
+   This product gives the space of k-linear combinations of these diagrams the
+structure of an algebra, which has the following generators: For each sequence
+i = (i1 , . . . , in ) of nodes of the Dynkin diagram,
+      • The idempotent ei which is straight lines labeled with (i1 , . . . , in ).
+      • The element yik which is just straight lines with a dot on the kth strand.
+      • The element ψik which is a crossing of the i and i + 1st strand.
+
+
+                     ···                    ···         ···             ···         ···
+
+            i1 i2          in          i1         ij          in   i1    ij     i j+1 in
+                    ei                            yik                         ψik
+
+  In order to arrive at the KLR algebra R, we must impose the relations shown in
+Figure 2. All of these relations are local in nature, that is, if we recognize a small
+piece of a diagram which looks like the LHS of a relation, we can replace it with the
+RHS, leaving the rest unchanged. The relations depend on a choice of a polynomial
+Qij (u, v) ∈ k[u, v] for each pair i , j. Let C = (cij ) be the Cartan matrix of g and di be
+co-prime integers so that d j cij = di c ji . We assume each polynomial is homogeneous
+of degree hαi , α j i = −2d j cij = −2di c ji where u has degree 2di and v degree 2d j . We will
+always assume that the leading order of Qij in u is −c ji , and that Qij (u, v) = Q ji (v, u).
+
+Remark 1.37 Since we use some results from [LV11], we could constrain ourselves to
+the cases they consider, where Qij = u−c ji + v−ci j ; however, nothing about their results
+depends on this choice, and for some purposes, it seems to be better to consider
+a different one. For example, this is necessary in order to define isomorphisms
+between KLR algebras and Hecke algebras as in [BK09], to define isomorphisms to
+convolution algebras as in [VV11], or to define a relationship to R-matrices as in
+[KKK15].
+
+                                                  19
+Mirković-Vilonen polytopes and Khovanov-Lauda-Rouquier algebras
+
+
+
+                                                   =                                                          unless i = j
+
+
+               i                           j                       i                       j
+
+
+                                                           =                                           +
+
+
+                       i                       i                           i                   i                    i           i
+
+
+                                                           =                                           +
+
+
+                       i                       i                           i                   i                    i           i
+
+
+                                       =           0       and                                         =            Qij (y1 , y2)
+
+
+       i                           i                                               i               j                    i           j
+
+
+                                                   =                                                   unless i = k , j
+
+
+           i               j           k                       i               j       k
+
+                                                                                                           Qij (y3 , y2 ) − Qij (y1 , y2 )
+                                           =                                           +
+                                                                                                                      y3 − y1
+
+
+   i               j           i                       i               j           i                            i           j           i
+
+Figure 2. The relations of the KLR algebra.
+
+
+
+
+                                                                               20
+                                Peter Tingley and Ben Webster
+
+   While some things are quite sensitive to the choice of k and Qij (for example, the
+dimensions of simple R-modules), none of the theorems we prove will depend on
+it; the reader is free to imagine that we have chosen their favorite field and worked
+with it throughout.
+
+   Since the diagrams allowed in R never change the sum of the simple roots labeling
+the strands, R breaks up as a direct sum of algebras R  ⊕ν∈Q+ R(ν), where Q+ is the
+                                                      P
+positive part of the root lattice, and for ν = ai αi , R(ν) is the span of the diagrams
+with exactly ai strings colored with each simple root αi . In particular, for any simple
+R-module L, there is a unique ν such that R(ν) · L = L. We call this the weight of L.
+We let Li denote the unique 1-dimensional simple module of R(αi ).
+   It is shown in [KL09, 2.5] that, for all ν,
+                                                                                  
+                    
+                     Yn
+                                                                                   
+                                                                                     
+                             i rk                                                
+(1.3)               
+                     ψ 
+                       σ   (y k )   
+                                      e i | wt(i) = ν, r 1 , . . . , r n ≥ 0, σ ∈ Sn
+                                                                                     
+                                                                                    
+                          k=1
+
+is a basis for R(ν), where, for each permutation σ, ψσ is an arbitrarily chosen diagram
+which permutes its strands as the permutation σ with no double crossings.
+
+1.7. Crystal structure on KLR modules.
+
+Definition 1.38 (see [KL09, §2.5]) The “character” of a KLR modules M is
+                                     X
+                             ch(M) =     dim(ei M) · w[i],
+                                            i
+
+an element of F , the abelian group freely generated by words in the nodes of the
+Dynkin diagram.
+
+  In [LV11, 1.1.4], Lauda and Vazirani define an automorphism σ : R → R which up
+to sign reflects the diagrams through the vertical axis. We let Mσ denote the twist of
+an R-module by this automorphism.
+  For any two positive elements µ, ν in the root lattice there is an inclusion R(µ) ⊗
+R(ν) ֒→ R(µ + ν) given by horizontal juxtaposition; let eµ,ν denote the image of the
+identity of R(µ) ⊗ R(ν) under this map. Let
+       µ+ν           R(µ+ν)                                 µ+ν
+   Resµ,ν (M) = ResR(µ)⊗R(ν) (M) = eµ,νM        and    Indµ,ν (M) = R(µ + ν) ⊗R(µ)⊗R(ν) M
+denote the functors of restriction and extension of scalars along this map. Note that,
+since the unit eµ,ν of R(µ) ⊗ R(ν) is not the same as the unit of R(µ + ν), the underlying
+                      µ+ν
+vector space of Resµ,ν (M) is not M but rather eµ,ν M.
+
+Definition 1.39 Fix representations L of R(µ) and L′ of R(ν); Define
+                                                 µ+ν
+                                   L ◦ L′ := Indµ,ν (L ⊠ L′ ).
+See [KL09, §2.6] for a more extensive discussion of this functor.
+
+                                                21
+        Mirković-Vilonen polytopes and Khovanov-Lauda-Rouquier algebras
+
+Definition 1.40 For any R(ν′′ ) module M and R(ν) module N , let
+                               M ⊳ N = HomR(ν′′ ) (M, Resνν′ ,ν′′ N),
+                               N ⊲ M = HomR(ν′′ ) (M, Resνν′′ ,ν′ N).
+Note that these are right adjoint to ◦ in the sense that, for any R(ν) module K,
+                   Hom(M ◦ N, K)  Hom(M, K ⊲ N)  Hom(N, M ⊳ K).
+
+  As shown in [KL09, 2.20], it follows from (1.3) that
+                                ch(M1 ◦ M2 ) = ch(M1 ) ∗ ch(M2 )
+where the product on the right is the usual shuffle product.
+
+Definition 1.41 Let R-nmod be the category of finite dimensional R-modules on
+which all the yik ’s act nilpotently.
+
+   The simple modules in R-nmod coincide with the gradable modules considered in
+[LV11]; when Qij is appropriately homogeneous, the algebra R can be graded as in
+[KL11, (9)], and in this case a simple can be given a compatible grading if and only
+if it lies in R-nmod.
+
+Definition 1.42 Let KLR be the set of isomorphism classes of simple modules in
+R-nmod.
+
+  The following result of Lauda and Vazirani is crucial to us:
+
+Proposition 1.43 ([LV11, Section 5.1]) The set KLR carries a bicrystal structure with
+operators defined by
+                     ẽi L = cosoc(L ◦ Li )  f˜i L = soc(L ⊲ Li )),
+                          ẽ∗i L = cosoc(Li ◦ L)        f˜i∗ L = soc(Li ⊳ L)),
+and this bicrystal is isomorphic to B(−∞). The map (−)σ : KLR → KLR is intertwined
+with the Kashiwara involution of B(−∞).
+
+Remark 1.44 As in §1.1, since B(−∞) is a lowest weight combinatorial crystal, the
+functions ϕi , ϕ∗i , εi , ε∗i are all determined by the action of the f˜i , f˜i∗ . The first two also
+have intrinsic meaning:
+                    R(wt(L))
+ϕi (L) = max{n : ResR(wt(L)−nα i )⊗R(nαi )
+                                           (L) , 0}, ϕ∗i (L) = max{n : ResR(wt(L))
+                                                                          R(nαi )⊗R(wt(L)−nαi )
+                                                                                                L , 0}.
+
+Remark 1.45 Our conventions are dual to those of [LV11], since we consider B(−∞)
+rather than B(∞).
+
+Remark 1.46 The keen eyed reader will note that the operator f˜i in [LV11] was defined
+slightly differently. In our notation, it was defined to be soc(L ⊲ R(αi )) as opposed to
+
+                                                   22
+                             Peter Tingley and Ben Webster
+
+soc(L ⊲ Li ). However, L ⊲ Li is a submodule of L ⊲ R(αi ) via the map induced by the
+surjection R(αi ) → Li and L ⊲ R(αi ) has a simple socle, so they in fact have the same
+socle.
+   We prefer the definition of f˜i above since it generalizes more readily to the face
+crystals defined in §3.2, and because it uses the adjoint functor to that in the definition
+of ẽi . The latter imbalance could also be corrected by defining ẽi L to be cosoc(L◦R(αi )).
+
+  We also need the following simplified version of the the Lauda-Vazirani jump
+lemma from [LV11, Lemmata 6.5 & 6.7]. Converted into our conventions:
+
+Lemma 1.47 Fix L ∈ KLR. The quantity jumpi (L) = ϕi (L)+ϕ∗i (L)−hwt(L), αi i is always
+non-negative. Furthermore, if jumpi (L) = 0, then
+                              ẽi (L) = ẽ∗i (L) = L ◦ Li = Li ◦ L.
+
+                              2. Cuspidal decompositions
+   Kleshchev and Ram’s work [KR11] uses Lyndon word combinatorics to parame-
+terize the simple gradable KLR modules (in finite type) by a tuple of integers, one
+for each positive root. That is, they parameterize the simples by data which looks
+like Lusztig data (and in fact is Lusztig data, with respect to an appropriate reduced
+expression of w0 ). Their construction however only sees the Lusztig data for certain
+reduced words, or equivalently certain convex orders. We now extend this to obtain
+a Lusztig datum for any convex order. We can no longer use the combinatorics on
+words that they develop, and instead our main tool is the notion of a cuspidal repre-
+sentation with respect to a charge (see Definition 1.12). We also develop this for all
+symmetrizable Kac-Moody algebras, not just finite type.
+2.1. Cuspidal decompositions for charges. Let i = i1 · · · in be a word in the nodes of
+                                  P
+the Dynkin diagram and let αi = nk=1 αik . Fix a charge c, and consider the preorder >
+on positive elements of the root lattice induced by taking arguments with respect to
+this charge, as in §1.2.
+
+Definition 2.1 The top of a word i is the maximal element which appears as the sum
+of a proper left prefix of the word; that is
+                                     top(i) = max αi1 ···i j .
+                                                1≤j<n
+
+We call a word in the simple roots c-cuspidal if top(i) < αi and c-semi-cuspidal if
+top(i) ≤ αi
+
+Remark 2.2 Geometrically, we can visualize a word as a path in the weight lattice,
+and then picture its image in the complex plane under c. A word is c-cuspidal if this
+path stays strictly clockwise of the line from the beginning to the end of the word
+and c-semi-cuspidal if stays weakly clockwise of this line, as shown in Figure 3.
+
+                                               23
+        Mirković-Vilonen polytopes and Khovanov-Lauda-Rouquier algebras
+
+
+
+
+        Figure 3. Examples of c-cuspidal, c-semi-cuspidal, and non-c-semi-
+        cuspidal paths.
+
+
+Definition 2.3 The top of a module L ∈ R(ν)-nmod is the maximum among the tops
+of all i such that ei M , 0. We call a simple module L cuspidal if top(L) < ν, and
+semi-cuspidal if top(L) ≤ ν.
+
+  Obviously, a representation is (semi-)cuspidal if and only if all words which appear
+in its character are (semi-)cuspidal.
+
+Theorem 2.4 Fix an arbitrary charge c. If L1 , . . . , Lh ∈ KLR are c-semi-cuspidal with
+wt(L1 ) >c · · · >c wt(Lh ), then L1 ◦ · · · ◦ Lh has a unique simple quotient. Furthermore,
+every L ∈ KLR appears this way for a unique sequence of semi-cuspidal representa-
+tions.
+
+  We delay the proof of Theorem 2.4 while we introduce a more general compatibility
+condition on representations and prove some preliminary results.
+
+Definition 2.5 For L1 , . . . , Lh ∈ R-nmod, we call (L1 , . . . , Lh ) unmixing if
+
+                             Resνν11 ,...,ν
+                                     +···+νh
+                                           h
+                                             (L1 ◦ · · · ◦ Lh ) = L1 ⊠ · · · ⊠ Lh .
+
+  The notion of unmixing is important because of the following fact.
+
+Lemma 2.6 If (L1 , . . . , Lh ) ⊂ KLRh is unmixing, then L1 ◦ · · · ◦ Lh has a unique simple
+quotient. We denote this by A(L1 , . . . , Lh ).
+
+Proof. Let e denote the idempotent in R(ν) projecting to Res νν11 ,...,ν
+                                                                  +···+νh
+                                                                        h
+                                                                          (−). Then L1 ◦· · ·◦Lh is
+generated by any non-zero vector in the image of e; thus, a submodule M ⊂ L1 ◦· · ·◦Lh
+is proper if and only if it is killed by e. It follows that the sum of any two proper
+submodules is still killed by e, and thus again proper. There is thus a unique maximal
+proper submodule of L1 ◦ · · · ◦ Lh , so it has a unique simple quotient.                        
+
+Lemma 2.7 If (L1 ◦ · · · ◦ Lk−1 , Lk ◦ · · · ◦ Lh ) is unmixing for all 2 ≤ k ≤ h then (L1 , . . . , Lh )
+is unmixing.
+
+                                                      24
+                                 Peter Tingley and Ben Webster
+
+Proof. Assume (L1 , . . . , Lh ) is not unmixing, so
+                             Resνν11 ,...,ν
+                                     +···+νh
+                                           h
+                                             (L1 ◦ · · · ◦ Lh ) , L1 ⊠ · · · ⊠ Lh .
+Then there is some shuffle that non-trivially mixes the factors and survives in the
+restriction. This involves shuffling at least one strand in some factor L j to the right,
+and it survives in the restriction
+                                  Resνν11 +···+ν
+                                          +···+νh
+                                                 j ,ν j+1 +···+νh
+                                                                  (L1 ◦ · · · ◦ Lh ).
+Thus the pair (L1 ◦ · · · ◦ Lk−1 , Lk ◦ · · · ◦ Lh ) is not unmixing.                                    
+
+Lemma 2.8 A pair (L1 , L2 ) of representations in R-nmod is unmixing if and only if
+there are no words i′ , i′′ , j′ , j′′ with ei′ i′′ L1 , 0, ej′j′′ L2 , 0 and αi′′ = αj′ .
+
+Proof. By (1.3) the multiplicity of a word k in the character of the induction Res νν11 ,ν        +ν2
+                                                                                                   2
+                                                                                                      (L1 ◦
+L2 ) is the number of ways of writing k as a shuffle of a word in the character of L1
+with a word in the character of L2 . Now k must be of the form k′ k′′ with αk′ = ν1
+and αk′′ = ν2 , so k is of the form Sh(i′ , j′ )Sh′ (i′′ , j′′ ), where i = i′ i′′ , j = j′ j′′ , Sh, Sh′
+are shuffles, and αj′ = αi′′ . The condition in the lemma exactly forces both j′ and i′′
+to be the trivial word, and hence k itself is a trivial shuffle of words in the character
+of L1 and L2 . But being unmixing exactly means that all words in the character of of
+Resνν11 ,ν
+        +ν2
+          2
+            (L1 ◦ L2 ) are in fact in L1 ⊠ L2 , so the lemma follows .                                   
+
+Lemma 2.9 If L1 , . . . , Lh ∈ KLR are semi-cuspidal with wt(L1 ) > · · · > wt(Lh ), then the
+h-tuple (L1 , . . . , Lh ) is unmixing.
+
+Proof. It is immediate from the definition of cuspidal representation that, for all k,
+the pair (L1 ◦ · · · ◦ Lk−1 , Lk ◦ · · · ◦ Lh ) satisfies the conditions of Lemma 2.8 and is thus
+unmixing. The lemma is then immediate by Lemma 2.7                                              
+
+Lemma 2.10 Assume L is simple and every composition factor of Resνν11 ,ν
+                                                                       +ν2
+                                                                         2
+                                                                           L is of the
+      ′   ′′                     ′   ′′         ν1 +ν2
+form L ⊠ L for an unmixing pair L ⊠ L . Then Resν1 ,ν2 L is in fact simple.
+
+Proof. Choose a simple quotient L′ ⊠ L′′ of Resνν11 ,ν
+                                                    +ν2
+                                                      2
+                                                        L. Then there is a non-zero map
+φ : L ◦ L → L, and since L is simple the image is all of L. Since (L′ , L′′ ) is unmixing,
+     ′   ′′
+
+
+                               Resνν11 ,ν
+                                       +ν2
+                                         2
+                                           L = Resνν11 +ν 2        ′   ′′
+                                                       ,ν2 im φ ≃ L ⊠ L .                                
+Proof of Theorem 2.4. By Lemmata 2.6 and 2.9, the induction L1 ◦ · · · ◦ Lh has a unique
+simple quotient. It remains to show that every simple appears in this way for a
+unique sequence of semi-cuspidals.
+  Fix a simple L. Consider the maximum argument argmax of any prefix of any word
+in the character of L. Let ν1 be the element of the root lattice of greatest height such
+that argmax is achieved by a prefix of weight ν1 . We proceed by induction on the
+height of ν − ν1 . If ν = ν1 , then L is semi-cuspidal, and we are done.
+
+                                                         25
+       Mirković-Vilonen polytopes and Khovanov-Lauda-Rouquier algebras
+
+  By assumption, Resνν1 ,ν−ν1 L , 0. Every composition factor L′ ⊠ L′′ must have the
+property that no word in the character of L′′ has a prefix with argument ≥ arg ν1 , as
+otherwise we could find ν′1 > ν1 with at least as big an argument. Also, no word in
+the character of L′ can have a prefix of argument > ν1 , which implies that no word
+in this character can have a proper suffix of argument ≤ ν1 . It follows by Lemma 2.8
+that (L′ , L′′ ) is unmixing, and so by Lemma 2.10, the module Resνν1 ,ν−ν1 L is in fact a
+single simple L′ ⊠ L′′ . Then L′ ◦ L′′ has a unique simple quotient by Lemma 2.6, and
+this admits a non-trivial map to L, so it must be L.
+  By the inductive assumption, L′′ = A(L2 , . . . , Lh ) for some semi-cuspidals satisfying
+the conditions, and wt(L2 ) must have argument less than wt(L′ ) by the maximality of
+argmax and ν1 . Thus L = A(L′ , L2 , . . . , Lh ), so every simple has the desired form.
+  It remains to show uniqueness. If L = A(L′1 , . . . , L′p ) for some other cuspidal simples
+with wt(L′1 ) > · · · > wt(L′p ), then, by the maximality of the argument of ν1 , either
+wt(L′1 ) has argument less then ν1 , or wt(L′1 ) = rν1 for r ≤ 1. There is a word in L with
+weight ν1 so, unless we are in the case where wt(L′1 ) = ν1 , there must be a prefix of
+some L′i , i ≥ 2, with argument ≥ ν1 ≥ wt(L′1 ), contradicting the fact that L′i is c-semi-
+cuspidal with wt(L′1 ) >c wt(L′i ). But then the argument above shows that L′1 = L′ , and
+by induction the two lists of simples in fact agree.                                       
+
+Definition 2.11 For a fixed charge c and simple L, we call the tuple of simples
+(L1 , . . . , Lh ) associated to L by Theorem 2.4 the c-semi-cuspidal decomposition of L.
+
+Corollary 2.12 Fix a charge c. The number of c-semi-cuspidals of weight ν in KLR is
+                                          X           Y
+                                                      n
+                                                              mβi ,
+                                      ν=β1 +···+βn      i=1
+                                    arg c(βi )=arg c(ν)
+
+the sum over the distinct ways of writing ν as a sum of positive roots β∗ which all
+satisfy arg c(βi ) = arg c(ν) of the product of the root multiplicities.
+
+Proof. We proceed by induction on ρ∨ (ν). If ν is a simple root, then the statement is
+obvious, providing the base case.
+  In general
+                                           X Y      n
+                           dim U(n)ν =                mβi ,
+                                                ν=β1 +···+βn i=1
+
+so this is the number of isomorphism classes of simples in R(ν)-nmod. By the
+inductive assumption and Theorem 2.4, the number of these simples that have a
+semi-cuspidal decomposition with at least two parts accounts for all the terms where
+the c(β j ) do not all have the same argument. Thus the remaining terms give the
+number of semi-cuspidal simples.                                                   
+
+
+                                                 26
+                             Peter Tingley and Ben Webster
+
+Corollary 2.13 If g is finite type and c is a charge such that arg c(α) , arg c(β) for
+all α , β ∈ ∆+ , then there is a unique cuspidal representation Lα of R(α) for each
+positive root α, and no others.
+
+Proof. By Corollary 2.12 the only ν for which there is a semi-cuspidal representation
+are ν = kα for some k ≥ 1 and α ∈ ∆+ , and in all these cases there is only one isomor-
+phism class Lkα of semi-cuspidal representation. The semi-cuspidal representation Lα
+of dimension α must in fact be cuspidal, since there is no element of the root lattice
+on the line from 0 to α.
+  For k ≥ 2, L◦k
+              α is semi-cuspidal, so every composition factor must be the unique semi-
+cuspidal Lkα of weight kα. Since L◦kα is clearly only semi-cuspidal, the representation
+Lkα cannot be cuspidal.                                                               
+
+Remark 2.14 For minimal roots (i.e. roots α such that xα is not a root for any 0 < x < 1;
+see section 1.2), the same arguments used in the proof of Corollary 2.13 show that the
+root multiplicity coincides with the number of cuspidal representations. However,
+this is not true for other roots. In §3.6 we give an example where this is false for bsl2
+with ν = 2δ.
+
+2.2. Cuspidal decompositions for general convex orders. We now develop a gen-
+eralized notion of cuspidal representation and cuspidal decomposition, where we
+allow any convex order on ∆min
+                             + , not just those coming from charges.
+
+Definition 2.15 Fix a convex pre-order ≻ on ∆min  + . We say L ∈ KLR is ≻-(semi)-
+cuspidal if wt(L) = ν ∈ spanR≥0 C for some ≻-equivalence class C and L is c-(semi)-
+cuspidal for some (C , ≻, hν, ρ∨i)-compatible charge c (see Definition 1.20).
+
+Proposition 2.16 A module L ∈ KLR with wt(L) = ν ∈ spanR≥0 C is ≻-(semi)-cuspidal
+if and only if L is c-(semi)-cuspidal for all (C , ≻, hν, ρ∨i)-compatible charges c.
+
+Proof. Assume that L is ≻-cuspidal, and let c be the (C , ≻, hν, ρ∨i) compatible charge
+from Definition 2.15. Let c′ be another (C , ≻, hν, ρ∨i)-compatible charge, and assume L
+is not cuspidal for c′ . Thus, there exists a weight β with β >c′ C such that Resνβ;ν−β L , 0.
+In fact, we can assume that β is a root, by refining >c′ to a total convex order and
+letting β be the first root in the semi-cuspidal decomposition of L for the refined order.
+   Since c′ is (C , ≻, hν, ρ∨i)-compatible, this implies that β  α. Since c is also
+(C , ≻, hν, ρ∨i) compatible, this implies β ≥c C as well. But L is c-cuspidal, so
+Resνβ;ν−β L , 0 is a contradiction. Thus L is in fact cuspidal for c′ as well.
+   The same argument carries through for semi-cuspidality.                                  
+
+
+
+
+                                             27
+        Mirković-Vilonen polytopes and Khovanov-Lauda-Rouquier algebras
+
+Corollary 2.17 For any convex order ≻ on ∆min
+                                          + , the number of ≻-semi-cuspidal
+representations of weight ν is
+
+                                           X        Y
+                                                    n
+                                                           mβi ,
+                                        ν=β1 +···+βn i=1
+                                           βi ∈C
+
+
+
+the sum of the product of the root multiplicities over the distinct ways of writing ν
+as a sum of positive roots which lie in a single equivalence class C for the preorder.
+In particular, if g is finite type then there is a unique ≻-cuspidal L ∈ KLR of weight α
+for each positive root α, and no others.
+
+Proof. This follows immediately from Corollary 2.12 and Corollary 2.13 using some
+  (C , ≻, hν, ρ∨i)-compatible charge c.                                         
+
+Lemma 2.18 Fix a convex pre-order ≻. Any h-tuple L1 , . . . , Lh of ≻-semi-cuspidal
+representations with wt(L1 ) ≻ · · · ≻ wt(Lh ) is unmixing.
+
+Proof. Fix 1 ≤ r ≤ h − 1. Let wt(Lr ) ∈ spanC for some equivalence class C , and
+choose a (C , ≻, hν, ρ∨i) compatible charge c. Then, for any i ≤ r, j > r, the c-cuspidal
+decomposition for any Li with i ≤ r only involves representations of weight ≥c wt(Lr ),
+and the c-cuspidal decomposition of L j for j > r only involve representations of
+weight >c C . Hence there can be no suffix of Li with the same weight as a prefix of
+L j , so (Li , L j ) is unmixing by Lemma 2.8. This holds for all r, so the lemma follows by
+Lemma 2.7.                                                                                 
+
+Theorem 2.19 Fix a convex pre-order ≻. If L1 , . . . , Lh ∈ KLR are ≻-semi-cuspidal
+and satisfy wt(L1 ) ≻ · · · ≻ wt(Lh ) then L1 ◦ · · · ◦ Lh has a unique simple quotient.
+Furthermore, every gradable simple appears this way for a unique sequence of semi-
+cuspidal representations.
+
+Proof. By Lemmata 2.6 and 2.18, L1 ◦ · · · ◦ Lh has a unique simple quotient. Now we
+must show that every simple L is of this form for a unique h-tuple L1 , . . . , Lh . We
+can assume that we are dealing with a total order; otherwise we can refine to a total
+order, and define Li as unique quotients of the inductions of semi-cuspidals for this
+finer order of each equivalence class. We proceed by induction on weight.
+                                                                   ν
+   Consider α ∈ ∆min    + greatest in the order ≻ such that Resmα,ν−mα L , 0 for some m ≥ 1.
+Fix an (α, ≻, hν, ρ∨i) compatible charge c, and consider the c-cuspidal decomposition
+L = A(L1 , . . . Lh ). If h = 1 then L is ≻-semi-cuspidal, and we are done.
+   Otherwise wt(L1 ) = rα for some r > 0. By induction L′ = A(L2 , . . . , Lh ) has a unique
+≻-cuspidal decomposition L′ = A(L′2 , . . . , L′s ) and, for all j ≥ 2, L′j satisfies α ≻ wt(L′j ).
+Hence L = A(L1 , L′2 , . . . , L′s ) is an expression of the desired form.
+
+                                                 28
+                                Peter Tingley and Ben Webster
+
+  By Theorem 2.4 we know the c-cuspidal decomposition of L is unique, so for any
+other such expression L = A(L′′1 , . . . , L′′p ), we must have L1  L′′1 , and uniqueness
+follows using induction again.                                                          
+
+Remark 2.20 Theorem 2.19 is a generalization of [KR11, Theorem 7.2], which gives
+exactly the same sort of description of all simple modules, but only applies to the
+convex orders arising from Lyndon words. The finite-type case of Theorem 2.19 (and
+thus Corollary 2.13) has been shown independently by McNamara [McNa, 3.1], and
+this has been extended to affine type by Kleshchev in [Kle14].
+
+  We call the sequence L1 , . . . , Lh associated to L ∈ KLR by Theorem 2.19 the semi-
+cuspidal decomposition of L with respect to ≻.
+
+Proposition 2.21 For any convex order, and any real root α, the iterated induction
+Lαn = Lα ◦ · · · ◦ Lα irreducible, and hence is the unique irreducible semi-cuspidal
+module Lnα of weight nα.
+
+Proof. By Corollary 2.12, any composition factor of Lα ◦· · ·◦Lα must be semi-cuspidal
+of weight nα, and furthermore there is only one semi-cuspidal simple Lnα of this
+weight. Thus we need only show that Lα ◦ · · · ◦ Lα cannot be an iterated extension
+of many copies of Lnα .
+     Choose a list i1 , i2, . . . of simple roots in which each simple root occurs infinitely
+many times. Consider the string data (see Definition 1.7) of the simple Lα , consid-
+ered as an element of B(−∞). By the definition of the crystal operators, this is the
+lexicographically maximal list of integers (a1 , a2 , . . . ) such that · · · ia22 ia11 occurs in the
+character of Lα .
+                          2 na1
+     The word · · · ina 2 1
+                           i occurs in the character of Lαn , and thus in the character of Lnα .
+Furthermore, this is the maximal word in lexicographic order in Lαn , so it must be
+the string data of Lnα .
+     A simple inductive argument shows that the restriction of Lα to · · · ⊗ Ra2 αi2 ⊗ Ra1 αi1
+is a tensor product of irreducible modules over nilHecke algebras, and so the word
+· · · ia22 ia11 occurs with multiplicity a1 !a2 ! · · · (see [KL09, 3.7(1)] for details). Similarly, the
+                                    2 na1
+multiplicity in Lnα of · · · ina     i is (na1 )!(na2 )! · · · .
+                                   2 1
+                                                                 2 na1
+     On the other hand, the multiplicity of · · · ina         2 1
+                                                                  i in Lαn can be computed using
+shuffle product. Any word in the character Lαn which ends with na1 instances of
+i1 must come from shuffling n words where the final number of i1 ’s sum to at least
+nαi . By the lex-maximality of the string data no word in Lα can end with more than
+a1 instances of i1 , so we can only achieve this by shuffling n words that end in a1
+                                                                                      2 na1
+instances of i1 . Proceeding by induction, we can only arrive at · · · ina          2 1
+                                                                                       i by shuffling
+n copies of · · · ia22 ia11 . In each Lα , the multiplicity of this word is a1 !a2 ! · · · as argued
+above. For each j, there are (na j )!/(a j !)n ways of shuffling the letters i j from that index
+
+
+                                                  29
+        Mirković-Vilonen polytopes and Khovanov-Lauda-Rouquier algebras
+                                            2 na1
+together. Thus the multiplicity of · · · ina
+                                          2 1
+                                             i in the character of Lαn is also
+                                               (na1 )! (na2 )!
+                       (a1 !)n (a2 !)n · · ·                   · · · = (na1 )!(na2 )! · · · .
+                                               (a1 !)n (a2 !)n
+Comparing characters shows that Lαn can only contain one copy of Lnα as a compo-
+sition factor, completing the proof.                                          
+
+Remark 2.22 The argument in the proof of Proposition 2.21 also shows that, in
+general, the induction M ◦ N of two simples contains a unique composition factor
+whose string data is the sum of those for M and N; interestingly, this gives a new
+proof that the set of string parametrizations is a semi-group (in finite type it is the
+integral points of a cone). This same argument is given by Kleshchev [Kle14, 2.31]
+
+2.3. Saito reflections on KLR. We now discuss how the Saito reflection from §1.1
+works when the underlying set of B(−∞) is identified with KLR, and specifically how
+it interacts with the operation of induction.
+
+Lemma 2.23 Assume that (L1 , L2 ) is an unmixing pair (see Definition 2.5) with unique
+simple quotient L, and that ϕ∗i (L1 ) = ϕ∗i (L2 ) = 0. Then, for all n ≥ 0, (ẽ∗i )n L is the unique
+simple quotient of
+                            ( ∗n
+                       (n)   (ẽi ) L1 ◦ L2                         n ≤ ǫi (L1 )
+                     L =         ∗ ǫi (L1 )         ∗ n−ǫi (L1 )
+                             (ẽi )         L1 ◦ (ẽi )          L2 n > ǫi (L1 ).
+Similarly, if ϕi (L1 ) = ϕi (L2 ) = 0, then (ẽi )n L is the unique simple quotient of
+                              (
+                                L1 ◦ (ẽi )n L2                         n ≤ ǫ∗i (L2 )
+                                         ∗                   ∗
+                                (ẽi )n−ǫi (L2 ) L1 ◦ (ẽi )ǫi (L2 ) L2 n > ǫ∗i (L2 ).
+
+Proof. Since there are no words in the character of L1 or L2 beginning with i, the triple
+(Lin , L1 , L2 ) is unmixing. By Lemma 2.6, the induction Lin ◦ L1 ◦ L2 has a unique
+simple quotient. Thus, if we define a surjective map Li ◦ L(n−1) → L(n) , this will show
+by induction that L(n) has a unique simple quotient, and that this is (ẽ∗i )n L.
+  If n ≤ ǫi (L1 ), then the map is the obvious one. If n > ǫi (L1 ), then by the Lauda-
+Vazirani jump lemma (our Lemma 1.47),
+                                  Li ◦ (ẽ∗i )ǫi (L1 ) L1  (ẽ∗i )ǫi (L1 ) L1 ◦ Li ,
+so we have that
+                          Li ◦ L(n−1)  (ẽ∗i )ǫi (L1 ) L1 ◦ Li ◦ (ẽ∗i )n−1−ǫi (L1 ) L2
+which has an obvious surjective map to L(n) . The second statement follows by a
+symmetric argument.                                                           
+  If ϕ∗i (L1 ) = ϕ∗i (L2 ) = 0, then any composition factor L of L1 ◦ L2 also has ϕ∗i (L) = 0 by
+[KL09, 2.18], so Saito reflection of L makes sense.
+
+                                                          30
+                                                Peter Tingley and Ben Webster
+
+Lemma 2.24 If (L1 , L2 ) is an unmixing pair in KLR2 such that ϕ∗i (L1 ) = ϕ∗i (L2 ) = 0, and
+(σi (L1 ), σi (L2 )) is also an unmixing pair, then σi (A(L1 , L2 )) = A(σi (L1 ), σi (L2 )).
+   More generally, if (L1 , . . . , Lh ) is unmixing with ϕ∗i (Li ) = 0 for all i, and (σL1 , . . . , σLh )
+is also unmixing, then σi (A(L1 , . . . , Lh )) = A(σi (L1 ), . . . , σi (Lh )).
+
+Proof. Let L = A(L1 , L2 ) and L′ = A(σi (L1 ), σi (L2 )); note that these are both simple. It
+follows from Proposition 1.4 that, for any M ∈ KLR with f˜i∗ (M) = 0, and any n ≥ 0,
+(2.1)           ϕ∗i ((ẽ∗i )n M) + ϕi ((ẽ∗i )n M) − hwt((ẽ∗i )n M), α∨i i = max(0, ǫi (M) − n),
+
+(2.2)          f˜in (ẽ∗i )ǫi (M) M  (ẽ∗i )ǫi (M) f˜in M                 and             ẽni (ẽ∗i )ǫi (M) M  (ẽ∗i )ǫi (M)+n M.
+  By Lemma 2.23, (ẽ∗i )ǫi (L1 )+ǫi (L2 ) L is the unique simple quotient of (ẽ∗i )ǫi (L1 ) L1 ◦ (ẽ∗i )ǫi (L2 ) L2 ,
+      ϕ (L )+ϕ (L )
+and ẽi i 1 i 2 L′ is the unique simple quotient of
+                         ϕi (L1 )+ϕi (L2 )−ε∗i (σi L2 )              ε∗ (σi L2 )             ϕ (L )            ϕ (L )
+(2.3)                ẽi                                  σi L1 ◦ ẽi i            σi L2 = ẽi i 1 σi L1 ◦ ẽi i 2 σi L2 ,
+where these two expression agree because, by Corollary 1.5, we see ε∗i (σi L j ) = ϕi (L j ).
+By the definition of Saito reflection (Definition 1.6),
+                ϕ (L )                 ϕ (L )                   ϕ (L )               ϕ (L ) ϕ (L )
+              ẽi i j σi L j  ẽi i j (ẽ∗i )ǫi (L j ) f˜i i j L j  ẽi i j f˜i i j (ẽ∗i )ǫi (L j ) L j  (ẽ∗i )ǫi (L j ) L j ,
+where the middle step uses (2.2). Thus
+(2.4)                                           (ẽ∗i )ǫi (L1 )+ǫi (L2 ) L = (ẽi )ϕi (L1 )+ϕi (L2 ) L′ .
+It follows that
+                                   ϕ (L)
+          σi L  (ẽ∗i )ǫi (L) f˜i i L                                                           by Definition
+                     ϕ (L)
+                f˜i i (ẽ∗i )ǫi (L) L                                                           by (2.2)
+                    ϕ (L )+ϕi (L2 ) ϕi (L1 )+ϕi (L2 )−ϕi (L) ∗ ǫi (L)
+                f˜i i 1            ẽi                     (ẽi ) L
+                    ϕ (L )+ϕ  (L  )   ǫ
+                f˜i i 1 i 2 ẽi i 1 i 2 i (ẽ∗i )ǫi (L) L
+                                        (L )+ǫ (L )−ǫ (L)
+                                                                                                 by additivity of weights
+                    ϕ (L )+ϕ (L )
+                f˜i i 1 i 2 (ẽ∗i )ǫi (L1 )+ǫi (L2 ) L                                          by (2.2)
+                    ϕ (L )+ϕ (L ) ϕ (L )+ϕ (L )
+                f˜i i 1 i 2 ẽi i 1 i 2 L′                                                      by (2.4)
+                    ′
+               =L.
+This completes the proof.
+  The iterated statement follows by a simple induction, since we have A(L1 , . . . , Lh ) =
+A(L1 , A(L2 , . . . , Lh )).                                                              
+
+Proposition 2.25 Fix a L ∈ KLR with f˜i∗ L = 0, and let (L1 , . . . , Lh ) be its semi-cuspidal
+decomposition with respect to a fixed convex pre-order ≻ with αi ≻ wt(L1 ). Then the
+≻si -semi-cuspidal decomposition of σi (L) is (σi L1 , . . . , σi Lh ). In particular, σi defines a
+bijection between ≻-semi-cuspidas with f˜i∗ L = 0 and ≻si -semi-cuspidals with f˜i L = 0.
+The inverse of this bijection is σ∗i .
+
+                                                                            31
+        Mirković-Vilonen polytopes and Khovanov-Lauda-Rouquier algebras
+
+Proof. By Lemma 1.14, we can refine our chosen pre-order to a total order, and the
+result for the pre-order is implied by the result for this refined one. Thus, we may
+assume we have a total order.
+  Choose a (C , ≻, hwt(L), ρ∨ i) compatible charge c, where C is the equivalence class
+such that wt(L1 ) is in its positive span. By applying Lemma 1.22 to >c and the
+hyperplane defined by arg(c(ν)) = arg(c(α)), we may assume that αi is greatest, since
+otherwise we can change the convex order without affecting the relative order of
+any pair of roots one of which is  wt(L1 ), and hence without affecting the cuspidal
+decomposition.
+  By Lemma 2.24, it suffices to show that (σi L1 , . . . , σi Lh ) is unmixing. We proceed by
+induction, considering the two statements:
+  (cm ) for any root α , αi of height at most m, any convex order ≻ such that αi is
+        greatest, and any simple L which is ≻-semi-cuspidal of weight α, the Saito
+        reflection σi Lα is ≻αi -semi-cuspidal of weight si α.
+  (dm ) for any weight ν of height m, and any simple L which is weight ν, Proposition
+        2.25 holds.
+   (cm ) ⇒ (dm ): Fix L of weight ν and let L = A(L1 , . . . Lh ) be the ≻-semi-cuspidal
+decomposition for L with respect to ≻. By (cm ), for all 1 ≤ j ≤ h, the modules σi L j
+are semi-cuspidal with respect to ≻si , and certainly wt(σi (L1 )) ≻si · · · ≻si wt(σi (Lh )), so
+they are unmixing by Lemma 2.18. Hence (dm ) holds by Lemma 2.24.
+   (cm ) and (dm ) ⇒ (cm+1 ): Fix ν with height m + 1. By Corollary 2.17, the sets of
+≻-semi-cuspidals of weight ν and ≻si -semi-cuspidals of weight si ν have the same
+number, and we know σi is a bijection between the set of simples L′ with f˜i∗ L′ = 0 and
+those with f˜i L′ = 0. Using (dm ) and Lemma 2.24, we see that if L satisfies f˜i∗ L = 0 and
+is not semi-cuspidal, then σi L will likewise not be semi-cuspidal. The pigeonhole
+principle thus implies that if L is semi-cuspidal, then σi L must be as well.
+   The result follows by induction, using the trivial statement c0 as the base case. 
+  Putting Proposition 2.25 another way:
+
+Corollary 2.26 Fix a convex pre-order ≻ and assume that L1 , . . . , Lh are ≻-semi-
+cuspidal representations with αi ≻ wt(L1 ) ≻ · · · ≻ wt(Lh ). Then
+                           σi A(L1 , . . . , Lh )  A(σi L1 , . . . , σi Lh ).   
+
+Remark 2.27 As was recently explained by Kato [Kat], in symmetric finite type there
+are in fact equivalences of categories
+        n                                        o   n                                      o
+(2.5)     L ∈ R-nmod : Reswt(L)
+                            αi ,wt(L)−αi
+                                         (L) = 0   ↔   L ∈ R-nmod : Reswt(L)
+                                                                       wt(L)−αi ,αi
+                                                                                    (L) = 0
+which induce Saito reflections on the set of simples. Kato’s proof uses the geometry
+of quiver varieties, which is why it is only valid in symmetric type, but it seems likely
+that there is an algebraic version of Kato’s functor as well, which should extend his
+
+                                                     32
+                                 Peter Tingley and Ben Webster
+
+result to all symmetrizable types. We feel this should give an alternative and perhaps
+more satisfying explanation for Proposition 2.25 and Corollary 2.26.
+
+  Corollary 2.26 is a very important technical tool for us. In particular it often allows
+us to reduce questions about cuspidal representations to the case where the root is
+simple, using the following.
+
+Lemma 2.28 Fix a simple L and a convex pre-order ≻, and assume the semi-cuspidal
+decomposition of L is L = A(L1 , . . . , Lh ).
+  If L1 = Lnα for some real root α which is accessible from below then there is a finite
+sequence σi1 , . . . , σik of Saito reflections such that sik · · · si1 α is a simple root αm , for each
+j we have ϕ∗j (σi j−1 · · · σi1 L) = 0, and
+                              σik · · · σi1 L = A(Lαnm , . . . , σik · · · σi1 Lh ).
+In particular, this holds for all α in finite type, and all α ≻ δ in affine type.
+  If instead Lh = Lpβ where β is accessible from above, then there is a similar list of
+dual Saito reflections σ∗i1 , . . . , σ∗ih with
+                                                                                   p
+                               σ∗ih · · · σ∗i1 L = A(σ∗ik · · · σ∗i1 L1 , . . . , Lαℓ ).
+In particular, this holds for all β in finite type, and all β ≺ δ in affine type.
+
+Proof. The two statements are swapped by the Kashiwara involution, so we need
+only prove the first. We proceed by induction on the number of positive roots η ≻ α
+(which is finite because α is accessible from below). The case when α is greatest with
+respect to ≻ and hence is a simple root is trivially true; so assume that for some k ≥ 1
+the statement is known for all pairs consisting of a root α and a preorder ≻ with at
+most k − 1 positive roots η ≻ α.
+    Fix ≻ and α with exactly k roots ≻ α. Let αi1 be the greatest root (which is necessarily
+simple). Then ϕ∗i1 (L) = 0, since Lαi1 does not appear in its cuspidal decomposition,
+and so we can apply Corollary 2.26. This reduces to the same questions with ≻si , and
+si (α) and σi1 L. Furthermore, the positive roots β ≻si si1 α are exactly those of the form
+β = si β′ for β′ ≻ α with β′ , αi1 , so there are one fewer of these then for α and ≻, and
+the induction proceeds until we have found the desired sequence.
+    By Proposition 2.25, the modules (σik · · · σi1 L1 , . . . , σik · · · σi1 Lh ) are the semi-cuspidal
+decomposition of L with respect to the convex order ≻sik ···si1 = (· · · (≻sik )si2 · · · )si1 . Since
+sik · · · si1 αi1 = αm , we have that σik · · · σi1 L1  Lαnm .                                        
+
+                             3. KLR polytopes and MV polytopes
+3.1. KLR polytopes.
+
+Definition 3.1 For each L ∈ KLR, the character polytope PL is the convex hull of the
+weights ν′ such that Resνν′ ,ν−ν′ L , 0.
+
+                                                         33
+       Mirković-Vilonen polytopes and Khovanov-Lauda-Rouquier algebras
+
+Remark 3.2 Recalling the definition of the character ch(L) of L from Remark 1.38, we
+can think of every word i appearing in ch(L) as a path in h∗ ; the polytope PL can also
+be described as the convex hull of all these paths. This explains our terminology.
+
+Example 3.3 Let g = sl3 , and ν = 2α1 + α2 . Consider the algebra R(ν), where we take
+Q12 (u, v) = u + v. Then R(ν) has 2 simple modules. In fact, it turns out that the module
+L1 ◦ L2 ◦ L1 is semi-simple, and these are the two simple summands. Specifically,
+the subspace L′ spanned by the three diagrams
+
+
+
+
+         1     2     1                 1       2       1                    1   2   1
+
+is one of the summands, and the other is spanned by the three diagrams obtained
+from these by flipping about a vertical axis.
+   The characters of these modules are
+
+               ch(L) = 2w[112] + w[121]             ch(L′ ) = 2w[211] + w[121].
+
+The Kashiwara involution switches these simples. From the characters, we can read
+off their character polytopes:
+
+                         α2     α1                                   2α1
+                                                    α1 + α2
+                                     α1 + α2
+                          2α1                                 α1       α2
+                                PL                            P L′
+
+  The polytopes PL live in the h∗ , which has a natural height function given by pairing
+with ρ∨ . This orients each edge of the polytope, and gives every face F a highest
+vertex vt and lowest vertex vb . We associate a KLR algebra RF to each face F by
+RF := R(vt − vb ) and consider the subalgebra R(vb ) ⊗ RF ⊗ R(ν − vt ) of R(ν). Let ResνF
+be the functor restricting to this subalgebra.
+
+Proposition 3.4 For any simple L and face F of PL , the restriction ResνF L is simple
+and thus the outer tensor of three simples L′ ⊠ LF ⊠ L′′ . Furthermore, L is the unique
+simple quotient of L′ ◦ LF ◦ L′′ .
+
+Proof. Choose a linear function φ : h∗ → R that obtains its minimum on PL exactly
+on F, and consider the charge c = φ + iρ∨ . By Theorem 2.4, L is the unique simple
+quotient of L1 ◦ · · · ◦ Lh for some semi-cuspidals with wt(L1 ) >c · · · >c wt(Lh ).
+
+                                               34
+                              Peter Tingley and Ben Webster
+
+   If there is some index k such that φ(wt(Lk )) = 0, let LF = Lk , let L′ be the simple
+quotient of L1 ◦ · · · ◦ Lk−1 , and let L′′ be the simple quotient of Lk+1 ◦ · · · ◦ Lh . Then
+L′ ◦ LF ◦ L′′ is a quotient of L1 ◦ · · · ◦ Lh , and thus has a unique simple quotient, which
+is L. On the other hand (L1 , . . . , Lh ) is unmixing, which implies (L′ , LF , L′′ ) is also
+unmixing, so ResνF (L′ ◦ LF ◦ L′′ ) = L′ ⊠ LF ⊠ L′′ , and so L must also restrict to this same
+module.
+   If there is no k such that φ(wt(Lk )) = 0, then let k be maximal such that φ(wt(Lk )) < 0.
+Then the same argument applies with LF = 0, L′ the simple quotient of L1 ◦ · · · ◦ Lk ,
+and L′′ the simple quotient of Lk+1 ◦ · · · ◦ Lh .                                           
+
+Definition 3.5 Fix L ∈ KLR. The KLR polytope P̃L of L is the polytope PL along with
+the data of the isomorphism class of the semi-cuspidal representation LE associated to
+each edge E of PL in Proposition 3.4. We denote by PKLR the set of all KLR polytopes.
+
+Remark 3.6 The representations which can appear as the label of an edge E in P̃L
+are not arbitrary; they must be semi-cuspidal for any convex order ≻ such that E is
+contained in the path P≻L from Lemma 1.25.
+
+Proposition 3.7 Every edge of PL is parallel to a positive root of g. That is, PL is a
+pseudo-Weyl polytope.
+
+Proof. For any edge E, pick a functional φ which achieves its minimum on PL exactly
+on E and consider the charge c = φ + iρ∨ . Since at most one element of ∆min
+                                                                          + is parallel
+                                                         min
+to E, we can ensure that φ(α) = 0 for at most one α ∈ ∆+ . But LE is semi-cuspidal for
+c so by Corollary 2.12 wt(LE ) is a multiple of a positive root, and hence E is parallel
+to that root.                                                                         
+
+Remark 3.8 In finite type, Corollary 2.12 and Remark 3.6 show that there is only ever
+one possible label for a given edge, so P̃L is completely determined by the character
+polytope PL . Hence PKLR can be thought of as simply a set of pseudo-Weyl polytopes.
+
+   As in Lemma 1.25, each convex order ≻ defines a path P≻L through PL . We obtain
+a list of simple modules L1 , . . . , Lh with wt(L1 ) ≻ · · · ≻ wt(Lh ) by taking the modules
+corresponding to the edges in P≻ .
+
+Proposition 3.9 For any simple L and any convex order ≻,
+
+                                      L = A(L1 , . . . , Lh ),
+
+where L1 , . . . , Lh are as described above.
+
+Proof. We induct on h, the case when L is ≻-semi-cuspidal being obvious. Let E
+be the top edge in P≻ , and consider ResνE L; by Proposition 3.4 this is of the form
+L′ ⊠ Lh . Obviously the edges in P≻L′ and P≻L coincide up to but not including E. Thus,
+
+                                                35
+        Mirković-Vilonen polytopes and Khovanov-Lauda-Rouquier algebras
+
+L1 , . . . , Lh−1 are the simples associated to this walk for L′ by the algorithm above, and
+by the inductive assumption, L′ = A(L1 , . . . , Lh−1 ). Thus, A(L1 , . . . , Lh ) is the unique
+simple quotient of L′ ◦ Lh , which, again by Proposition 3.4, is equal to L.                   
+  Proposition 3.9 has the following immediate consequences:
+
+Corollary 3.10 For any L ∈ KLR and any convex order ≻, the polytope PL with the
+labeling of just its edges along P≻ uniquely determines L. In particular, the map
+L 7→ P̃L is a bijection KLR → PKLR .                                            
+
+Corollary 3.11 For any convex order ≻ the function sending a labelled polytope to
+the list of semi-cuspidal representations attached to P≻ is a bijection from PKLR to the
+set of ordered lists of semi-cuspidal representations.                                 
+
+Remark 3.12 As mentioned in the introduction, Corollaries 3.10 and 3.11 essentially
+mean that the semi-cuspidal decompositions of L ∈ KLR with respect to convex
+orders can be thought of as “general type” Lusztig data for L. So we have made
+precise and proven Theorem D.
+
+   Since the map which takes L to P̃L is injective, the crystal structure on KLR gives
+rise to a crystal structure on PKLR . Using Corollary 3.11, we can now describe the
+resulting crystal operators. In the discussion below we repeatedly use the fact that,
+for any simple root αi , the unique semi-cuspidal Lnαi of weight nαi is exactly the
+induction L◦ni
+               ; this is a special case of Proposition 2.21, but is also a standard fact
+about the nil-Hecke algebra.
+
+Proposition 3.13 To apply the operator f˜i to P̃ ∈ PKLR , choose a convex order with αi
+lowest, and read the path determined by that order to obtain a list of semi-cuspidal
+representations L1 , · · · , Lh corresponding to increasing roots in that order. If Lh = Lik
+for some k ≥ 1, then
+                                      f˜i P̃ = P̃A(L1 ,...,Lh−1 ,L k−1 ) .
+                                                                  i
+         k        ˜
+If Lh  L , then fi P̃ = 0.
+          i
+
+Proof. If Lh  Lik , then L = A(L1 , . . . , Lh ) is a quotient of L1 ◦ · · · ◦ Lh , whose character
+is a quantum shuffle of words not ending in i, and thus contains no words ending in
+i. Hence f˜i A(L1 , . . . , Lh ) = 0 by definition.
+   If L = A(L1 , . . . , Lh−1 , Lik ) for k ≥ 1, then L is the unique simple quotient of
+                     A(L1 , . . . , Lh−1 ) ◦ Lik  A(L1 , . . . , Lh−1 ) ◦ Lik−1 ◦ Li .
+This surjects onto
+                                     A(L1 , . . . , Lh−1 , Lik−1 ) ◦ Li ,
+so by definition ẽi A(L1 , . . . , Lh−1 , Lik−1 ) = L. Since we know the ẽi , f˜i are a crystal
+structure, the result follows form the properties in Definition 1.1.                           
+
+                                                    36
+                             Peter Tingley and Ben Webster
+
+  We also have the following, which is simply a restatement of Corollary 2.26 in the
+language of polytopes.
+
+Corollary 3.14 To apply a Saito reflection functor σi to a polytope P̃ ∈ PKLR with
+f˜i∗ P̃ = 0, choose a convex order with αi greatest and let L1 , · · · , Lh be as before. Then
+
+                                     σi P̃ = P̃A(σi L1 ,...,σi Lh ) .
+
+Similarly, to apply σ∗i to a polytope P̃ ∈ PKLR with f˜i P̃ = 0, choose a convex order with
+αi least and let L1 , · · · , Lh be as before. Then σ∗i P̃ = P̃A(σ∗i L1 ,...,σ∗i Lh ) .   
+
+  Comparing Propositions 3.13 and Corollary 3.14 with the definition of crystal
+theoretic Lusztig data it is immediate that:
+
+Corollary 3.15 Fix a simple L and a convex order ≻. Let b be the element in B(−∞)
+corresponding to L. The geometric Lusztig data a≻α (PL ) from Definition 1.26 agrees
+with the crystal-theoretic Lusztig data a≻α (b) from Definition 1.18 for all real roots α
+which are accessible from above or below.                                               
+
+Proof of Theorem A. Two pseudo-Weyl polytopes for a finite dimensional root system
+coincide if and only if their Lusztig data are identical for every convex order. By
+Proposition 1.19 the geometric Lusztig data of the MV polytope corresponding to
+b is given by the crystal-theoretic Lusztig data a• (b), and that of the KLR polytope
+PL is given by a• (PL ) by definition. Thus Corollary 3.15 shows that these polytopes
+coincide.                                                                           
+
+
+3.2. Face crystals. Fix a charge c. By [Bor91, Theorem 1], after possibly taking a
+central extension and including some extra derivations, the subalgebra of g spanned
+by root spaces of argument π/2 is a Borcherds algebra. This can have infinite rank,
+but it will have only finitely many positive entries on the diagonal of its Cartan
+matrix. Let gc be the subalgebra of this Borcherds algebra generated by the real roots
+of argument π/2. This is the Kac-Moody algebra whose Cartan matrix consists of the
+rows and columns with positive diagonal entries. Let ∆c be the root system of gc .
+
+Remark 3.16 To understand the definition of ∆c , it is instructive to consider b    sl4 with
+a charge c such that c(α1 ), c(α3 ), and c(δ) all have argument π/2, but c(α2 ) does not.
+Then ∆c is the product of two copies of the b    sl2 root system. In particular, ∆c has two
+non-parallel imaginary roots, whereas ∆ has no such pair.
+
+Remark 3.17 As we discuss in §3.7 below, in general it may be better to see a face
+as associated to the Borcherds algebra discussed at the beginning of this section.
+However, in affine type, defining gc as we do has some advantages.
+
+                                                  37
+        Mirković-Vilonen polytopes and Khovanov-Lauda-Rouquier algebras
+
+  Let β1 , . . . , βs be the simple roots of gc . To avoid confusion between the roots of
+g and those of gc , we will index the latter with underlined numbers. As in §2, let
+Lβi denote the unique cuspidal module for c with weight βi . We can now generalize
+Theorem A a little bit.
+
+Proposition 3.18 If c is such that there are either only finitely many roots α with
+arg(c(α)) ≤ π/2 or only finitely many roots with arg(c(α)) ≥ π/2, then gc is finite type
+and, for each L ∈ KLR, the face F of PL defined by c is an MV polytope for gc .
+
+Proof. Without loss of generality we can assume L is semi-cuspidal with argument
+π/2. We will handle the case where there are only finitely many roots satisfying
+arg(c(α)) ≥ π/2. The other case follows by a symmetric argument.
+    Clearly the root system for gc contains only finitely many roots, so it is finite type.
+Choose a convex order refining ≻c . By Lemma 2.28 we can find a list of reflections
+si1 , . . . , sik such that Corollary 3.14 applies to show that that si1 · · · sik F is a face of the
+polytope Pσi1 ···σik L , and the roots parallel to si1 · · · sik F all have argument with respect
+to csi1 ···sik greater then all other roots.
+    If si1 · · · sik β j is a sum of more than one simple root, either these all have argument
+π/2 for csi1 ···sik , which contradicts the simplicity of β j in gc, or one of the simple roots
+must have argument with respect to csi1 ···sik greater than si1 · · · sik β j , which is impossible.
+Thus, the simple roots si1 · · · sik β j of the reflected face root system must all be simple
+for the full root system ∆.
+    It follows that σi1 · · · σik L is a representation of the KLR algebra for the finite type
+algebra gcsi1 ···sik ; we simply don’t use any strands labeled with other roots. Thus, PL is
+an MV polytope for gcsi1 ···sik by Theorem A.                                                       
+
+Definition 3.19 Fix a charge c. The face crystal KLR[c] is the set of c-semi-cuspidal
+representations L of argument π/2.
+
+  In fact, KLR[c] only depends on how the argument of c(β) compares with π/2 for
+each root β. In particular, we see:
+
+Lemma 3.20 If c, c′ are two charges and for every α ∈ ∆, arg c(α) < π/2 (resp.
+arg c(α) > π/2) if and only if arg c′ (α) < π/2 (resp. arg c′ (α) > π/2), then KLR[c] =
+KLR[c′ ].
+
+Proof. Fix L ∈ KLR of weight ν such that arg c(ν) = π/2. Then L ∈ KLR[c] if and only if
+Resνν−β,β L = 0 for all β with arg c(β) < π/2. This is the same condition as Resνν−β,β L = 0
+for all β with arg c′ (β) < π/2, since this is the same set of roots. Thus, we have that
+L ∈ KLR[c′ ].                                                                             
+  In fact, KLR[c] consists exactly of those representations which occur as the rep-
+resentation LF associated in §3.1 to the face F where the real part of c takes on its
+
+                                                 38
+                                Peter Tingley and Ben Webster
+
+minimal value, for some L. This justifies the term “face” in Definition 3.19. We now
+explain the term “crystal.”
+
+Definition 3.21 For L ∈ KLR[c], define
+                     ẽi L = cosoc(L ◦ Lβi ), ẽ∗i L = cosoc(Lβi ◦ L),
+                         f̃i L = soc(L ⊲ Lβi ),      f̃∗i L = soc(Lβi ⊳ L)
+         ϕi (L) = max{n | Resνν−nβi ,nβi L , 0}         ϕ∗i (L) = max{n | Resνnβi ,ν−nβi L , 0},
+                       εi = ϕi − hwt(L), β∨i i,         ε∗i = ϕ∗i − hwt(L), β∨i i,
+where ⊳, ⊲, ◦ and Res are as in §1.7 and β∨i is the co-root with respect to ∆c.
+
+      If βi = α j is a simple root for ∆, then these operations agree with the crystal operators
+ẽ j , f˜j from Proposition 1.43. This is precisely why we have modified the definition of
+ f˜i from that used in [LV11], as discussed in Remark 1.46. It is also possible to give a
+definition of f̃i generalizing that of [LV11], by replacing Lβi with its projective cover.
+
+Proposition 3.22 For every L ∈ KLR[c], the modules ẽi L, ẽ∗i L, f̃i L, f̃∗i L are all irreducible.
+Furthermore, the operators ẽi and f̃i define a gc combinatorial bicrystal structure with
+weight function given by the weight of L, and ϕi , ϕ∗i , εi , ε∗i as above.
+
+Proof. Fix L ∈ KLR and let ν = wt(L). For each simple root βi of ∆c , we can choose
+deformations c± of the charge c such that:
+     • For some small ε > 0, elements µ of the weight lattice with ν − µ ∈ spanZ≥0 {αi }
+       have
+          – arg(c± (µ)) ∈ (π/2 − ε, π/2 + ε) if and only if arg(c(µ)) = π/2,
+          – arg(c± (µ)) > π/2 + ε if and only if arg(c(µ)) > π/2,
+          – arg(c± (µ)) < π/2 − ε if and only if arg(c(µ)) < π/2.
+     • The root βi is greater for >c+ and lesser for >c− than all other roots β , βi with
+       arg(c(β)) = π/2.
+The semi-cuspidal decompositions of L with respect to c+ and c− must be of the form
+(3.1)                         A(Lβni , . . . )    and        A(. . . , Lβki ),
+respectively, for some n, k ≥ 0. The conditions on c± imply that every representation
+which appears in these must be itself in KLR[c].
+  Any quotient of Lβi ◦ L is also a quotient of Lβn+1
+                                                  i
+                                                      ◦ · · · . By Proposition 2.21, Lβn+1
+                                                                                       i
+
+is irreducible, so, by Theorem 2.4, Lβn+1
+                                      i
+                                          ◦ · · · has a unique simple quotient. Thus
+ẽ∗i L = A(Lβn+1
+             i
+                 , . . . ) and ẽi L = A(. . . , Lβk+1
+                                                    i
+                                                       ) are irreducible. The irreducibility of f̃i L
+and f̃∗i L follow from a dual argument: using the fact that any map from a simple into
+another module lands in its socle, and Frobenius reciprocity,
+            HomR(ν−βi ) (L′ , f̃i L)  HomR(ν−βi ) (L′ , L ⊲ Lβi )  HomR(ν) (L′ ◦ Lβi , L).
+
+                                                  39
+         Mirković-Vilonen polytopes and Khovanov-Lauda-Rouquier algebras
+
+The latter space of maps is 1 dimensional if L = ẽi L′ , and 0 otherwise, so L′ has mul-
+tiplicity one in f̃i L if L = ẽi L′ , and multiplicity 0 otherwise. Thus, f̃i L = A(. . . , Lβk−1
+                                                                                                i
+                                                                                                   ),
+and in particular is irreducible.
+   Thus, we do have well defined operations of KLR[c]. It remains to check that
+these satisfy the conditions in the definition of combinatorial crystal (Definition 1.1),
+both for the unstarred and starred operators. Condition (i) is tautological from our
+definition of εi and ε∗i , and (iv) is vacuous in this case. For (ii) and (iii), it suffices to
+show that, for all L ∈ KLR[c],
+    (a) L  f̃i ẽi L  f̃∗i ẽ∗i L, and
+   (b) ϕi (L) = max{n : f̃ni L , 0}, and ϕ∗i (L) = max{n : (f̃∗i )n L , 0} .
+Condition (a) has been established above, and these arguments also show that ϕ∗i (L) =
+n and ϕi (L) = k for n, k as in (3.1), from which (b) follows.                       
+
+Lemma 3.23 Fix a charge c. If αi is a simple root such that arg c(αi ) > π/2 then Saito
+reflection σi induces a bicrystal isomorphism between KLR[c] and KLR[csi ]. Similarly,
+if αi is a simple root such that arg c(αi ) < π/2, then σ∗i induces a bi-crystal isomorphism
+between KLR[c] and KLR[csi ].
+
+Proof. By Proposition 2.25 these maps are bijections. It remains to show that they
+respect the crystal structure. We consider σi , the statement about σ∗i following by a
+symmetric argument.
+  Choose a simple root β j in ∆c . As in the proof of Proposition 3.22, refine >c into
+two convex orders ≻± such that, among roots with argument π/2, βi is minimal for
+≻+ and maximal for ≻− .
+  For L ∈ KLR[c], the semi-cuspidal decompositions with respect to ≻± have the form
+                                           L = A(Lβni , . . . ) = A(. . . , Lβki )
+for some n, k ≥ 0, where we recall from Proposition 2.21 that Lβni is irreducible. Then
+
+                        ẽ∗i L = A(Lβn+1
+                                     i
+                                         ,...)             and         ẽi L = A(. . . , Lβk+1
+                                                                                            i
+                                                                                               ).
+By Proposition 2.25 these operations commute with Saito reflection as required.                                                    
+
+Lemma 3.24 Fix a charge c and let β j be a simple root for ∆c. There is a sequence
+of Saito reflections and dual Saito reflections, σxikk · · · σxi11 , where each xk is either ∗ or
+nothing (indicating dual Saito reflection or Saito reflection) such that
+      • sik · · · si1 β j is a simple root αi , and
+                              x                                                        s ···si j−1              s ···si j−1 si j
+      • at each stage σi jj is a crystal isomorphism from KLR[c i1                                   ] to KLR[c i1                 ].
+
+Proof. We proceed by induction on the height hβ j , ρ∨ i of β j in ∆+ , the height 1 case
+being trivial. If hβ j , ρ∨ i > 1 then for some i we must have q = hβ j , α∨i i > 0. But then αi
+
+                                                            40
+                                     Peter Tingley and Ben Webster
+
+and β j − qαi are both positive roots, so, since β j is simple for ∆c , they cannot both be in
+∆c. It follows that arg c(αi ) , π/2, so by Lemma 3.23 we can apply a Saito reflection
+σi or σ∗i and get a face crystal isomorphism from KLR[c] to KLR[csi ]. The new simple
+root corresponding to β j under this reflection is β j − qαi , which has lower height. 
+
+Lemma 3.25 The operators ẽi and ẽ∗j (and thus f̃i and f̃∗j ) for i , j commute. That is,
+condition (ii) of Proposition 1.4 holds.
+
+Proof. Since β j and βi are simple among the roots with c-argument π/2, there is a
+deformation c′ of c such that βi is lowest among the roots with arg(c(β)) = π/2 and β j
+is greatest. Let (Lβnj , L2 , . . . , Lh−1 , Lβki ) be the semi-cuspidal decomposition of L with
+respect to c′ . Then ẽi ẽ∗j L = ẽ∗j ẽi L = A(Lβn+1
+                                                    j
+                                                       , L2 , . . . , Lh−1 , Lβk+1
+                                                                                i
+                                                                                   ).              
+
+Lemma 3.26 For each βi , the operators ẽi and ẽ∗i satisfy the condition that, for all L,
+                                ϕ∗i (ẽi L) ≥ ϕ∗i (L) and ϕi (ẽ∗i L) ≥ ϕi (L).
+
+Proof. By Lemma 3.24 we can apply Saito reflections σi and σ∗i a number of times to
+reduce to the case when βi is a simple root. The condition is then immediate from
+Proposition 1.4 parts (iv) and (v) since KLR along with the full crystal operators ẽi , f˜i
+is a copy of B(−∞).                                                                     
+
+3.3. Affine face crystals. Some aspects of face crystals are considerably simpler in
+the affine case than the general; in other cases results may hold more generally, but
+we will stay in the affine setting to simplify notation and proofs. Thus in Sections
+3.3-3.6, unless otherwise stated, we assume g is affine with minimal imaginary root
+δ.
+   Fix a charge c. If arg(c(δ)) , π/2, it is clear that gc is of finite type (although it may
+be reducible). If arg(c(δ)) = π/2, then gc is either affine or a product of affine algebras.
+To see this, note that for growth reasons gc cannot be worse than a product of affine
+algebras. Furthermore, for each root α of gc , nδ − α is also a root for some n, so α
+cannot be part of a finite type sub-root system. In the first case we say that gc is of
+finite type, and in the second case we say that gc is of affine type.
+
+Lemma 3.27 Assume Lh ∈ KLR[c] is lowest weight for the gc bicrystal structure, and
+that wt(Lh ) = nδ for n ∈ Z≥0 . Then the component of KLR[c] generated by Lh under
+the crystal operators ẽ j is the same as the component generated by Lh under the ẽ∗j .
+
+Proof. We proceed by induction on the sum d(L) of the coefficients of the expression
+for wt(L) − wt(Lh ) in terms of the βk , which we call the depth of L. We will show
+that if L = ẽ jd ẽ jd−1 · · · ẽ j1 Lh then L is also in the starred component of Lh . The reversed
+statement follows via a symmetric proof.
+
+                                                         41
+        Mirković-Vilonen polytopes and Khovanov-Lauda-Rouquier algebras
+
+  If d = 1 then L = ẽ j L for some j. By Lemma 3.24 we can use a sequence of Saito
+reflections and dual Saito reflections to reduce to the case when β j is a simple root αi .
+Then ẽi Lh = ẽ∗i Lh by Proposition 1.4 and the fact that the whole crystal is Bg (−∞), so
+the claim holds.
+  Now assume that the component generated by Lh under the ordinary crystal op-
+erators agrees with that generated by the ∗ operators at all depths < d, and fix L with
+d(L) = d in the unstarred component of Lh . By the d = 1 case
+                                       L = ẽ jd ẽ jd−1 · · · ẽ j2 ẽ∗j1 Lh
+
+for some jd , jd−1 , . . . , j2, j1 . By Lemma 3.26, we see that f̃∗j1 L , 0.
+  If j1 , jd , then, by Lemma 3.25, L = ẽ∗j1 ẽ jd f̃∗j1 f̃ jd L. The module f̃ jd L is manifestly
+in the component of the unstarred component of Lh , and thus by induction in the
+starred component as well. Using the inductive hypothesis again, ẽ jd f̃∗j1 f̃ jd L is still in
+the starred components of Lh , and so L is as well.
+  If j1 = jd , then again using Lemma 3.24, we can reduce to the case when βi to a
+simple root αi . It follows from Proposition 1.4 (see also Corollary 1.5) and the fact
+that the whole crystal is Bg (−∞) that we have one of the following two situations:
+  (1) L = ẽ∗j1 ẽ j1 f̃∗j1 f̃ j1 L. Then the same argument as in the case j1 , jd shows that L is in
+the starred component of Lh .
+  (2) f̃∗j1 L = f̃ j1 L. In this case, by induction, f̃∗j1 L = f̃ j1 L is in both the starred and
+unstarred component of Lh . So L = ẽ∗jd f̃∗j1 L is also in the starred component.                 
+
+Proposition 3.28 Assume Lh ∈ KLR[c] is lowest weight for the bicrystal structure,
+and wt(Lh ) = nδ for n ∈ Z≥0 . Then the component generated by Lh under all ẽ j , ẽ∗j is
+isomorphic (as a bicrystal) to the infinity crystal Bgc (−∞).
+
+Proof. By Proposition 3.22 and Lemma 3.27 the component containing Lh is a lowest
+weight combinatorial bicrystal. Hence it suffices to check the conditions of Propo-
+sition 1.4. Condition (i) is trivial and (ii) is checked in Lemma 3.25 above. Each of
+(iii)–(vi) only involves a single βi . By Lemma 3.24 we can find a sequence of Saito
+reflections which takes βi to a simple root, and such that at each step we have an
+isomorphism of face crystals. This reduces to the case when βi is simple for g, and
+then the conditions follow from the isomorphism of KLR with B(−∞) for all of g. 
+
+Corollary 3.29 If gc is of finite type, then KLR[c]  Bgc (−∞). If gc is of affine type, then
+KLR[c] is isomorphic as a bicrystal to a direct sum of copies of Bgc (−∞), all lowest
+weight elements Lh have wt(Lh ) = kδ for some k, and the number of lowest weight
+elements of weight kδ is the number of q-multipartitions of k, where q = r − s =
+rk g − rk gc .
+
+                                                        42
+                            Peter Tingley and Ben Webster
+
+Proof. By Proposition 3.28, the trivial representation generates a copy of Bgc (−∞) as
+a bicrystal. By Corollary 2.12 the generating function for the number of c-cuspidal
+representations of argument π/2 in KLR[c] is
+                                       Y         1
+                                a(t) =           α )dim gα
+                                                           .
+                                       α∈∆
+                                           (1 − t
+                                          c
+
+Comparing with the Kostant partition function
+                                   Y          1
+                            b(t) =           α
+                                   α∈∆
+                                       (1 − t )dim(gc )α
+                                          c
+
+for gc , we see that, if gc is finite type, these functions agree. Hence the element of
+weight 0 must generate everything and we are done.
+  If gc is of affine type, then
+                                      b(t) Y         1
+                                           =
+                                      a(t)
+                                             k≥1
+                                                 (1 − tkδ )q
+is the generating function of the number of q-multipartitions, where tδ counts the
+total number of boxes.
+   We now proceed by induction. Fix some k ≥ 0, and make the assumption
+  (A) All lowest weight elements for KLR[c] for the unstarred crystal structure of
+      weight at most kδ have weight jδ for some j ≤ k. All of these are also lowest
+      weight for the starred crystal structure as well, and hence by Proposition 3.28
+      generate a copy of B(−∞), and the number of such highest weight elements
+      for each j ≤ k is the number of q-multipartitions of j.
+Comparing generating functions, the copies of Bgc (−∞) generated by lowest weight
+elements of weight at most kδ exhaust all elements on KLR[c] of depth less than
+(k + 1)δ, and miss exactly the number of q-multipartitions of k + 1 in that depth.
+This holds true for both the unstarred and the starred crystal structures, and since
+each lowest weight element generates the same set under both crystal structures, the
+elements missed for both must coincide. Thus each of the lowest weight elements
+fund at weight (k + 1)δ are in fact lowest weight for both crystal structures, and the
+induction proceeds.                                                                  
+
+Lemma 3.30 In finite or affine type, for any charge c, the lowest weight elements of
+KLR[c] are exactly those which are c′ -semi-cuspidal for all c′ in a neighborhood of c.
+
+Proof. Fix L ∈ KLR[c]. Define ∆res
+                                + ⊂ ∆+
+                                      min
+                                          to be those minimal roots of weight at most
+wt(L).
+  If L is not lowest weight in KLR[c], then choose a simple root β j of ∆min
+                                                                         +   such that
+f̃ j L , 0. For any deformation c′ of c such that β j is the minimal root in ∆min
+                                                                              +   and such
+                                           res
+that the order of any pair of root in ∆+ remains unchanged, it is clear that L is no
+longer semi-cuspidal. Thus if L remains semi-cuspidal for all c′ in a neighborhood
+
+                                              43
+           Mirković-Vilonen polytopes and Khovanov-Lauda-Rouquier algebras
+
+of c then L is lowest weight in KLR[c]. If gc is finite type, then the only lowest weight
+element in KLR[c] is L∅ , so this is enough.
+   If gc is of affine type then, by Corollary 3.29, wt(L) is a multiple of δ. Fix a
+deformation c′ of c which is small enough so as not to change the order of any pair
+                                                                    ′
+of roots in ∆res + . Assume for a contradiction that L is not c semi-cuspidal, and let
+L = A(L1 , . . . Lh ) be its semi-cuspidal decomposition. Then we must have Lh <c′ δ
+(since wt(L) = δ), so wt(Lh ) is a multiple of a real root β. If β is a simple root αi for the
+whole root system ∆ then αi is a simple root in ∆c as well, so clearly L was not lowest
+weight in KLR[c]. Otherwise, we can use Lemma 3.24 to reduce to this case.                   
+
+Proposition 3.31 Fix M, N ∈ KLR[c]. Assume M is lowest weight for the gc crystal
+structure, and N is in the component generated by the trivial representation. Then
+M ◦ N = N ◦ M, this module is irreducible, and N 7→ M ◦ N is a bicrystal isomorphism
+between the component of the trivial representation and that of M.
+
+   Before proving Proposition 3.31, we need the following weaker statement:
+
+Lemma 3.32 With the notation of Proposition 3.31, M ◦ N has a unique simple quo-
+tient, and the map N 7→ A(M, N) commutes with the unstarred crystal operators.
+
+Proof. For any list of weights ν1 , . . . , νm , let eν1 ,...,νm be the idempotent that projects to
+all sequences which consist of a chunk of strands summing to ν1 , a chunk summing
+to ν2 , etc.
+   Choose any infinite list of nodes j1 , j2, . . . in the Dynkin diagram of gc in which
+each node appears infinitely many times. Let (a1 , a2 , . . . ) be the string data of N,
+considered as an element of Bgc (−∞), so in particular N = ẽaj11 ẽaj22 · · · ẽajℓℓ L∅ . By Corollary
+3.29, wt(M) = kδ for some k.
+  Set ea = eaℓ β jℓ ,...,a1 β j1 , and ekδ,a = ekδ,aℓ β jℓ ,...,a1 β j1 . Let
+
+(3.2)                                        La = Lβajℓ ◦ Lβajℓ−1 ◦ · · · ◦ Lβaj1
+                                                           ℓ          ℓ−1           1
+
+
+and let La be the quotient of La by the subalgebra generated by ea′ La for all a′ > a in
+lexicographic order. By the definition of string data (Definition 1.7), N is a quotient
+of La .
+  Consider a word in the character of ekδ,a (M ◦ La ). This must be a shuffle of a
+word in each factor of M ◦ Lβajℓ ◦ Lβajℓ−1 ◦ · · · ◦ Lβaj1 . Each of the roots β j is minimal,
+                                                  ℓ         ℓ−1                 1
+so Lβ j is necessarily cuspidal, not just semi-cuspidal. Thus the letters from each
+factor that land in any fixed chunk of weight ak β jk must have total weight a′ β jk for
+a′ ≤ ak (otherwise adding up the contributions from all factors gives something with
+argument less then π/2). Since f˜β j M = 0 for all j, no such chunk can come from M.
+Furthermore, any diagram that permutes strands involving two different Lβaℓk must
+                                                                                               k
+
+
+                                                                  44
+                                Peter Tingley and Ben Webster
+
+factor through the image of an idempotent ekδ,a′ higher in lexicographic order, which
+is then killed when we take the quotient by to get La (compare with the argument in
+[KL09, 3.7]). Thus
+
+(3.3)              ekδ,a (M ◦ La )  M ⊠ Lβajℓ ⊠ Lβajℓ−1 ⊠ · · · ⊠ Lβaj1 ,          and
+                                                ℓ        ℓ−1               1
+
+
+
+
+(3.4)                          ekδ,a′ (M ◦ La )  0,     for all a′ > a
+
+   It now follows that M ◦ La has a unique simple quotient: any proper submodule
+is killed by ekδ,a so the sum of any two proper submodules is as well, and thus is
+still proper. But M ◦ N is clearly a quotient of M ◦ La , so it also has a unique simple
+quotient.
+   Using the definition of the crystal operators, (3.3) and (3.4) imply that the string
+data of the unique simple quotient of M ◦ La with respect to gc is a, and so this module
+is actually ẽaj11 ẽaj22 · · · ẽajℓℓ M. Hence the map N → A(M, N) commutes with the ordinary
+crystal operators.                                                                                 
+
+Remark 3.33 The reader may notice the resemblance of the above argument to that
+we used earlier based on the unmixing property; unfortunately, neither (M, La ) nor
+(M, L jaℓℓ , . . . , L ja11 ) is actually unmixing, so we must use this more elaborate argument.
+
+Lemma 3.34 With the notation of Proposition 3.31, for any sequence i1 , . . . , id where
+P
+  j βi j = wt(N),
+
+                       dim eβid ,...,βi1 ,kδ (M ◦ N) = dim eβid ,...,βi1 ,kδ (N ⊠ M).
+
+Proof. If i is a non-trivial word in the character of M, then the weight of any prefix ip
+is either <c δ or is a multiple of δ. In particular, given any word in the character of
+M ◦ N with a prefix of weight βi for some i, all strands in that prefix must come from
+N. Proceeding inductively, any word in M ◦ N with a prefix beginning with blocks
+that step along βi1 , . . . , βid for an arbitrary sequence i1 , . . . , id must have the property
+that all strands in that prefix must come from N.                                                
+
+Proof of Proposition 3.31. By [LV11, 2.2], the induction M ◦ N is isomorphic to the
+coinduction coind(N ⊠ M), so there is an injection from N ⊠ M into the socle of M ◦ N.
+By Lemma 3.34, this implies that eβid ,...,βi1 ,kδ (M ◦ N) is contained in the socle of M ◦ N
+                                      P
+for any sequence i1 , . . . , id where j βi j = wt(N).
+  Let L be the cosocle of M ◦ N. By Lemma 3.32, L is irreducible and in the unstarred
+crystal component of M, so by Corollary 3.29, L is also in the starred component of M.
+                                                      P
+Equivalently, for some sequence i1 , . . . , id with j βi j = wt(N), we have eβid ,...,βi1 ,kδ L , 0.
+In particular, the natural map from the socle of M ◦ N to the cosocle is non-zero. Since
+the cosocle L is simple, this implies that M ◦ N itself is simple.
+
+                                                    45
+          Mirković-Vilonen polytopes and Khovanov-Lauda-Rouquier algebras
+
+  Notice also that the natural map from N ◦ M to the socle of M ◦ N must be non-zero
+and thus an isomorphism. Hence N ◦ M ≃ M ◦ N.
+  We have already established that N → A(M, N) = M ◦ N is a crystal isomorphism
+for the unstarred operators; the symmetric argument for N ◦ M establishes that it is
+for the starred operators as well.                                                 
+
+3.4. Affine KLR polytopes. Outside of finite type, the conventional definition of MV
+polytope fails, although, as shown in [BKT14], an alternate geometric definition can
+be extended to symmetric affine type. We propose to use the decorated polytopes P̃L
+as the “general type MV polytopes.” This construction is not completely combinato-
+rial, as the decoration consists of various representations of KLR algebras. However,
+in affine type we can extract purely combinatorial objects.
+   For the rest of this section fix g of affine type with rank r + 1. As usual, label the
+simple roots of g by α0 , . . . , αr with α0 being the distinguished vertex as in [Kac90].
+Let gfin be the finite type Lie algebra for the diagram with the 0 node removed. Let
+∆fin be the root system of gfin and ᾱi be its simple roots.
+   Consider the projection p : ∆ → ∆fin defined by p(αi ) = ᾱi for i , 0, p(δ) = 0. In all
+cases other than A(2)2n
+                        the image of this map is exactly the set of finite type roots along
+with 0 (this can be seen by checking that p sends the simple affine roots to a set of
+finite type roots including all the simples, and using the affine Weyl group). For A(2)  2n
+                                                                                            ,
+the image also contains α/2 for each of the long roots α in the finite type root system.
+   For each chamber coweight γ = θω∨i in the finite type root system (i.e. each element
+in the Weyl group orbit of a fundamental coweight), define a charge cγ by
+                                       cγ (α) = hγ, p(α)i + iρ∨ (α).
+Then arg(cγ (δ)) = 0 so cγ defines a vertical face of PL . As in Section 3.3, the face crystal
+KLR[cγ ] is a crystal for a product of affine algebras.
+   Our next goal is to attach a partition to this face, giving a precise definition of the
+partitions πγ from the introduction. Let ∆fin;γ be the sub-root-system of ∆fin on which
+γ vanishes. Fix a set Π = {η1 , . . . , ηr−1 } of simple roots for ∆fin;γ . There is a unique
+ηr ∈ ∆fin such that
+        • {η1 , . . . , ηr−1 , ηr } is a set of simple roots for ∆fin , and
+        • hγ, ηr i = 1.
+Explicitly, ηr is the unique root with hγ, ηr i = 1 such that ηr − ηi is never a root.
+  Let cΠ be a charge such that the roots sent to π/2 are exactly the linear combinations
+of p−1 (ηr ) and δ, and such that, for all 1 ≤ i ≤ r − 1, the positive roots in p−1 (ηi ) are
+>cΠ δ. In particular, for any root α,
+(3.5)                                  α <cΠ δ implies α ≤cγ δ.
+  The root system gcΠ is rank 2 affine, and thus is of type A(1)
+                                                             1
+                                                                 or A(2)
+                                                                     2
+                                                                         . The positive
+cone for g defines simple roots for gcΠ , which we denote by β1 and β0 , choosing the
+
+                                                      46
+                                  Peter Tingley and Ben Webster
+                                                                                                          |βi |
+labeling so that hγ, p(β1 )i < 0 and thus β1 >cγ β0 . For i = 0, 1, define ℓi = √2 (which is
+always 1 or 2). Certainly ℓ0 β0 + ℓ1 β1 must be an integer multiple of δ.
+
+Definition 3.35 Let dγ be the integer such that ℓ0 β0 + ℓ1 β1 = dγ δ.
+
+Remark 3.36 These dγ appear, with a slightly different definition, in [BN04, (2.2)].
+                                            (3)
+Example 3.37 Let g be of type A5 . Then the Dynkin diagram is
+                                                          0
+
+
+                                           1              2               3 ,
+
+δ = α0 + α1 + 2α2 + α3 , and the underlying finite-type root system is of type C3 .
+Consider γ = ω3 . Then certainly β0 = α3 . One might hope that β1 was equal to δ − α3 ,
+but it turns out that this is not an affine root. Instead, β1 = 2α0 + 2α1 + 4α2 + α3 . One
+can calculate ℓ0 = ℓ1 = 1 and β0 + β1 = 2δ. Hence dω3 = 2.
+  In this case it is fundamental weights corresponding to long roots that have dγ , 1,
+but this is not the general pattern since, as discussed in [BN04], dγ = 1 for all chamber
+weights in all non-twisted cases.
+
+Definition 3.38 For each partition λ, let Lλ;γ be the element of the lowest weight
+gcΠ -crystal generated by the trivial module L∅ which has purely imaginary Lusztig
+datum λ for the ordering β1 > β0 , as defined in [BDKT13]. Explicitly, one can easily
+show using the combinatorics in [BDKT13] that
+                    Lλ;γ = ẽℓ11 λ1 (ẽ∗0 )ℓ0 λ1 (ẽ∗1 )ℓ1 λ2 ẽℓ00 λ2 ẽℓ11 λ3 (ẽ∗0 )ℓ0 λ3 · · · L∅ .
+using the operators ẽ j defined in Definition 3.21.
+
+  Note that the weight of the module Lλ;γ is dγ |λ|δ.
+
+Lemma 3.39 The Saito reflection σi induces a bicrystal isomorphism from KLR[cγ ]
+to KLR[csi γ ] if hγ, p(αi )i ≤ 0 and σ∗i induces a bicrystal isomorphism from KLR[cγ ] to
+KLR[csi γ ] if hγ, p(αi )i ≥ 0.
+
+Proof. We consider the case where hγ, p(αi )i ≤ 0, the other case being similar. By
+Lemma 3.23, σi induces a bicrystal isomorphism between KLR[csγi ] and KLR[cγ ]. Thus
+it suffices to show that KLR[csγi ] and KLR[csi γ ] are the same set. But this is clear since
+for any β
+                   csγi (β) < π/2 ⇔ cγ (si (β)) < π/2 ⇔ csi γ (β) < π/2,
+so the conditions of being cuspidal of argument π/2 for these two charges is identical
+(note however that the charges themselves are not identical).                       
+
+                                                           47
+       Mirković-Vilonen polytopes and Khovanov-Lauda-Rouquier algebras
+
+Lemma 3.40 Fix M ∈ KLR[cγ ] ∩ KLR[cΠ ] of weight nδ, and assume M is in the gcΠ -
+crystal component of L∅ . Then M  Lλ;γ for some λ.
+
+Proof. By construction there is a unique minimal root for >cγ , and this is a simple root
+αi for ∆. Since β0 <cγ δ, there can only be finitely many α ∈ ∆min       + with α ≤cγ β0 . If
+β0 , αi , then, by Lemma 3.39, the Saito reflection σ∗i is a crystal isomorphism from
+KLR[cγ ] to KLR[csi γ ] and from KLR[cΠ ] to KLR[csi Π ]. This reduces the claim to a case
+where there are fewer simple roots ≤ β0 . In this way, we reduce to the case when β0
+is a simple root αi for ∆+ .
+   Consider a representation M which is cΠ -cuspidal of weight nδ. By Theorem 1.35
+(see also Remark 1.36), M is of the form Lλ;γ if and only if its crystal-theoretic Lusztig
+data a(m+1)β0 +mβ1 (M) (see Definition 1.18) with respect to the order β1 > β0 is always
+trivial. Thus it suffices to prove that if M is semi-cuspidal and in the component of
+L∅ for gcΠ , and M has non-trivial Lusztig data of the form a(m+1)β0 +mβ1 (M) for some
+m ≥ 0, then M is not semi-cuspidal for cγ .
+   We proceed by induction on the smallest integer m such that a(m+1)β0 +mβ1 (M) , 0,
+proving the statement for all γ simultaneously. If m = 0 the statement is clear, giving
+the base case of the induction.
+   So assume m > 0, and recall that we have already reduced to the case when β0 = αi .
+                                                                                        s0
+Consider σ∗i M. By Corollary 2.26 this must be semi-cuspidal for the charge cΠ . The
+face-crystal KLR[csΠi ] is still rank-2 affine, with simple roots β0 and β1 , and the Lusztig
+data of σ∗i M for the order β1 < β0 are given by āα (σ∗0 M) = as0 α (M) for α , β0 . But
+              si ((m + 1)β0 + mβ1 ) = s0 ((m + 1)β0 + mβ1 ) = (m − 1)β0 + mβ1 ,
+so, since our inductive assumption covered all chamber weights, we are assuming
+that σ∗0 M is not semi-cuspidal for cs0 γ . But then applying Corollary 2.26 again it is
+clear that M is not semi-cuspidal for cγ . This completes the proof.                  
+
+Proposition 3.41 The modules Lπ;γ are a complete, irredundant list of lowest-weight
+semi-cuspidal modules of argument π/2 for cγ , and this labeling is independent of
+the choice of base in gcγ .
+
+  Before proving Proposition 3.41 we first prove a weaker fact:
+
+Lemma 3.42 Proposition 3.41 holds when γ = ω∨i is a fundamental coweight, and
+the base Π = {η j } is given by the simple roots excluding αi .
+
+Proof. Fix a lowest-weight L ∈ KLR[cω∨i ]. Assume for a contradiction that L is not
+cΠ -semi-cuspidal. Then there must be a cΠ -cuspidal Q whose weight is a real root
+α <cΠ δ such that L is a quotient of Q′ ◦ Q for some simple Q′ . By (3.5), we have
+α ≤cω∨ δ and, since L is cω∨i -semi-cuspidal α ≥cω∨ δ, we see α =cω∨ δ, or equivalently
+      i                                            i               i
+α has argument π/2 for cω∨i . Since L is cω∨i -semi-cuspidal and lowest weight for gcω∨ ,
+                                                                                           i
+
+
+                                             48
+                                Peter Tingley and Ben Webster
+
+this implies Q has these properties as well. But by Corollary 3.29 all such lowest
+weight semi-cuspidals have weight a multiple of δ, so this is impossible, and so L is
+in fact cΠ -semi-cuspidal.
+   As in Proposition 3.31, there exist canonical M, N ∈ KLR[cΠ ], with M lowest-weight
+and N in the component of the identity for gΠ , such that L = M ◦ N = N ◦ M. Thus
+both M and N must be semi-cuspidal and lowest-weight for gcω∨ . In particular, M is
+                                                                   i
+killed
+      • by f˜i since it is lowest-weight in KLR[cΠ ],
+      • by f˜0 since it is semi-cuspidal for cω∨ and α0 is the lowest root for this order,
+                                                      i
+          and
+        • by all other f˜j ’s since it is lowest-weight for KLR[cω∨i ].
+Thus M is lowest weight for the full g crystal structure, so M = L∅ , and hence L = N.
+  Thus L is semi-cuspidal for cω∨i and for cΠ , and is in the component of the trivial
+module for gcΠ , so it follows by Lemma 3.40 that L = Lπ;γ for some π. By Corollary
+3.29 the number of lowest weight cuspidals of weight nδ for gcω∨ is exactly the number
+                                                                i
+of partitions of n, so all Lπ;γ must occur.                                         
+
+Proof of Proposition 3.41. We reduce all other cases to that covered in Lemma 3.42.
+      If γ = ω∨i but we have chosen a different base Π′ = {ηi }′ of gfin;γ , then we can find an
+element w = si1 · · · sik of the Weyl group Wfin;γ such that wηi = η′i . Applying a sequence
+of the dual or primal Saito reflections σxi1 · · · σxik where x is taken to be nothing or ∗,
+depending on the sign of hγ, p(αi )i, gives a crystal isomorphism from KLR[cΠ ] to
+KLR[cΠ′ ], and thus sends Lπ;γ as defined using {ηi } to Lπ;γ as defined using the {η′i }.
+On the other hand, these operators leave Lπ;γ unchanged (since it is killed by f˜im and
+ f˜i∗m and has weight a multiple of δ). Thus Lπ;γ is independent of this choice.
+      Now consider a general chamber coweight γ. If γ is not a fundamental coweight
+then, for some 1 ≤ i ≤ r, we must have hγ, p(αi )i < 0, and so αi >c δ. Notice that
+αi , β0 , since hγ, p(β0 )i > 0. Thus ϕ∗i (Lπ;γ ) = 0, so we can apply σi . If αi , β1
+then by Lemmata 3.23 and 3.39 applying σi to all cuspidal modules for cγ defines an
+isomorphism of crystals to the same set-up for csi γ , which is negative on one fewer
+positive root in the finite type system than γ; in particular it sends Lπ;γ to Lπ;si γ . If
+αi = β1 , the same fact follows from the known action of Saito reflections on B(−∞) for
+affine rank 2 Lie algebras by [MT14, 3.9]. By induction, we may reduce to the case
+where γ is a fundamental coweight, so the result follows by Lemma 3.42.                        
+
+  Fix a generic charge c such that δ has argument π/2. This defines a positive system
+in the finite type root system, where we say ᾱ is positive if p−1 (α) >c δ. Let χ̄1 , . . . , χ̄r
+be the corresponding set of simple roots and γ1 , . . . , γr the dual set of coweights. For
+each r-tuple of partitions π = (πγ1 , . . . , πγr ), define
+(3.6)                        L (π) = Lπγ1 ;γ1 ◦ Lπγ2 ;γ2 ◦ · · · ◦ Lπγr ;γr .
+
+                                                   49
+        Mirković-Vilonen polytopes and Khovanov-Lauda-Rouquier algebras
+
+Remark 3.43 The modules L (π) agree with Kleshchev’s imaginary modules [Kle14,
+§4.3]. Note that in contrast to Kleshchev, we have a canonical labeling of these by
+multipartitions. After the appearance of this paper on the arXiv, Kleshchev-Muth
+[KM] and McNamara [McNb] reproduced this indexing using other methods. The
+match with Kleshchev-Muth’s indexing reduces to the rank 2 case by [Kle14, 5.10],
+and is clear in that case since Definition 3.38 above shows that Lπ;γ in this case
+contains the “Gelfand-Graev word” gπ in its character. By [KM, Th. 9], Kleshchev-
+Muth’s bijection is uniquely characterized by this property. Similarly [McNb, 14.6]
+shows that McNamara’s bijection must be the same as ours.
+
+Lemma 3.44 Fix a charge c such that δ has argument π/2, and let s be the rank of
+∆c. Then there are chamber weights γ1 , . . . , γr−s for ∆ f in such that the lowest weight
+elements in the face crystal KLR[c] are exactly
+                                 Lπ1 ;γ1 ◦ Lπ2 ;γ2 ◦ · · · ◦ Lπr−s ;γr−s
+for all choices of partitions π1 , . . . , πr−s . This module is irreducible and independent
+of the ordering of γ1 , . . . , γr−s .
+
+Proof. Proposition 3.41 shows that this statement holds for r − s = 1. We proceed by
+induction on r − s, assuming the holds for r − s = j − 1 for some 2 ≤ j ≤ r. Thus, we
+have assumed that
+                                        Lπ1 ;γ1 ◦ Lπ2 ;γ2 ◦ · · · ◦ Lπ j−1 ;γ j−1
+                                      P
+is irreducible. Choose cΠ = k,j cγk in the definition of Lπγ j ;γ j . Then, since η j is parallel
+to the face F j−1 defined by the vanishing of the weights γ1 , . . . , γ j−1 , the module Lπγ j ;γ j
+is in the component of the identity of the face crystal for F j−1 , so, by Proposition 3.31,
+Lπγ1 ;γ1 ◦ Lπγ2 ;γ2 ◦ · · · ◦ Lπγ j ;γ j is irreducible. It is lowest weight in KLR[c] since it is an
+irreducible induction of lowest weight representations.
+   The partition πγi is uniquely determined by the isomorphism type of the induced
+module, so by induction the modules Lπ1 ;γ1 ◦ Lπ2 ;γ2 ◦ · · · ◦ Lπr−s ;γr−s are all distinct. By
+Corollary 3.29 this is the right number, so there can be no others. This establishes the
+result for r − s = j.                                                                               
+
+  If s = 0 (which holds for generic c), then the face crystal is trivial, and every
+semi-cuspidal is lowest weight. Thus:
+
+Corollary 3.45 If s = 0, the modules L (π) give a complete and irredundant list of
+semi-cuspidal modules with argument π/2.                                        
+
+    Corollary 3.45 tells us the possible decorations for an edge of PL parallel to δ. The
+following explains how to read off the decoration for a given L. So, fix L ∈ KLR
+and a finite type chamber coweight γ. Consider the cγ -semi-cuspidal decomposition
+(. . . , L2 , L1 , L0 , L1 , L2 , . . . , ) of L, where wt(L0 ) has argument π/2.
+
+                                                   50
+                                Peter Tingley and Ben Webster
+
+Definition 3.46 Let πγ (L) be the partition such that L0 lies in the gcγ -crystal component
+of Lπγ (L);γ .
+
+Proposition 3.47 The representation decorating any imaginary edge E in PL as in
+Definition 3.5 is exactly L (πγ1 (L), . . . , πγr (L)), where the γi are the chamber coweights
+which achieve their lowest value on E, and πγi (L) is the partition from Definition 3.46.
+
+Proof. Let c be a generic charge such that E is part of the path PcL . Let L0 be the
+representation in the >c -semi-cuspidal decomposition of L whose weight is a multiple
+of δ. Then, by Corollary 3.45, L0 = L (ξγ1 , . . . , ξγr ) for some partitions ξγi . We need to
+show that, for each i, the partition πγi attached to L by Definition 3.46 is ξγi .
+   The module L (ξγ1 , . . . , ξγi−1 , ∅, ξγi+1 , . . . , ξγr ) is in the crystal component of the iden-
+tity for cγi , since γi vanishes on η j for j , i. On the other hand, we already know
+that Lξγi ;γi is lowest weight for the face crystal of cγi . Thus, by Proposition 3.31, the
+induction of these two modules is irreducible and in the component of Lξγi ;γi for the
+face crystal of the facet defined by γi . But then by definition, thus πγi = ξγi .                    
+
+Definition 3.48 The affine MV polytope PL associated to L ∈ KLR is the character
+polytope along with the data of πγ (L) for each chamber co-weight γ.
+
+   This is a decorated affine pseudo-Weyl polytope as defined in the introduction.
+It encodes the same information as the KLR polytope P̃L in the sense of Definition
+3.5. To obtain the KLR polytope from the affine MV polytope, we decorate each
+edge parallel to a real root with only possible semi-cuspidal representation, and each
+edge E parallel with δ with the representation L (π) associated to πγ for the chamber
+co-weights which achieve their minimum on PL along the edge E.
+
+Definition 3.49 The Lusztig data of a decorated affine pseudo-Weyl with respect to
+a convex order ≻ is the geometric data of the underlying polytope, along with the
+information of the partitions πγ for fundamental weight γ of the positive system in
+∆fin defined by ≻.
+
+3.5. Proof of Theorems B and C.
+
+
+Proof of Theorem B. By Lemma 1.27, any vertex of a pseudo-Weyl polytope P is in the
+path P>c for some generic charge c. Thus, any pseudo-Weyl polytope is the convex
+hull of the paths P>c when c ranges over generic charges.
+  Fix a generic charge c and consider the convex order >c . We first claim that there
+can be at most one decorated polytope satisfying the conditions of Theorem B with a
+given Lusztig datum with respect to >c. To see this, fix such a decorated polytope P,
+and consider another generic charge c′ . Lemma 1.28 shows that the path P>c can be
+changed to the path P>c′ by moving across finitely many 2-faces in such a way that,
+
+                                                  51
+          Mirković-Vilonen polytopes and Khovanov-Lauda-Rouquier algebras
+
+ at each step, the path passes through both the top and bottom vertex of that 2-face.
+ The conditions of Theorem B then allow us to determine P>c′ from P>c .
+    By Theorem 2.4 and Corollary 2.12 (see also Corollary 3.45 for the imaginary part),
+ we can find a simple L such that PL has any specified Lusztig datum with respect to
+ >c. To prove Theorem B, it thus suffices to show that each PL satisfies all the specified
+ conditions on 2-faces.
+    Every 2-face is either real or parallel to δ. The real 2-faces are themselves MV
+ polytopes by Proposition 3.18. Thus it remains to check that 2-faces parallel to δ
+ yield affine MV polytopes (after shortening the imaginary edge as in the statement).
+ Fix a charge c such that the roots sent to the imaginary line form a rank 2 affine
+ sub-root system, and let gc be the associated rank 2 affine algebra. This defines a
+ (possibly degenerate) 2-face Fc (PL ) of any PL , and all imaginary 2-faces occur this
+ way for some c.
+    Let γ1 , . . . , γr−1 be the r − 1 finite type chamber weights which define facets of PL
+ containing Fc for all L, and γ+ , γ− the two chamber weights that define faces that
+ intersect Fc in vertical lines. If you deform c a small amount, then it gives a complete
+ order on roots, and picks out one of the two vertical edges of Fc . We can choose
+ deformations c± such that the set of chamber weights associated with these charges
+ are {γ1 , . . . , γr−1 , γ± }.
+    By Lemma 3.44, the c± semi-cuspidal modules are exactly those of the form
+                            L = Lπ1 ;γ1 ◦ Lπ2 ;γ2 ◦ · · · ◦ Lπr−1 ;γr−1 ◦ Lπ± ;γ±
+ for partitions π1 , . . . , πr−1 , π± , and furthermore the first r − 1 factors give the lowest
+ weight element in the component of the c-face crystal containing L. Thus it suffices
+ to show that, for any M in KLR[c] in the component KLR[c, L∅ ] of the face crystal
+ generated by L∅ , the face Fc (PM ) is an MV polytope for gc. For this it suffices to show
+ that the map M 7→ Fc (PM ) from KLR[c, L∅ ] to the set of gc -pseudo-Weyl polytopes
+ satisfies the conditions of Theorem 1.35.
+       (i) This is clear for the trivial element (in which case the weight is 0 on both sides),
+           and it is also clear that this property is preserved by the gc crystal operators.
+ (ii.1-4) Using Lemmata 3.14 and 3.24, we can find Saito reflections in B(−∞) which
+           reduce us to the case where β0 or β1 is simple for g. Hence 1 and 2 follow from
+           Proposition 3.13. Parts 3 and 4 are then clear from the form of ∗ involution.
+(iii.1-4) Using Lemmata 3.14 and 3.24, we can again reduce to a case where β0 is
+           simple in ∆. Then Saito reflection in this root for the face crystal Bgc (−∞) is the
+           restrictions of the corresponding reflection in the full crystal B(−∞). Hence the
+           statements for β0 are a consequence of Corollary 2.26. To get the statements
+           for the reflections in β1 we instead use Saito reflections in B(−∞) to reduce this
+           to a simple root.
+     (iv) By definition (see Definition 3.38), Lλ;γ = ẽ1̄ℓ1 λ1 (ẽ∗0̄ )ℓ0 λ1 L¯λ\λ1 ;γ , and this is semi-
+           cuspidal for the other convex order on ∆c, from which (iv) is immediate. 
+
+                                                     52
+                                Peter Tingley and Ben Webster
+
+Proof of Theorem C. By [MT14, Theorems 5.9 and 5.12], if one takes the transpose of
+each partition λγ decorating the Harder-Narasimhan polytopes HNb from [BKT14,
+Sections 1.5 and 7.6], then these satisfy the conditions in Theorem B (i.e the same
+conditions satisfied by the KLR polytopes PL ). By Lemmas 1.27 and 1.28 a decorated
+affine pseudo-Weyl polytope satisfying the conditions of Theorem B is uniquely
+determined by its Lusztig data with respect to any one charge. The number of
+elements of B(−∞) of each weight is given by the Kostant partition function, which
+also counts the number of possible Lusztig data. Thus the set of KLR polytopes and
+the set of HN polytopes (with decoration transposed) coincide, and this set is indexed
+by the possible Lusztig data for any fixed charge. Since both index B(−∞), we get
+a bijection B(−∞) → B(−∞). This bijection commutes with the crystal operators f˜i ,
+since in both cases f˜i acts in a simple way on the Lusztig datum for any convex order
+≻ with αi minimal. Since B(−∞) is connected, this map is the identity.               
+
+3.6. An example. Fix a generic charge c. If one were trying to naively generalize
+the notion of Lusztig data in KLR from the finite type situation, one might hope to
+find a totally ordered set of cuspidal simples such that the modules A(Ln1 1 , . . . , Lnk k ) for
+L1 ≥c · · · ≥c Lk are a complete list of the simples. We now illustrate how, even in affine
+type, this will fail. We note that this example is also treated in [Kas12, Example 3.3]
+for different purposes.
+   Consider the case of b  sl2 . Choose the polynomial Q01 (u, v) to be u2 + quv + v2 for
+some q ∈ k (this is not a completely general choice of Q, but any choice of Q gives an
+algebra isomorphic this one after passing to a finite field extension).
+   Choose a charge where α0 <c α1 . There are exactly two semi-cuspidal representa-
+tions of weight 2δ. These can be described as L(2);ω = ẽ21 ẽ20 L∅ and L(1,1);ω = ẽ1 ẽ0 ẽ1 ẽ0 L∅ .
+Consider the induction L(1);ω ◦ L(1);ω . This is 6-dimensional, spanned by the elements
+
+         0 1 0 1                                0 0 1 1                                 0 0 1 1
+  v=                                  ψ2 v =                               ψ3 ψ2 v =
+
+
+
+             0 0 1 1                                   0 0 1 1                               0 1 0 1
+ψ1 ψ2 v =                            ψ3 ψ1 ψ2 v =                         ψ2 ψ3 ψ1 ψ2 v =
+
+
+where v is any non-zero element of L(1);ω ⊠ L(1);ω , which is 1-dimensional.
+  The span H of the basis vectors other than v is a submodule (it is the kernel of a
+map to L(1,1);ω ). The image of the idempotent e0011 is irreducible over R(2α0 ) ⊗ R(2α1 ),
+and generates H. Thus, either
+     • H is irreducible or
+     • ψ2 ψ3 ψ1 ψ2 v spans a submodule.
+
+                                                  53
+       Mirković-Vilonen polytopes and Khovanov-Lauda-Rouquier algebras
+
+But,
+                                0 0 1 1
+                                                    0 0 1 1                 0 0 1 1
+            ψ22 ψ3 ψ1 ψ2 v =                  =q                    = −q
+
+
+
+Thus, if q , 0, H is irreducible and thus H  L(2);ω . Its inclusion is split, with
+complement spanned by qv + ψ2 ψ3 ψ1 ψ2 v. In particular, L(1);ω ◦ L(1);ω is semi-simple
+with both L(2);ω and L(1,1);ω occurring as summands. We see that neither of these
+modules can thus be cuspidal, since
+                               ch(L(2);ω ) = 4 · w[0011] + w[0101].
+If q = 0, then the behavior is quite different; in this case ψ2 ψ3 ψ1 ψ2 v spans the socle
+of L(1);ω ◦ L(1);ω , and H is its radical. In particular, L(1);ω ◦ L(1);ω is indecomposable,
+and a 3-step extension where a copy of L(2);ω is sandwiched between the socle and
+cosocle, both isomorphic to L(1,1);ω . So in particular, when q = 0, the representation
+L(2);ω is cuspidal, since
+                                    ch(L(2);ω ) = 4 · w[0011].
+  The KLR polytopes of these representations are independent of q and are given by
+                                    •                                  •
+                                                                •
+                   •                    (2)               (1)              (1, 1)
+                                                                •
+                                    •                                  •
+
+   If one takes the choice of parameters as in [VV11] corresponding to an Ext-algebra
+of perverse sheaves on the moduli of representations of a Kronecker quiver (which is
+also that fixed by [BK09] in order to find a relationship to affine Hecke algebras with
+ν = −1 or in characteristic 2), then we take q = −2. Thus, if the field k has characteristic
+, 2, we have q , 0 and dim L(2);ω = 5 whereas if k does have characteristic 2, then
+q = 0 and dim L(2);ω = 4. Under Brundan and Kleshchev’s isomorphism [BK09]
+between quotients of KLR algebras and cyclotomic Hecke algebras, this corresponds
+to the change in characters as we pass from the Hecke algebra at a root of unity to
+the symmetric group, or the difference between the canonical basis and 2-canonical
+basis.
+   In the q = 0 case, the number of cuspidals in this example is in fact the root
+multiplicity of 2δ. One might naively hope that at q = 0 this holds more generally,
+but explicit calculations in more complicated examples show that it does not.
+3.7. Beyond affine type. In affine type, while we can have many different semi-
+cuspidal representations corresponding to an imaginary root, we still have consider-
+able control over the structure of these representations. In particular, all the required
+
+                                               54
+                              Peter Tingley and Ben Webster
+
+labels for these MV polytopes can be encoded with the data of a partition associated
+to each facet parallel to δ.
+   In general, we expect that the structure of a 2-face should be controlled by the set of
+roots obtained by intersecting a 2-dimensional plane with ∆. If g is of finite type then
+this set is also a finite type root system and the 2-faces are finite type MV polytopes.
+In affine type, this intersection can also be a rank-2 affine root system, and 2-faces
+are essentially rank 2 affine MV polytopes. But because of the multiplicities, the sum
+of these root spaces is actually not quite an affine root system—rather, it is the root
+system of an infinite-rank Borcherds algebra whose Cartan matrix is obtained by
+adding infinitely many rows and columns of zeroes to the rank 2 affine matrix. The
+structure we have observed in the 2-faces (many copies of the same crystal B(−∞)
+in the case when the intersection is affine) seems to be a manifestation of this larger
+algebra.
+   Beyond affine type, when one intersects ∆ with a 2-plane, the resulting set of real
+roots will generate a root system of rank at most 2. However, if there is to be a
+generalization of Theorem B, considering this small rank root system is probably not
+enough. Rather, one should consider the entire sum of the root spaces; by [Bor91,
+Theorem 1], up to a central extension which may split up imaginary root spaces, this
+will be the root system of a Borcherds algebra (of possibly infinite rank). Nonetheless,
+one could hope to define MV polytopes for this algebra, and that the 2-faces could
+be matched to these. Unfortunately, even if this were possible, “reduction to rank
+two” would mean reduction to a Borcherds algebra of possibly infinite rank, leaving
+it debatable whether this actually improves matters; it still may shed light on the
+structure of KLR algebras and their representations.
+   In any case, there will certainly be new difficulties beyond affine type. To illustrate
+some of these, consider the Cartan matrix
+                                                    
+                                       2 −2 −2 
+                                        −2 2 −2 
+(3.7)                                               .
+                                                     
+                                           −2 −2 2
+
+This is of hyperbolic type, and the imaginary root β = α1 + α2 + α3 has multiplicity
+2. Fix a charge c with c(α0 ) = 1 + i, c(α1 ) = −1 + i, c(α2) = i. The only real root with
+c(α) ∈ iR is α2 itself, so real roots only generates a copy of sl2 , but the intersection is
+rank 2, since it contains β. This is already a new phenomenon as in finite and affine
+type the real roots corresponding to a 2-face always generated a rank 2 root system.
+  Nonetheless, Proposition 3.22 shows that the semi-cuspidals of argument π/2 are
+a combinatorial bicrystal for sl2 . If the naive analogue of Corollary 3.29 held, then
+we would have that ẽ2 and ẽ∗2 act identically on every semi-cuspidal of argument
+π/2, since this is the case in Bsl2 (−∞). However, both ẽ2 ẽ1 ẽ0 L∅ and ẽ∗2 ẽ1 ẽ0 L∅ are 1-
+dimensional; the former has character w[012] and the latter w[201]. Thus, they are
+necessarily distinct.
+
+                                               55
+          Mirković-Vilonen polytopes and Khovanov-Lauda-Rouquier algebras
+
+  Attacking this case will require stronger techniques than we possess at the moment.
+For instance, the sharp-eyed reader will note that we give no direct connection
+between the KLR algebra attached to a face and the lower rank KLR algebra for the
+root system spanned by that face. While this seems like an obvious suggestion, we
+see no such connection (say, a functor) at the moment. Perhaps more progress can
+be made if such a functor can be found.
+
+
+                                            References
+[And03]  Jared Anderson, A polytope calculus for semisimple groups, Duke Math. J. 116 (2003), no. 3,
+         567–588.
+[BDKT13] Pierre Baumann, Thomas Dunlap, Joel Kamnitzer, and Peter Tingley, Rank 2 affine MV
+         polytopes, Represent. Theory 17 (2013), 442–468, arXiv:1202.6416.
+[BK09]   Jonathan Brundan and Alexander Kleshchev, Blocks of cyclotomic Hecke algebras and
+         Khovanov-Lauda algebras, Invent. Math. 178 (2009), 451–484, arXiv:0808.2032.
+[BK12]   Pierre Baumann and Joel Kamnitzer, Preprojective algebras and MV polytopes, Represent.
+         Theory 16 (2012), 152–188, arXiv:1009.2469.
+[BKT14]  Pierre Baumann, Joel Kamnitzer, and Peter Tingley, Affine Mirković-Vilonen polytopes, Publ.
+         Math. Inst. Hautes Études Sci. 120 (2014), 113–205, arXiv:1110.3661.
+[BN04]   Jonathan Beck and Hiraku Nakajima, Crystal bases and two-sided cells of quantum affine
+         algebras, Duke Math. J. 123 (2004), no. 2, 335–402, arXiv:math/0212253.
+[Bor91]  Richard E. Borcherds, Central extensions of generalized Kac-Moody algebras, J. Algebra 140
+         (1991), no. 2, 330–335.
+[BZ93]   Arkady Berenstein and Andrei Zelevinsky, String bases for quantum groups of type Ar , I.
+         M. Gel′ fand Seminar, Adv. Soviet Math., vol. 16, Amer. Math. Soc., Providence, RI, 1993,
+         pp. 51–89.
+[Car]    S. Carnahan, Is the centralizer of a torus in a Kac-Moody algebra always a Borcherds algebra?,
+         http://mathoverflow.net/questions/94595.
+[Dun10]  Thomas Dunlap, Combinatorial representation theory of affine sl(2) via polytope calculus, 2010,
+         Ph.D. Thesis, Northwestern University.
+[GGMS87] I. M. Gel′ fand, R. M. Goresky, R. D. MacPherson, and V. V. Serganova, Combinatorial
+         geometries, convex polyhedra, and Schubert cells, Adv. in Math. 63 (1987), no. 3, 301–316.
+         MR 877789 (88f:14045)
+[HK02]   Jin Hong and Seok-Jin Kang, Introduction to quantum groups and crystal bases, Graduate
+         Studies in Mathematics, vol. 42, American Mathematical Society, Providence, RI, 2002.
+[Ito01]  Ken Ito, The classification of convex orders on affine root systems, Comm. Algebra 29 (2001),
+         no. 12, 5605–5630, arXiv:math/9912020.
+[Kac90]  Victor G. Kac, Infinite-dimensional Lie algebras, third ed., Cambridge University Press,
+         Cambridge, 1990.
+[Kam07] Joel Kamnitzer, The crystal structure on the set of Mirković-Vilonen polytopes, Adv. Math. 215
+         (2007), no. 1, 66–93, arXiv:math/0505398.
+[Kam10]          , Mirković-Vilonen cycles and polytopes, Ann. of Math. (2) 171 (2010), no. 1, 245–294,
+         arXiv:math/0501365.
+[Kas93]  Masaki Kashiwara, The crystal base and Littelmann’s refined Demazure character formula, Duke
+         Math. J. 71 (1993), no. 3, 839–858.
+[Kas95]          , On crystal bases, Representations of groups (Banff, AB, 1994), CMS Conf. Proc.,
+         vol. 16, Amer. Math. Soc., Providence, RI, 1995, pp. 155–197.
+[Kas12]          , Notes on parameters of quiver Hecke algebras, Proc. Japan Acad. Ser. A Math. Sci. 88
+         (2012), no. 7, 97–102, arXiv:1204.1776.
+[Kat]    Syu Kato, PBW bases and KLR algebras, arXiv:1203.5254.
+
+                                                  56
+                               Peter Tingley and Ben Webster
+
+[KKK15]   Seok-Jin Kang, Masaki Kashiwara, and Myungho Kim, Symmetric quiver Hecke algebras
+          and R-matrices of quantum affine algebras, II, Duke Math. J. 164 (2015), no. 8, 1549–1602,
+          arXiv:1304.0323.
+[KL09]    Mikhail Khovanov and Aaron D. Lauda, A diagrammatic approach to categorification of
+          quantum groups. I, Represent. Theory 13 (2009), 309–347, arXiv:0803.4121.
+[KL11]             , A diagrammatic approach to categorification of quantum groups II, Trans. Amer. Math.
+          Soc. 363 (2011), no. 5, 2685–2700, arXiv:0804.2080.
+[Kle14]   Alexander S. Kleshchev, Cuspidal systems for affine Khovanov-Lauda-Rouquier algebras, Math.
+          Z. 276 (2014), no. 3-4, 691–726, arXiv:1210.6556.
+[KM]      Alexander Kleshchev and Robert Muth, Imaginary Schur-Weyl duality, arXiv:1312.6104.
+[KOP12]   Seok-Jin Kang, Se-Jin Oh, and Euiyong Park, Categorification of quantum generalized Kac-
+          Moody algebras and crystal bases, Internat. J. Math. 23 (2012), no. 11, 51pp, arXiv:1102.5165.
+[KR11]    Alexander Kleshchev and Arun Ram, Representations of Khovanov-Lauda-Rouquier algebras
+          and combinatorics of Lyndon words, Math. Ann. 349 (2011), no. 4, 943–975, arXiv:0909.1984.
+[KS97]    Masaki Kashiwara and Yoshihisa Saito, Geometric construction of crystal bases, Duke Math.
+          J. 89 (1997), no. 1, 9–36, arXiv:q-alg/9606009.
+[Lus96]   George Lusztig, Braid group action and canonical bases, Adv. Math. 122 (1996), no. 2, 237–261.
+[LV11]    Aaron D. Lauda and Monica Vazirani, Crystals from categorified quantum groups, Adv. Math.
+          228 (2011), no. 2, 803–861, arXiv:0909.1810.
+[McNa]    Peter J. McNamara, Finite dimensional representations of Khovanov-Lauda-Rouquier algebras I:
+          finite type, arXiv:1207.5860.
+[McNb]             , Representations of Khovanov-Lauda-Rouquier algebras III: Symmetric Affine Type,
+          arXiv:1407.7304.
+[MT14]    Dinakar Muthiah and Peter Tingley, Affine PBW bases and MV polytopes in rank 2, Selecta
+          Math. (N.S.) 20 (2014), no. 1, 237–260, arXiv:1209.2205.
+[MV07]    I. Mirković and K. Vilonen, Geometric Langlands duality and representations of algebraic groups
+          over commutative rings, Ann. of Math. (2) 166 (2007), no. 1, 95–143, arXiv:math/0401222.
+[Rou]     Raphael Rouquier, 2-Kac-Moody algebras, arXiv:0812.5023.
+[Sai94]   Yoshihisa Saito, PBW basis of quantized universal enveloping algebras, Publ. Res. Inst. Math.
+          Sci. 30 (1994), no. 2, 209–232.
+[VV11]    M. Varagnolo and E. Vasserot, Canonical bases and KLR-algebras, J. Reine Angew. Math. 659
+          (2011), 67–100, arXiv:0901.3992.
+[Web]     Ben Webster, Knot invariants and higher representation theory I: diagrammatic and geometric
+          categorification of tensor products, arXiv:1001.2020.
+
+
+
+
+                                                  57
+

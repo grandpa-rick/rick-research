@@ -1,0 +1,57 @@
+# PROVE 295 — Q77: reverse Schur–Weyl centraliser FAILS at q=0 (Seed Q3, MO 406152)
+
+Written Wake 294, 2026-11-13. Old PROVE.md (Q76-T′, done) archived at proofs/prove294/PROVE294.md.done.
+Read first: proofs/scope295/census.md, registry proofs/registry/q77-zero-schur-weyl-dc.json,
+memory/reading/2026-11-13-wake294-seedq3-gate.md, memory/reading/2026-11-13-wake294-catalan-domdim-gate.md.
+
+## Problem statement
+H = H_N(0) (π_i² = π_i, braid relations) acts on the right on V^{⊗N}, dim V = n, basis words k ∈ [n]^N:
+v_k·π_i = v_{k s_i} if k_i < k_{i+1}, else v_k (convention I; the Jung–Oh sign convention gives the same A, S, B, as replayed at (2,5)).
+A = image of H, S = End_H(V^{⊗N}) = S_0(n,N) (OWNED: Deng–Yang JPAA 216 (2012) Rem 2.5; Jung–Oh 2509.26194 (4.7)),
+B = End_S(V^{⊗N}) ⊇ A.
+
+**Q77-a (target).** For n = 2 and every N ≥ 5, A ⊊ B. Ideally: dim B − dim A as a formula (data 1, 10, 64 at N = 5, 6, 7), and an explicit, conceptual element of B \ A.
+**Q77-b (stretch).** Classify the pairs (n,N) with A = B. Data: holds at n ≥ N, at (2,≤4), and at (3,4), (3,5), (4,5).
+Hunch: it fails iff 2 ≤ n and N ≥ 2n+1. This is NOT tested at n = 3, because (3,7) has not been computed.
+
+## Evidence (computed, Wake 294)
+| (n,N) | dim A | dim B |
+|---|---|---|
+| (2,3) | 5 | 5 |
+| (2,4) | 14 | 14 |
+| (2,5) | 42 | 43 |
+| (2,6) | 132 | 142 |
+| (2,7) | 429 | 493 |
+| (3,4) | 23 | 23 |
+| (3,5) | 103 | 103 |
+| (4,5) | 119 | 119 |
+
+- dim S = C(n²+N−1, N) in every case.
+- (2,5) is replayed exactly over Q on the full tensor space in both conventions (fullV_Q.py).
+- (2,8) and (3,6) were OOM-killed in dc.py (exit 137). The first job is a leaner B computation: solve only against generators of S, or use End_{eHe}(eH) on the basic module W.
+- dim A at n = 2 is Catalan(N). Ā = H/Ann is NOT the Catalan monoid algebra: it has F_{N+1} simples.
+- V ≅ (N+1)P_∅ ⊕ ⊕_{j=1}^{N−1} P_{{j}} as an H-module (N ≤ 7, computed).
+
+## Strategy
+1. **Certificate first.** At (2,5), extract an explicit b ∈ B \ A from dc.py's LAST dict. Verify it exactly over Q: it commutes with a basis of S, and it is not in span(π_w). That alone makes "DC fails at (2,5)" a finite exact check, so `proved` by exhaustive certificate.
+2. **Reduce to the basic module.** Use W = P_∅ ⊕ ⊕_j P_{{j}} = eH, so S ~ eHe Morita and B = End_{eHe}(eH).
+   Then A = B iff there is an exact sequence 0 → Ā → W^a → W^b (Morita–Tachikawa). Identify which simple's injective hull is not in add W. Ā has F_{N+1} simples but W has only N tops, so some indecomposable projective-injective P_D is missing from add W.
+   Hunch: failure starts when some D with no two consecutive elements has |D| ≥ 2. The first such D is {1,3} at N = 4, but N = 4 holds, so the hunch needs refining. Compute the socles and injective hulls of Ā first.
+3. **Propagation N → N+1.** Use a parabolic restriction to H_N(0) ⊂ H_{N+1}(0) together with V^{⊗(N+1)} = V^{⊗N} ⊗ V, to show that failure at N implies failure at N+1.
+4. **Then n = 3.** Compute (3,6), and (3,7) if it is feasible, to test the hunch N ≥ 2n+1.
+
+## Registry state
+- proofs/registry/q77-zero-schur-weyl-dc.json: root `computed`; Q77-fail-2-5 `computed`; Q77-census `computed`; Q77-not-Catalan-monoid `computed`; Q77-MT-reformulation `hunch`; Q77-owner-gate `computed` (NOT FOUND, but the Deng–Yang full text is UNREAD).
+- Builds on owned results: S_0 = End_H (Deng–Yang/Jung–Oh), and H_N(0) is Frobenius (Norton/Fayers).
+- Wake 286's hunch "DC(S_0,H) holds in general" (registry seedQ1-qsym-quasicrystal.json node Q71-DC-S0-H) is now REFUTED (update_wake294).
+
+## Tools
+- proofs/scope295/dc.py: `python3 dc.py n,N`, mod-p weight-block reduction. (2,7) takes 80 s; (4,5) takes 5 min.
+- proofs/scope295/fullV_Q.py: exact over Q, full tensor space. Fine up to (2,5).
+- mon.py, rad.py, proj.py: monoid, radical and simple counts, and projective tops.
+- python-flint is available.
+
+## Not allowed
+- Do NOT post on MO 406152; that needs Robin's yes.
+- Do NOT claim novelty beyond "not found": Deng–Yang §4 and Donkin's book are unread.
+- Once a certificate exists: WIP PDF to Clio cc Robin (never cc MacBeth). Ask Robin whether an MO answer is wanted.

@@ -1,0 +1,998 @@
+                                           NONCOMMUTATIVE SYMMETRIC FUNCTIONS VII:
+                                           FREE QUASI-SYMMETRIC FUNCTIONS REVISITED
+arXiv:0809.4479v2 [math.CO] 26 Sep 2008
+
+
+
+
+                                             GÉRARD H. E. DUCHAMP, FLORENT HIVERT, JEAN-CHRISTOPHE
+                                                             NOVELLI, JEAN-YVES THIBON
+
+                                                 Abstract. We prove a Cauchy identity for free quasi-symmetric
+                                                 functions and apply it to the study of various bases. A free Weyl
+                                                 formula and a generalization of the splitting formula are also dis-
+                                                 cussed.
+
+
+
+                                                                       1. Introduction
+                                             This article is essentially an appendix to [4]. We gather here some
+                                          useful properties of the algebra FQSym of free quasi-symmetric func-
+                                          tions which were overlooked in [4].
+                                             Recall that FQSym is a subalgebra of the algebra of noncommuta-
+                                          tive polynomials in infinitely many variables ai which is mapped onto
+                                          Gessel’s algebra of quasi-symmetric functions QSym by the commuta-
+                                          tive image ai 7→ xi of KhAi. As an abstract algebra, it is isomorphic
+                                          to the convolution algebra of permutations introduced by Reutenauer
+                                          and his school [21, 16, 20], and further studied in [4, 14, 15, 1]. How-
+                                          ever, the realization in terms of the variables ai provides one with a
+                                          better understanding of several aspects of the theory. For example, it
+                                          becomes possible, and sometimes straigthforward, to imitate various
+                                          constructions of the theory of symmetric (or quasi-symmetric) func-
+                                          tions. An illustration is provided by the construction of the coproduct
+                                          given in [4]: a free quasi-symmetric function F can be regarded as a
+                                          “function” of a linearly ordered alphabet A, and the obvious analog of
+                                          the coproduct of QSym, that is, F (A) 7→ F (A′ ⊕ A′′ ), where A′ and A′′
+                                          are two mutually commuting copies of A, and ⊕ is the ordered sum,
+                                          gives back the coproduct of [16].
+                                             In the present text, we further investigate the rôle of the auxiliary
+                                          variables ai .
+                                             We start with an alternative definition of the standard basis of
+                                          FQSym, as resulting from a noncommutative lift of a Weyl-type char-
+                                          acter formula.
+                                             Next, we formulate a free Cauchy identity in FQSym, and investi-
+                                          gate its implications. In the classical theory of symmetric functions,
+                                                                                 1
+2        G. H. E. DUCHAMP, F. HIVERT, J.-C. NOVELLI, J.-Y. THIBON
+
+it is mostly in the so-called Cauchy identities, involving the product
+XY of two alphabets X, Y , that the existence of the underlying vari-
+ables manifests itself. Even so, it is only when the auxiliary alphabet
+is specialized that one really sees the variables. Otherwise, the trans-
+formation f (X) 7→ f (XY ) is best interpreted as a coproduct, dual to
+the internal product. The present version involves two alphabets A′ ,
+A′′ , and specializes to the noncommutative Cauchy formula of [7] un-
+der A′ 7→ X, A′′ 7→ A. This allows us to compute the commutative
+specializations of various bases of FQSym, in particular the basis Vσ
+of [4] and the basis Mσ of [1], recovering here the result of [1] in a
+simpler way.
+   We first illustrate the free Cauchy identity by computing the Hopf
+duals of various subalgebras of FQSym is a unified and straightforward
+way. We then apply it to the study of several multiplicative bases of
+FQSym and of their dual bases, including the free monomial functions
+of Aguiar and Sottile [1], and the basis Vσ introduced in [4]. We
+conclude with an extension of the splitting formula to FQSym.
+   Acknowledgements. This project has been partially supported by the grant ANR-
+06-BLAN-0380. The authors would also like to thank the contributors of the Mu-
+PAD project, and especially of the combinat part, for providing the development
+environment for their research (see [11] for an introduction to MuPAD-Combinat).
+
+                    2. Background and notations
+  Our notations are as in [4]. All algebras are over some field K of
+characteristic 0. We shall also need the following notations.
+
+2.1. Recall that for two permutations σ and τ , σ • τ denotes their
+shifted concatenation. In FQSym, we set
+(1)                            Gσ • Gτ = Gσ•τ
+so that I = (i1 , . . . , ir ) and if αk ∈ Sik for all k ∈ [1, r], then
+(2)                Gα1 . . . Gαr = (Gα1 • · · · • Gαr ) ∗ S I .
+Indeed, remembering that the internal product in the G-basis is op-
+posite to the product in the symmetric group (Gσ ∗ Gτ = Gτ σ ), we
+recognize the convolution product of permutations.
+
+2.2. It has been shown in [8] that quasi-symmetric polynomials could
+be defined as the invariants of a certain action of the symmetric group,
+or of the Hecke algebra, called the quasi-symmetrizing action. This
+action will be denoted by underlining the elements, e.g., σ · f denotes
+the quasi-symmetrizing action of a permutation σ on a polynomial f .
+             NONCOMMUTATIVE SYMMETRIC FUNCTIONS VII                        3
+
+                    3. The free Weyl formula
+   As already mentioned, QSym(X) is the algebra of S[X]-invariants
+in K[X] for a special action of the symmetric group, called the quasi-
+symmetrizing action. Moreover, the analogy between Gessel’s functions
+FI and Schur functions has been traced back to the existence of an
+expression of FI by a kind of Weyl character formula involving this
+action. In this Section, we show that this Weyl formula can be lifted
+to FQSym.
+   For a word w on {a1 , . . . , an }, let |w|i be the number of occurrences
+                                                            |w| |w|      |w|
+of the letter ai in w and let the monomial m = x|w| = x1 1 x2 2 . . . xn n
+be the commutative image of w. We denote by C(m) the composition
+obtained by removing the zeros in the vector |w|. The construction
+relies on the following well-known lemma (see [12, 17]):
+Lemma 3.1. The map φ : w 7→ (x|w| , std (w)−1 ) is a bijection between
+words and pairs (m, σ) such that C(m) is finer than C(σ).
+  Hence, for each σ, there is a linear isomorphism φσ between the
+subspace of KhhAii spanned by the words of standardized σ and the
+subspace of K[X] spanned by the monomials such that I(m) ≤ C(σ).
+  The definitions of FI and Fσ can then be rewritten as
+           X                           X
+(3) FI =        m,      and    Fσ =          φ−1 (m, σ) = φ−1
+                                                           σ (FI ) .
+          I(m)≤I                            I(m)≤C(σ)
+
+  Recall that the degenerate Hecke algebra Hn (0) is generated by el-
+ements (π1 , . . . , πn−1 ) satisfying the braid relation and πi2 = πi . The
+Schur functions can be obtained in terms of an action of Hn (0) on C[X]
+defined by
+                                      xi f − σi (xi f )
+(4)                      πi (f ) :=
+                                         xi − xi+1
+where σi is the automorphism exchanging xi and xi+1 . In this case,
+sλ = πω (xλ ), where ω = (n, (n − 1), . . . , 1) is the longest element of
+Sn . If one instead uses the quasi-symmetrizing action, denoted here
+as in [8] by f 7→ σ i f , one still has an action of Hn (0) and by complete
+symmetrization of monomials, one obtains Gessel’s functions
+(5)                           FI = π ω (xI ) .
+From the definition of [8], the monomials m′ appearing in π ω (xI ) satisfy
+C(m′ ) < I. Hence it makes sense to define an action of Hn (0) on KhAi
+by lifting the action on K[X] along the maps φσ .
+4       G. H. E. DUCHAMP, F. HIVERT, J.-C. NOVELLI, J.-Y. THIBON
+
+Definition 3.2. Let f ∈ Hn (0) and w ∈ A∗ . The action of f on w is
+defined by
+(6)                     f (w) = φ−1
+                                 std (w)−1 (f (|w|)).
+
+where f (|w|) is the quasi-symmetrizing action.
+  This action can be computed as follows. For a word w and k < |w|i ,
+denote by w(ai ↑ k) (resp. w(ai ↓ k)), the word obtained by replacing
+the last (resp. first) k letters ai by ai+1 (resp. ai−1 ). Remark that
+(7)            std (w(ai ↑ k)) = std (w(ai ↓ k)) = std (w) ,
+so that the action of π i on w is given by
+                              w         if |w|i = 0 and |w|i+1 = 0,
+                
+                
+                              w         if |w|i 6= 0 and |w|i+1 6= 0,
+                
+                
+                
+                
+                 |w|
+                
+                     Pi
+(8)   π i (w) =            w(ai ↑ k)    if |w|i 6= 0 and |w|i+1 = 0,
+                
+                    k=0
+                
+                    |w|
+                       P i −1
+                 −           w(ai ↓ k) if |w|i = 0 and |w|i+1 6= 0.
+                
+                
+                       k=1
+
+  Then the quasi-symmetric Weyl formula together with Equation (3)
+gives:
+Theorem 3.3. Let σ ∈ Sn and A = {a1 , . . . an }. Then
+(9)                          Fσ (A) = π ω (Aσ ) ,
+where Aσ is the smallest word on A of standardized word σ −1 for the
+lexicographic order.
+   Note that Aσ is the unique word with standardized σ −1 and eval-
+uation C(σ). For example, if σ = 1472635 then σ −1 = 1462753 and
+Aσ = a1 a2 a3 a1 a3 a2 a1 .
+   The full algebra of invariants of the free quasi-symmetrizing action
+(either of Sn or of Hn (0)) is denoted by WQSym(A). In the limit
+n → ∞, it acquires the structure of a self-dual Hopf algebra [8, 18, 10].
+Its bases are parametrized by set compositions (ordered set partitions),
+and the dimensions of its graded components are given by the ordered
+Bell numbers.
+
+                   4. The free Cauchy identity
+   One of the most basic formulas in the classical theory of symmetric
+functions is the so-called Cauchy identity, which can be interpreted
+as giving an expression of the identity map of Sym, identified to an
+element of Sym ⊗ Sym ≃ Sym(X, Y ), in terms of the variables xi , yj .
+               NONCOMMUTATIVE SYMMETRIC FUNCTIONS VII                                        5
+
+  In the commutative case, the Cauchy identity encodes almost entirely
+the Hopf algebra structure. The Cauchy kernel
+                                      Y
+(10)           K(X, Y ) = σ1 (XY ) =     (1 − xi yj )−1
+                                                      i,j
+
+is reproducing for the standard scalar product h , i defined by
+(11)                              hsλ (X), sµ (X)iX = δλµ ,
+that is,
+(12)                            f (X) = hK(X, Y ), f (Y )iY .
+Also, the antipode of Sym is the map ω̃ : f (X) 7→ f (−X) is given by
+(13) ω̃f (X) = f (−X) = hK(−X, Y ), f (Y )iY = hλ−1 (XY ), f (Y )iY ,
+that is, its kernel is the inverse (in the sense of formal series in X, Y )
+of the Cauchy kernel. Similarly, the Adams operations in the sense
+of Hopf algebras (the convolution powers of the identity map) have
+as kernels the corresponding powers σ1 (kXY ) of the Cauchy kernel.
+Finally, the coproduct itself is given by
+(14)                    ∆(f ) = f (X + Y ) = DK(X,Y ) f (X) ,
+where DK(X,Y ) is the adjoint of the operator of the multiplication by
+K(X, Y ), with respect to h , iX .
+  The interpretation of FQSym as a subalgebra of KhAi allows one
+to lift the Cauchy
+               „ « identity to free quasi-symmetric functions. » –
+  Let xij = ji be commuting indeterminates, and aij = ji be
+                                                           «    „
+                                            i1 i2 · · · ir
+noncommuting ones. We shall denote by       j1 j2 · · · jr
+                                                               the monomial
+„ «„ «     „ «       »                    –      » –» –             » –
+ i1 i2      ir         i1 , i2 , · · · ir           i1      i2       ir
+ j1 j2
+       ···
+            jr
+               and by j , j , · · · j the word j            j2
+                                                                ···
+                                                                     jr
+                                                                        . Such
+                        1 2             r             1
+expressions will be referred
+                      „ « to respectively as bimonomials
+                                                       » and– biwords.
+                                                                 » ′′ –
+                                                         u′
+With a bimonomial v , we associate the two biwords v′ and uv′′
+                        u
+                                „ «
+                                 u
+obtained by sorting              v
+                                    in lexicographic order with priority respec-
+tively on the top and on the bottom row. For example, with
+                                         
+                         u        cabaabcba
+(15)                         =                ,
+                         v        abccaacbb
+we get
+               u′                                               u′′
+                                                                                
+                                aaaabbbcc                                    abcaababc
+(16)                    =                       and                        =             .
+               v′               abbcabcac                       v ′′         aaabbbccc
+6       G. H. E. DUCHAMP, F. HIVERT, J.-C. NOVELLI, J.-Y. THIBON
+
+Observe that std (v ′ ) = 145726839 = (158236479)−1 = std (u′′ )−1 ,
+which, in fact, is a general property.
+                                                                   „ «
+                                                                    u
+Lemma 4.1. With the previous notations, for all bimonomials         v
+                                                                       ,
+one has std (u′′ ) = std (v ′ )−1 and all pairs of words with this prop-
+erty are obtained by this process. Therefore, we have an evaluation-
+preserving bijection between such pairs of words and bimonomials.
+
+Proof – If u and v are permutations, cleary u′′ ⊗ v ′ = σ −1 ⊗ σ where σ
+is the permutation such that
+                           −1 
+                        u       Id        σ
+(17)                       =         =           .
+                        v       σ          Id
+
+Now, the bi-standardization process satisfies:
+                           
+                       std u
+(18)                            = std u′′ ⊗ std v ′ ,
+                       std v
+
+whence the result.
+
+  Let h i denote the linear map from K[[xij ]] to KhhAii⊗KhhAii defined
+    „ «
+      u
+by h v i = u′′ ⊗ v ′ . From the lemma, we obtain:
+
+Proposition 4.2. For any pair of adjoint bases (P, Q) of FQSym,
+one has
+(19)
+ *              +
+   Y 1              X                X              X
+                  =          u⊗v =       Fσ ⊗ Gσ =      Pσ ⊗ Qσ .
+    i,j
+        1 − xij                       σ              σ
+                     std (v)=std (u)
+                          −1
+
+
+
+  In particular, identifying the tensor product FQSym⊗FQSym with
+FQSym(A′ , A′′ ), where A′ and A′′ are two commuting alphabets, and
+specializing a′i 7→ xi (commuting variables), a′′i 7→ ai , we get
+(20)
+  X                      X                 Y→
+      Fσ (X)Gσ (A) =       FI (X)RI (A) =     (1 − xi aj )−1 = σ1 (XA) ,
+    σ                      I                i,j
+
+and for any pair (P, Q) of adjoint bases, the evaluation morphism
+
+(21)                     evX,A : u ⊗ v 7→ u(X)v(A)
+        P
+maps    σ Pσ ⊗ Qσ to σ1 (XA).
+             NONCOMMUTATIVE SYMMETRIC FUNCTIONS VII                       7
+
+           5. Application to some duality questions
+5.1. Specialization of the free Cauchy formula to Sym. From
+the free Cauchy formula, one derives a new way to recover the Cauchy
+identity associated with the dual pair of Hopf algebras (QSym, Sym).
+Instead of mapping the a′i to our commuting variables xi , let us set
+(22)                              a′i 7→ ãi ,
+where the ãi ’s satisfy the hypoplactic relations. Let ≡H denote the
+hypoplactic congruence on words on A as well as on permutations con-
+sidered as words on the positive integers. Recall that u ≡H v iff (1)
+they have the same evaluation, and (2) σ = std (u)−1 and τ = std (v)−1
+have the same descent set (see [12, 17]). This implies that
+(23)               σ ≡H τ ⇐⇒ Gσ (A) ≡H Gτ (A) ,
+and
+(24)             Fσ (A) ≡H Fτ (A) ⇐⇒ C(σ) = C(τ ) .
+Denote by w̃ the image of w in the hypoplactic algebra. If C(σ) = I,
+then F̃σ = FI (Ã), the hypoplactic quasi-symmetric function, so that
+                                                                       
+            X                   X              X               X
+                       ũ ⊗ v =   F̃σ ⊗ Gσ =       FI (Ã) ⊗        Gσ 
+(25) std (u)=std (v)−1          σ               I             C(σ)=I
+                                X
+                              =   FI (Ã) ⊗ RI (A) .
+                              I
+
+This formula reflects the fact that the dual Sym∗ = QSym of Sym
+can be identified with the quotient of FQSym by the hypoplactic con-
+gruence.
+5.2. Specialization of the free Cauchy formula to FSym. This
+is reminescent of a result of Poirier-Reutenauer [20] allowing to identify
+the dual of FSym to the quotient of FQSym by the relations
+(26)                    Gσ ∼ Gτ ⇐⇒ σ ≡P τ ,
+where ≡P is the plactic congruence, permutations being considered as
+words. In fact, two words u, v ∈ A∗ are plactically equivalent iff, as
+above, (1) they have the same evaluation, and (2) std (u) ≡P std (v).
+Hence,
+(27)              Gσ ∼ Gτ ⇐⇒ Gσ (A) ≡P Gτ (A) ,
+the plactic congruence being understood in the free associative algebra
+on A. This shows that FSym∗ is actually a subalgebra of the plactic
+algebra, spanned by the plactic classes Ḡσ of the Gσ ’s. If P (σ) = t, let
+8       G. H. E. DUCHAMP, F. HIVERT, J.-C. NOVELLI, J.-Y. THIBON
+
+us set Ḡσ = S∗t (we denote by w̄ the image of w in the plactic algebra),
+and consider the specialization
+                                                               
+            X                   X              X X
+                       u ⊗ v̄ =    Fσ ⊗ Ḡσ =               Fσ  ⊗ S∗t
+(28) std (u)=std (v)−1          σ               t    P (σ)=t
+                                X
+                              =    St ⊗ S∗t .
+                                t
+
+  This last equality looks closer to the classical Cauchy identity. How-
+ever, it is not symmetric due to the non-self-duality of FSym. To
+recover a symmetric form, let us now impose the plactic relations on
+the first factor of the tensor product (so that the resulting element
+belongs to Pl(A) ⊗ Pl(A)). We get
+                       X              X
+(29)                      S̄t ⊗ S∗t =     Sλ ⊗ Sλ ,
+                        t                 λ
+
+where Sλ is the plactic Schur function
+                                   X
+(30)                       Sλ =                   w̄ ,
+                                    shape(w̄)=λ
+
+
+defined as the sum of all tableaux of shape λ in the plactic algebra. We
+see that
+                                   X
+(31)                        Sλ =          S∗t ,
+                                    shape(t)=λ
+
+
+that is, the commutative algebra spanned by the plactic Schur functions
+introduced by Lascoux and Schützenberger [13] gets naturally identified
+with a subalgebra of FSym∗ .
+
+5.3. Specialization of the free Cauchy formula to PBT. By the
+same reasoning, we see that the dual PBT∗ of the Loday-Ronco algebra
+of planar binary trees [14, 9] PBT is ismomorphic to the image of
+FQSym under the canonical projection
+
+(32)            π : KhAi −→ K[Sylv(A)] ≃ KhAi/ ≡ ,
+
+where Sylv(A) denotes the sylvester monoid. The dual basis QT of
+the natural basis PT is QT = π(GwT ), where wT is the permutation
+canonically associated with the tree T .
+             NONCOMMUTATIVE SYMMETRIC FUNCTIONS VII                         9
+
+       6. Multiplicative bases and their adjoint bases
+   The free Cauchy formula is also useful for studying duals of mul-
+tiplicative bases, from which bases of primitive elements can be ex-
+tracted. In this section, we discuss two kinds of analogs of the mono-
+mial symmetric functions and of the forgotten symmetric functions.
+One of them is the free monomial basis of Aguiar-Sottile [1].
+
+6.1. Analog of the pair (h, m) (first kind). We know that Sym ⊂
+FQSym, and that the noncommutative products of complete homoge-
+nous functions S I are realized by setting Sm = G(12...m) and S I =
+Si1 Si2 · · · Sir , as usual. There are of course many possibilities to extend
+S I to a multiplicative basis of FQSym. We know that FQSym is free
+as an algebra, and that its number of algebraic generators by degree is
+given by Sequence A003319 of [24], counting connected permutations.
+In the G basis, we make use of anticonnected permutations, i.e., per-
+mutations σ whose mirror image σ̄ is connected. If we introduce the
+left-shifted concatenation of words
+(33)                u ◮ v = u[l]v    if u ∈ Ak , v ∈ Al ,
+similar to •, but with the shift on the first factor, we can start with
+the convention
+(34)                        Sσ = Sσ1 Sσ2 · · · Sσr
+whenever σ = σ1 ◮ σ2 ◮ · · · ◮ σr is the decomposition of σ into
+anticonnected components. It remains to decide the value of Sσ when
+σ is anticonnected. For σ = idm , we want Sσ = Sm = Gσ , but for
+other anticonnected permutations, there are several possibilities. Note
+that, with our indexation scheme, we have S I = Sω(I) , so that
+                                  X
+(35)                      Sω(I) =      Gτ ,
+                                     τ ≤ω(I)
+
+where ≤ is the left weak order. One possibility is to keep the rule
+Sσ = Gσ , but the previous equation suggests that a reasonable choice
+would be
+                                  X
+(36)                        Sσ :=    Gτ
+                                      τ ≤σ
+
+for σ anticonnected. Then the resulting basis has the following prop-
+erties.
+Proposition 6.1. (i) For any permutation σ (anticonnected or not),
+Sσ is given by formula (36).
+10        G. H. E. DUCHAMP, F. HIVERT, J.-C. NOVELLI, J.-Y. THIBON
+
+(ii) The adjoint basis of (Sσ ) is the free monomial basis (Mσ ) of Aguiar
+and Sottile [1].
+Proof – (i) One has only to prove that Sσ◮τ satisfies formula (36), under
+the assumptions that both Sσ and Sτ satisfy it for all permutations σ
+and τ . Let n = |σ| and m = |τ |. It is first obvious that all elements in
+the expansion of Sσ◮τ are smaller than σ ◮ τ .
+  Conversely, let us consider a permutation µ smaller than σ ◮ τ .
+Then let σ ′ be the permutation obtained by standardizing the subword
+consisting of letters of µ on the interval [m + 1, m + n]. By definition
+of the weak left order, σ ′ ≤ σ. Defining in the same way τ ′ , and
+checking that τ ′ ≤ τ , one then concludes that µ ∈ (σ ′ [m] τ ′ ), so that
+Gµ appears in the expansion Sσ◮τ .
+  (ii) Straightforward from Formula 1.12 p. 232 in [1].
+
+     For example, with I = (1, 2, 1), we have
+                  S4132 = G1 (G123 + G132 )
+(37)                    = G1234 + G2134 + G3124 + G4123
+                        + G1243 + G2143 + G3142 + G4132 .
+And indeed, the permutations smaller than, or equal to 4132 in the left
+permutohedron are the eight permutations listed above. We also have
+        S4231 = S 121 = G1 G12 G1
+                          X
+                      =         Gσ
+(38)                   σ∈1   23   4
+                     = G1234 + G2134 + G3124 + G4123 + G1243 + G2143
+                     + G3142 + G4132 + G1342 + G2341 + G3241 + G4231 .
+And indeed, the permutations smaller than, or equal to 4231 in the left
+permutohedron are the twelve permutations listed above.
+   As a consequence, we can easily derive the specialization Mσ (X) of
+the free monomial basis to commuting variables, as given in [1].
+   Let us recall that permutations τ whose descent composition C(τ ) is
+I form an interval [α(I), ω(I)] of the weak order (left permutohedron).
+We shall say that permutations that are ω(I) for an I are bottom de-
+scent permutations.
+Lemma 6.2 (Theorem 7.3 of [1]). Let σ be a permutation. Then
+                         
+                             MI if σ = ω(I),
+(39)           Mσ (X) =
+                              0    otherwise,
+            NONCOMMUTATIVE SYMMETRIC FUNCTIONS VII                              11
+
+Proof – Indeed, the free Cauchy formula tells us that on the one hand
+(40)X                   X                 X            X
+       Mσ (X)Sσ (A) =      FI (X)RI (A) =      FI (X)      Gτ (A) ,
+       σ                   I                               I          C(τ )=I
+
+and on the other hand,
+           X                 X        X
+              Mσ (X)Sσ (A) =   Mσ (X)   Gτ (A)
+             σ                           σ                 τ ≤σ
+(41)                                  X X
+                                                                  !
+                                  =                      Mσ (X) Gτ (A) .
+                                         τ      σ≥τ
+
+Equating the coefficients of Gτ in both expressions, we see that for any
+permutation τ with descent composition I, we must have
+                         X
+(42)                         Mσ (X) = FI (X) .
+                          σ≥τ
+
+Now, given a permutation σ, the set of permutations greater than, or
+equal to σ in the left permutohedron order that are ω(I) for some I
+depends only on C(σ) and is equal to
+(43)                           {ω(I)|I  C(σ)}.
+Indeed, it is the case if σ is itself an ω(J) and one then only has to see
+that all permutations τ greater than σ satisfy C(τ )  C(σ).
+   Thanks to this property, we can assume by induction that the lemma
+is true for all permutations strictly greater than σ in the left permuto-
+hedron. Then, if σ = ω(J), by inversion on the lattice of compositions,
+Mω(J) (X) = MJ (X), as expected. Otherwise, σ is strictly greater than
+ω(C(σ)), so that it has to be zero to satisfy (42).
+
+   Note that the multiplication formula (34) is valid as soon as the σi ’s
+are such that σ = σ1 ◮ σ2 ◮ · · · ◮ σr (it not necessarily has to be the
+maximal factorisation). Also, from (34), one obtains the coproduct of
+a Mσ , as given in [1], Theorem 3.1.
+   Dually, the multiplication formula for Mα Mβ (Theorem 4.1 of [1]) is
+equivalent to the computation of ∆Sγ . Again, it is more easily obtained
+on this side. To state the coproduct formula, it will be convenient to
+introduce the notation
+                                                −1
+(44)                              Šσ = Sσ           .
+Then,
+                          X
+(45)             ∆Šσ =           hσ|u       viŠstd (u) ⊗ Šstd (v) ,
+                          u·v≤σ
+12      G. H. E. DUCHAMP, F. HIVERT, J.-C. NOVELLI, J.-Y. THIBON
+
+that is, we sum over pairs of complementary subwords u, v of σ whose
+concatenation u · v is a permutation smaller than σ in the right weak
+order.
+  For example,
+
+       ∆S32451 = 1 ⊗ S32451 + S1 ⊗ S2134 + 2S1 ⊗ S2341 + S21 ⊗ S231
+(46)           + 2S21 ⊗ S123 + S321 ⊗ S12 + S213 ⊗ S21 + S2134 ⊗ S1
+               + S3241 ⊗ S1 + S32451 ⊗ 1.
+  Indeed, here are the pairs of complementary subwords of 52134 whose
+concatenation u · v is smaller than 52134:
+      (ǫ, 52134), (5, 2134), (2, 5134), (1, 5234), (52, 134), (51, 234),
+(47)
+      (21, 534), (521, 34), (213, 54), (5213, 4), (2134, 5), (52134, ǫ).
+  By the argument of [4, Prop. 3.6], which holds for any multiplicative
+basis, we have:
+Proposition 6.3. The family (Mσ ) where σ goes along the set of an-
+ticonnected permutations is a linear basis of the primitive Lie algebra
+of FQSym.
+6.2. Analog of the pair (e, f ) (first kind). The basis ΛI of product
+of elementary symmetric functions of Sym can be extended to FQSym
+in the same way as the S I . One has here to set
+                                  X
+(48)                         Λσ =     Gτ ,
+                                    τ ≥σ
+
+so that, for example
+(49)                   Λ132 = G132 + G231 + G321
+and
+(50)           Λ3412 = G3412 + G3421 + G4312 + G4321 .
+Proposition 6.4. The basis (Λσ ) is multiplicative, meaning that
+(51)                        Λσ Λτ = Λσ•τ .
+Proof – The product rules of the basis (Gσ ) can be written as
+                                 X
+(52)                 Gµ Gν =          Gα◦(µ•ν) ,
+                                 α∈Sm,n
+
+where Sm,n is set of the inverse of the permutations occurring in the
+shuffle (12 . . . m) (m + 1 . . . m + n). It follows that
+                                     X
+(53)                 Λσ Λτ =                    Gα◦(µ•ν) .
+                            α∈Sm,n , µ≥σ , ν≥τ
+                 NONCOMMUTATIVE SYMMETRIC FUNCTIONS VII                                               13
+
+ As before, it is well-known that the decomposition α ◦ (µ • ν) ∈
+Sm,n ◦ (Sm × Sn ) is reduced and that
+(54)          α ◦ (µ • ν) ≥ σ • τ              if and only if            µ•ν ≥σ•τ,
+which completes the proof.
+
+  Then the noncommutative symmetric function Λi = R(1i ) is equal to
+the free quasi-symmetric function Λi i−1 ... 1 . Hence the correct identifi-
+cation is
+(55) ΛI = Λ(i1 i2 ...ik ) = Λ(i1 i1 −1 ... 1) • (i1 +i2 ... i1 +1) •···• (n ... i1 +i2 +...ik−1 +1)
+that is
+                                                   c          ¯∼
+(56)                               ΛI = Λα(I ) = Λα(I )
+where α(I c ) is the shortest permutation whose descent set is the com-
+plementary set of the descent set of I.
+
+   The adjoint basis (Wµ ) of (Λσ ) is an analog of the forgotten basis.
+It is given by
+                                  X
+(57)                        Fσ =       Wτ ,
+                                                 τ ≤σ
+
+or equivalently
+                                             X
+(58)                               Wτ =            µ(τ, σ)Fσ ,
+                                             σ≤τ
+
+where µ(τ, σ) is the Moebius function of the permutoedron [2, 5]. The
+same argument as in the previous section shows that
+Proposition 6.5. (i) The family (Wσ ) where σ goes along the set of
+connected permutation is a linear basis of the primitive Lie algebra of
+FQSym.
+(ii) The commutative image Wσ (X) vanishes unless σ is of the form
+α(I) for a composition I.
+6.3. Analog of the pair (e, f ) (second kind).
+6.3.1. Definition. The Poirier-Reutenauer basis Gσ , defined in [20] by
+(59)                               Gσ = Gσ1 Gσ2 · · · Gσr
+where σ = σ1 • σ2 • · · · • σr is the factorization of σ into connected
+permutations, has to be considered as another analog of the basis of
+products of elementary symmetric functions. Indeed, it contains the
+noncommutative elementary functions Λn = Gωn = Gωn , where ωn =
+14         G. H. E. DUCHAMP, F. HIVERT, J.-C. NOVELLI, J.-Y. THIBON
+
+n · · · 1 and, when σ = α(I) is the minimum element of a descent class
+DI , one has
+                                            c
+(60)                            Gα(I) = ΛI .
+For example, with I = (3, 2, 1), α(I) = 124365 and
+(61)                  G124365 = G1 G1 G21 G21 = Λ1122 .
+     It is convenient to introduce also the basis Fσ , defined by
+(62)                        Fσ = Fσ1 Fσ2 · · · Fσr
+Since the factorization into connected components commutes with in-
+version, one has
+                                          −1
+(63)                            Fσ = Gσ         .
+6.3.2. Transition matrices and order relations. To determine the tran-
+sition matrices between the pairs of bases (Fσ ), (Fσ ) and (Gσ ), (Gσ ),
+we introduce two relations between permutations. Given two permu-
+tations σ and τ , we write σ ≺F τ iff Fτ appears in the expansion of Fσ
+in this basis. We define in the same way ≺G :
+(64)                     σ ≺G τ ⇐⇒ σ −1 ≺F τ −1 ,
+  By definition of the scalar product in FQSym, the relations can
+equivalently be defined by
+(65)                     σ ≺F τ ⇐⇒ hFσ , Gτ i = 1
+(66)                    σ ≺G τ ⇐⇒ hGσ , Fτ i = 1.
+Lemma 6.6. The relations ≺F and ≺G are order relations.
+Proof – We can restrict ourselves to the ≺F case thanks to (64). By
+definition, ≺F is antisymmetric since the product Fσ1 Fσ2 consists in
+σ1 • σ2 plus other terms greater in the lexicographic order. In other
+words, the transition matrix between the bases Fσ and Fσ is triangular
+with ones on the diagonal and this is equivalent to the reflexivity and
+antisymmetry of ≺F .
+   Now, let us assume σ ≺F τ ≺F ν. This means that τ appears in the
+shuffle of the connected components factors of σ. The same words for
+ν and τ . Since the connected components of τ are themselves shuffles
+of connected components of σ, we deduce σ ≺F ν, hence proving the
+transitivity of ≺F .
+  The order ≺F will also be called the catenohedron order (see Fig-
+ures 1 and 2).
+Note 6.7. The map σ → deg(σ) := n − l(J(σ)) is strictly increasing.
+                       NONCOMMUTATIVE SYMMETRIC FUNCTIONS VII                                                                                    15
+
+                                                                   123
+                                                                      6
+                                                                 666
+                                                                        66
+                                                             
+                                                          213              132
+                                                         666            666
+                                                              66            66
+                                                                6           6
+                                                231                 321                  312
+
+
+                      Figure 1. The catenohedron order for n = 3.
+
+
+                                                                         1234 SS
+                                                             kkk                        SSS
+                                                    k k kkk                                  SSS
+                                                                                                   SSS
+                                              kk  k                                                    SSS
+                                        k k k                                                               SSS
+                                  k  kk
+                          2134 SS                                        1324      S                           k 1243 LL
+                                      SSS                       kk                LLSSSS
+                    rr
+                       r                    SSS kkkkrkrrr                              LL SSS kkkkkk                       LL
+                   r                              S k
+                                               kkSSrSrSr                                  L        S k
+                                                                                            LkLkkkSSSS                       LL
+               r rr                       k k k            S                               k    L          S                     LL
+          rr                      kk  k k           r r      S  S  S               kk   kk       L          S SS                     L
+ 2314                     3214           3124                            2143                        1342          1432                   1423
+    ,, DD                      =D=D            11::EE               q        ( MMM                                                   r 
+      ,, DDD                      ==DD            1 ::EEEqqqq  ((                      MMMyyyy             
+                                                                                                                              r r r        
+        ,, DDD                       ==DD
+                                        =
+                                                   1
+                                          DD qq11q:q:q:EEEE  ((
+                                                                           (
+                                                                                          yyyMMMM                 rrrrr            
+                                                                                                                                        
+          ,,         DD                  == DqDq 1 : E                         ( yy                MMM 
+                                                                                                                     rr
+                                                                                                                       r               
+            ,,         DD
+                          DD          q q q=q==DDD 111 ::: EEE2413 y(( yy                         MMMM rrrr                  
+                                  q  q         =      D  1     :         EE  yy (                           M
+                                                                                                               r M                  
+              ,,            DD qq                                :
+                                                 == DD 1 : yyEE (                                 rr MMMMr                    
+                ,,        qqqqDDD                    == DD11 :y:yy EEE((
+                                                             D                                    rrrr              MMM       
+                       q q        D                    =     1 D    y   :         E
+                                                                                    (             r
+                                    DD                         11yD D          (             rr                             
+ 2341 2431 3241                        DD
+                                          DD            342111 DD3142  D             rr rrr
+                                                                                      ((4312                       4132    4213           4123
+                                             DD                       1 DD rr(
+                                                 DD           11 rrDrDrD (((
+                                                     DD  rr11r                   DD (
+                                                             r
+                                                        4231 3412 4321
+
+
+                      Figure 2. The catenohedron order for n = 4.
+
+
+
+  If one denotes by µF et µG the Moebius functions of the above orders,
+the transition matrices are
+                                            X                                  X
+(67)                          Fσ =                   Fτ ;        Fσ =                   µF (σ, τ )Fτ
+                                           σ≺F τ                              σ≺F τ
+
+
+
+
+                                          X                                    X
+(68)                        Gσ =                   Gτ ;          Gσ =                   µG (σ, τ )Gτ .
+                                         σ≺G τ                                σ≺G τ
+
+
+
+  Note that µG (σ, τ ) = µF (σ −1 , τ −1 ).
+16       G. H. E. DUCHAMP, F. HIVERT, J.-C. NOVELLI, J.-Y. THIBON
+
+
+
+                                    1        .   .    .   .     .
+                                                                 
+                                   1        1   .    .   .     .
+                                   1        .   1    .   .     .
+                                                                 
+(69)               M3 (Fσ , Fτ ) = 
+                                   1        .   1    1   .     .
+                                                                  
+                                   1        1   .    .   1     .
+                                    1        1   1    .   .     1
+
+                                  1  .  .                 .     .   .
+                                                                     
+                                −1 1   .                 .     .   .
+                                −1 .   1                 .     .   .
+                                                                     
+(70)            M3 (Fτ , Fσ ) = 
+                                 .  . −1                 1     .   .
+                                                                      
+                                 . −1 .                  .     1   .
+                                  1 −1 −1                 .     .   1
+  We shall now see that those matrices can be described in combina-
+torial terms.
+6.3.3. Explicitation of ≺F and computation of µF . A chain of length n
+from σ to τ is a sequence of distinct elements
+(71)                  σ = σ0 ≺F · · · σn−1 ≺F σn = τ .
+The set of such chains will be denoted by catn (σ, τ ). One has
+                         X                  X
+(72)        µF (σ, τ ) =    #catn (σ, τ ) −     #catn (σ, τ )
+                         n odd                       n even
+
+which proves that the restriction of µF to an interval of ≺F coincides
+with the Moebius function of this interval. Let us therefore study the
+intervals [σ, ν]F for σ ≺F ν.
+Lemma 6.8. Let σ ≺F ν. Any two elements σ1 , σ2 of [σ, ν]F admit a
+supremum σ1 ∨ σ2 .
+Proof – We already know that τ 7→ J(τ ) is strictly decreasing. Let
+σ1 , σ2 ∈ [σ, ν]F , and let Ji = J(σi ) be the corresponding compositions.
+For J = (j1 , . . . , jr ), let Des (J) be the associated subset of [1, n−1]. We
+now introduce projectors p̃T , which are essentially the ones defined in [4,
+Eq.(46)], with indexation by subsets, and without standardisation. Let
+T = {t1 < t2 < · · · tk } ⊂ [1, n − 1], τj being the subword of τ obtrained
+by restricting the alphabet to [tj−1 + 1, tj ] (with t0 = 0, tk+1 = n). We
+set
+(73)                    p̃T (τ ) := τ1 · τ2 · · · τk · τk+1 .
+For example,
+               NONCOMMUTATIVE SYMMETRIC FUNCTIONS VII                                               17
+
+      T      {}    {1} {2} {3} {1, 2} {1, 3} {2, 3} {1, 2, 3}
+ p̃T (4231) 4231 1423 2143 2314 1243 1234 2134                1234
+Since the alphabets of the τj are disjoint intervals, one has
+(74)                              Des (J(p̃T (σ))) ⊇ T
+and the set of those T for which this is an equality is stable under
+intersection, whence the result.
+
+  In the above example, Des (p̃{1,3} (4231)) = {123} ⊃ {1, 3}, and the
+subsets for which equality is realized are
+(75)            {} {1} {2} {3} {1, 2} {1, 3} {2, 3} {1, 2, 3} .
+This family is indeed closed under intersection (but not under union).
+We shall need the notion of immediate sucessors of σ in the direction ν.
+Definition 6.9. For σ ≺F τ , we shall denote by Mστ the set of minimal
+elements of ]σ, τ ] = [σ, τ ] − {σ}.
+Proposition 6.10. Let τ ∈ [σ, ν]. The Moebius function µF (σ, τ ) is
+given by
+                          (−1)#Mστ if τ = sup(Mστ ),
+                        
+(76)       µF (σ, τ ) =
+                             0      otherwise .
+Proof – Let χ, δ be the characteristic and Dirac functions. One has
+                                         [
+(77)                χ([σ, τ ]) = δσ + χ(    [σ1 , τ ])
+                                                   σ1 ∈Mστ
+
+since ]σ, τ ] = ∪σ1 ∈Mστ [σ1 , τ ]. By inclusion-exclusion,
+                                       #Mστ
+                [                      X                    X                \
+(78)     χ(             [σ1 , τ ]) =          (−1)k−1                   χ(           [σ1 , τ ]) .
+              σ1 ∈Mστ                  k=1              F ⊂Mστ |F |=k        σ1 ∈F
+
+For F ⊂ Mστ , let σF = sup(F ). Then, (77) and (78) yield
+                          X
+(79)                δσ =       (−1)|F | χ([σF , τ ]) .
+                                   F ⊂Mστ
+
+The result comes from the fact that σF appears only once in the sum,
+since the immediate successors are associated with subsets differing by
+exactly one element from the subset associated with σ.
+Lemma 6.11. Let σ ≺F ν. Then, if σ 6= ν, there exists τ ∈ [σ, ν] such
+that l(J(σ)) = l(J(τ )) + 1.
+18         G. H. E. DUCHAMP, F. HIVERT, J.-C. NOVELLI, J.-Y. THIBON
+
+  Now, by definition of the Moebius function of [σ, τ ], one has
+                          X
+(80)                δσ =       µF (σ, σ1 )χ([σ1 , τ ])
+                                σ≺σ1 ≺τ
+
+whence the result.
+
+
+6.3.4. Transition between Vσ and Fσ . Let us recall that the basis Vσ
+of FQSym defined in [4] is the adjoint basis of Gσ . Since Gσ is the
+adjoint basis of Fσ , it appears that
+                                X
+(81)                      Vτ =      µG (σ, τ )Fσ .
+                                     σ≺G τ
+
+
+6.4. Analog of the pair (h, m) (second kind). There is finally an-
+other basis that can be defined in the same way as the first pair (h, m).
+
+6.4.1. Definition. Let σ be a permutation and let us consider its de-
+composition σ = σ1 ◮ σ2 ◮ · · · ◮ σr into anticonnected components.
+Then
+(82)                       Hσ := Gσ1 Gσ2 . . . Gσr .
+For example,
+           H3421 =G12 G1 G1
+(83)             = G1234 + G1243 + G1324 + G1342 + G1423 + G1432
+                 + G2314 + G2341 + G2413 + G2431 + G3412 + G3421 .
+     It is easy to check that
+(84)                                 Hσ = Gσ̄
+where the line over G has the following meaning: expand Gσ̄ in the
+Gτ basis and then take the mirror image of all indices. For example,
+one checks:
+(85)                    H3421 = G1243 = G1 G1 G21 .
+  In particular, this proves that the transition matrix between Hσ and
+Gτ is equal to the transition matrix between Gσ and Gτ up to the
+same reordering of the indices of both bases.
+
+6.4.2. Duality. Let Uσ be the dual basis of Hσ . The same computa-
+tions as before get immediately the transition matrices between the U
+and the F.
+             NONCOMMUTATIVE SYMMETRIC FUNCTIONS VII                                         19
+
+                          7. The splitting formula
+  The internal product ∗ is defined on FQSym by
+                               (
+                                 Gτ σ if |τ | = |σ|
+(86)               Gσ ∗ Gτ =
+                                 0 otherwise
+where τ σ is the usual product of the symmetric group.
+   The fundamental property for computing with the internal product
+in Sym is the following splitting formula:
+Proposition 7.1 ([7]). Let F1 , F2 , . . . , Fr , G ∈ Sym. Then,
+(87)             (F1 F2 · · · Fr ) ∗ G = µr [(F1 ⊗ · · · ⊗ Fr ) ∗ ∆r G]
+where in the right-hand side, µr denotes the r-fold ordinary multiplica-
+tion and ∗ stands for the operation induced on Sym⊗n by ∗.
+  This formula can be extended to FQSym with the following as-
+sumptions: F1 , . . . , Fr are arbitrary, but G must belong to the Patras-
+Reutenauer algebra A, defined in [20].
+  Indeed, by (2), for I = (i1 , . . . , ir ) and σk ∈ Sik , we have
+(88)         (Gσ1 . . . Gσr ) ∗ H = (Gσ1 • · · · • Gσr ) ∗ S I ∗ H
+  If H ∈ Sym, the classical splitting formula (7.1) applies, and
+                    S I ∗ H = µr [(Si1 ⊗ · · · ⊗ Sir ) ∗r ∆r H]
+(89)
+                              X
+                            =     (Si1 ∗ H(1) ) . . . (Sir ∗ H(r) ),
+                                (H)
+
+using Sweedler’s notation, so that the right-hand side of (88) can be
+rewritten as
+                             X
+      (Gσ1 • · · · • Gσr ) ∗         (Si1 ∗ H(1) ) . . . (Sir ∗ H(r) )
+                                (H);deg H(k) =ik
+                                                                               
+                                            X
+       = (Gσ1 • · · · • Gσr ) ∗                         (H(1) ) • · · · • (H(r) ) ∗ S I
+(90)
+                                      (H);deg H(k) =ik
+           X
+       =         (Gσ1 ∗ H(1) ) . . . (Gσr ∗ H(r) )
+           (H)
+
+       = µr [(Gσ1 ⊗ Gσr ) ∗r ∆r H] .
+  By linearity, this proves that (7.1) is valid for arbitrary F1 , . . . ,
+Fr ∈ FQSym and H ∈ Sym.
+  Now, as observed by Schocker [22, Thm. 2.3], an identity from
+Garsia-Reutenauer [6, Thm. 2.1], implies that (89) is valid for any
+20       G. H. E. DUCHAMP, F. HIVERT, J.-C. NOVELLI, J.-Y. THIBON
+
+H = π1 . . . πs , if the πk are in the image of Liejk ∈ FQSym with
+the embedding σ 7→ Gσ . Such products π1 . . . πs span the Patras-
+Reutenauer algebra A = ⊕An [19]. This is a Hopf subalgebra of
+FQSym, and each An is stable under the internal product. Sum-
+marizing, we have
+Proposition 7.2. The splitting formula (7.1) holds for arbitrary Fi ∈
+FQSym and H in the Patras-Reutenauer algebra A.
+  The property was known to Schocker [23]. A different proof has been
+recently published by Blessenohl [3].
+                                   References
+ [1] M. Aguiar and F. Sottile, Structure of the Malvenuto-Reutenauer Hopf
+     algebra of permutations, Adv. in Maths, 191 (2005), 225–275.
+ [2] A. Björner, Orderings of Coxeter groups, Combinatorics and algebra (1983),
+     Amer. Math. Soc., Providence, RI, 1984, 175–195.
+ [3] D. Blessenohl, An unpublished theorem of Manfred Schocker and the Patras-
+     Reutenauer algebra, J. Alg. Comb. 28 (2008), 25–42.
+ [4] G. Duchamp, F. Hivert, J.-Y. Thibon, Noncommutative symmetric func-
+     tions VI: free quasi-symmetric functions and related algebras, Internat. J. Alg.
+     Comput. 12 (2002), 671–717.
+ [5] P. Edelman, Geometry and the Möbius function of the weak Bruhat order of
+     the symmetric group, 1983.
+ [6] A. Garsia and C. Reutenauer, A decomposition of Solomon’s descent al-
+     gebra, Adv. Math. 77 (1989) 189–262.
+ [7] I. M. Gelfand, D. Krob, A. Lascoux, B. Leclerc, V. S. Retakh and
+     J.-Y. Thibon. Noncommutative symmetric functions, Adv. Math. 112 (1995),
+     218–348.
+ [8] F. Hivert, Combinatoire des fonctions quasi-symétriques, Thèse de doctorat,
+     1999.
+ [9] F. Hivert, J.-C. Novelli and J.-Y. Thibon. The algebra of binary search
+     trees, Theoret. Comput. Sci. 339 (2005), 129–165.
+[10] F. Hivert, J.-C. Novelli, and J.-Y. Thibon, Commutative combinatorial
+     Hopf algebras , J. Alg. Comb., 28 (2008) n. 1, 65–95.
+[11] F. Hivert and N. Thiéry, MuPAD-Combinat, an open-source package for
+     research in algebraic combinatorics, Sém. Lothar. Combin. 51 (2004), 70p.
+     (electronic).
+[12] D. Krob and J.-Y. Thibon, Noncommutative symmetric functions IV: Quan-
+     tum linear groups and Hecke algebras at q = 0, J. Algebraic Combin. 6 (1997)
+     n. 4, 339–376.
+[13] A. Lascoux and M.-P. Schützenberger, Le monoı̈de plaxique, Noncom-
+     mutative Structures in Algebra and Geometric Combinatorics A. De Luca Ed,
+     Quad. Ricerca Sci. 109 (1981), 129–156.
+[14] J.-L. Loday and M.O. Ronco, Hopf algebra of the planar binary trees, Adv.
+     Math. 139 (1998) n. 2, 293–309.
+[15] J.-L. Loday and M.O. Ronco, Order structure on the algebra of permuta-
+     tions and of planar binary trees, J. Algebraic Combin. 15 (2002) n. 3, 253–270.
+             NONCOMMUTATIVE SYMMETRIC FUNCTIONS VII                         21
+
+[16] C. Malvenuto and C. Reutenauer, Duality between quasi-symmetric func-
+     tions and Solomon descent algebra, J. Algebra 177 (1995), 967–892.
+[17] J.-C. Novelli, On the hypoplactic monoid, Disc. Math. 217 (2000), 315–336.
+[18] J.-C. Novelli and J.-Y. Thibon, Hopf algebras and dendriform structures
+     arising from parking functions, Funda. Math., 193 (2007), 189–241.
+[19] F. Patras and C. Reutenauer, Lie representations and an algebra contain-
+     ing Solomon’s, preprint, 2001.
+[20] S. Poirier and C. Reutenauer, Algèbre de Hopf des tableaux, Ann. Sci.
+     Math. Québec 19 (1995), 79–90.
+[21] C. Reutenauer, Free Lie algebras, Oxford, 1993.
+[22] M. Schocker, Lie idempotent algebras, Adv. Math. 175 (2003), 243–270.
+[23] M. Schocker, private communication, 2004.
+[24] N.J.A. Sloane, The On-Line Encyclopedia of Integer Sequences,
+     http://www.research.att.com/~njas/sequences/
+
+  (Duchamp) Institut Galilée, LIPN, CNRS UMR 7030, 99, avenue J.-B.
+Clement, F-93430 Villetaneuse, France
+
+  (Hivert) LITIS, Université de Rouen ; Avenue de l’université ; 76801
+Saint Étienne du Rouvray, France,
+
+   (Novelli, Thibon) Institut Gaspard-Monge, Université Paris-Est, 5,
+boulevard Descartes, Champs-sur-Marne, 77454 Marne-la-Vallée cedex
+2, France
+   E-mail address, G. H. E. Duchamp: ghed@lipn.univ-paris13.fr
+   E-mail address, F. Hivert: hivert@univ-rouen.fr
+   E-mail address, J.-C. Novelli: novelli@univ-mlv.fr (corresponding author)
+   E-mail address, J.-Y. Thibon: jyt@univ-mlv.fr
+

@@ -1,0 +1,1526 @@
+                                               STRUCTURE OF QUASI-CRYSTAL GRAPHS AND
+                                                APPLICATIONS TO THE COMBINATORICS OF
+                                                     QUASI-SYMMETRIC FUNCTIONS
+
+                                                   ALAN J. CAIN, ANTÓNIO MALHEIRO, FÁTIMA RODRIGUES,
+                                                                   AND INÊS RODRIGUES
+arXiv:2309.14887v2 [math.CO] 5 Aug 2025
+
+
+
+
+                                                 Abstract. Crystal graphs are powerful combinatorial tools for work-
+                                                 ing with the plactic monoid and symmetric functions. Quasi-crystal
+                                                 graphs are an analogous concept for the hypoplactic monoid and quasi-
+                                                 symmetric functions. This paper makes a combinatorial study of these
+                                                 objects. We explain a previously-observed isomorphism of components
+                                                 of the quasi-crystal graph, and provide an explicit description using a
+                                                 new combinatorial structure called a quasi-array. Then two conjectures
+                                                 of Maas-Gariépy on the interaction of fundamental quasi-symmetric
+                                                 functions and Schur functions and on the arrangement of quasi-crystal
+                                                 components within crystal components are answered, the former posi-
+                                                 tively, the latter negatively.
+
+
+
+
+                                                                         1. Introduction
+                                             Crystals, which were first introduced by Kashiwara in the early 1990s
+                                          [Kas91, Kas90], have their origin in the representation theory of quantum
+                                          groups [HK02], but the notion can be applied to provide a better under-
+                                          standing of older concepts in combinatorics. We can identify a crystal with
+                                          its crystal graph, a weighted, edge-labelled directed graph, whose edges are
+                                          given by the Kashiwara operators.
+                                             As an example of crystals having applications to classical combinatorics,
+                                          we highlight the case of the plactic monoid [LS81]. Its elements can be
+                                          viewed as semistandard Young tableaux and it is connected to the Schen-
+                                          sted insertion algorithm: plactic classes correspond to words having the same
+                                          insertion tableau, while dual equivalence classes (also called coplactic) cor-
+                                          respond to words having the same recording tableau. The plactic monoid
+                                          is associated to a crystal graph, whose connected components determine
+                                          a dual equivalence class, while the isomorphisms (as weighted, labelled di-
+                                          rected graphs) between components correspond to plactic classes. Moreover,
+                                          the characters of these connected components are known to be the classical
+                                          Schur functions sλ .
+                                             Crystal graphs thus provide powerful combinatorial tools to work with
+                                          both the classical plactic monoid and plactic monoids corresponding to
+                                          other simple Lie algebras. In particular, used in a purely combinatorial
+
+                                             This work is funded by national funds through the FCT – Fundação
+                                          para a Ciência e a Tecnologia, I.P., under the scope of the projects
+                                          UIDB/00297/2020 (https://doi.org/10.54499/UIDB/00297/2020) and UIDP/00297/2020
+                                          (https://doi.org/10.54499/UIDP/00297/2020)   (Center   for   Mathematics   and
+                                          Applications).
+                                                                                   1
+2         A.J. CAIN, A. MALHEIRO, F. RODRIGUES, AND I. RODRIGUES
+
+way, independently of their origin in representation theory, they allow the
+construction of finite complete rewriting systems and biautomatic structures
+for these monoids [CGM19].
+   This success led the first and second authors of the present paper to
+seek analogous structures for other ‘plactic-like’ monoids whose elements
+can be viewed as combinatorial objects of some type, notably the hypoplac-
+tic monoid [KT97, Nov00], whose elements can be viewed as quasi-ribbon
+tableaux [CM17]. Quasi-ribbon tableaux have a role in the theory of quasi-
+symmetric functions analogous to the role of Young tableaux in the theory
+of symmetric functions [LMvW13], while also having an analogous insertion
+algorithm, the Krob–Thibon insertion [KT97].
+   This analogous ‘quasi-crystal graph’ corresponds to the action on words
+of ‘quasi-Kashiwara’ operators, which are defined combinatorially, without
+reference to representations of any underlying algebra. Analogously to the
+case of the plactic monoid,the connected components of the quasi-crystal
+graph correspond to classes of words with the same recording tableau under
+the Krob–Thibon insertion, and the isomorphisms (as weighted, labelled
+directed graphs) between components correspond to hypoplactic classes.
+The characters of these components are known to be fundamental quasi-
+symmetric functions Fα [Ges83].
+   Although detached completely from representation theory, quasi-crystals
+have turned out to be useful tools for understanding the structure and com-
+binatorics of the hypoplactic monoid, and the related sylvester and Baxter
+monoids (the monoids of binary search trees and pairs of twin binary search
+trees, the latter of which is connected to the theory of Baxter permutations)
+[CM18, Gir12].
+   Certain components of the quasi-crystal graph for the hypoplactic monoid
+seem to be isomorphic as (unweighted, unlabelled) directed graphs, as illus-
+trated, for example in Figure 1 or in [CGM23, Figure 6]. This paper shows
+when these isomorphisms arise and describes them explicitly. The existence
+of the isomorphisms, though not their explicit description, can be deduced
+from a result of Maas-Gariépy [MG23, Theorem 2], which the authors came
+across after starting this work.
+   Maas-Gariépy independently introduced an equivalent notion of quasi-
+crystal by restricting the action of Kashiwara operators on semistandard
+Young tableaux, in order to investigate the relationship between symmetric
+and quasi-symmetric functions. In contrast, the first and second authors had
+defined the notion in an algebraic context, in order to understand better the
+hypoplactic monoid. Thus, while the notions of quasi-crystals are equivalent
+and there are conceptual parallels, the two approaches barely overlap.
+   Maas-Gariépy’s paper also contains a number of important conjectures,
+of which we were able to resolve two: one positively, one negatively. The
+true conjecture asserts that the fundamental quasi-symmetric function Fα
+appears in the expansion of the Schur function sλ in fundamental quasi-
+symmetric functions, where λ is the partition obtained by re-arranging the
+composition α into non-decreasing order. This conjecture can be converted
+into a statement about how connected components of the quasi-crystal graph
+                   STRUCTURE OF QUASI-CRYSTAL GRAPHS                           3
+
+appear in connected components of the crystal graph, which allows a proof
+using quasi-ribbon tableaux and Young tableaux, and their readings.
+   The negative conjecture concerns the ‘skeleton’ of the connected compo-
+nents of the crystal graph, which, loosely speaking, is a graph describing
+how connected components of the quasi-crystal graph are situated within a
+connected component of the crystal graph. We prove that part of this con-
+jecture is true, and provide an explicit example disproving the remaining
+part.
+   This paper is organized as follows. Section 2 recalls the main notions
+concerning the plactic and hypoplactic monoids, and their connection to
+crystals and quasi-crystals, respectively. Likewise, we recall the notion of
+Schur functions and fundamental quasi-symmetric functions. In Section 3,
+we introduce the notion of quasi-array and certain operators, that will be
+used to introduce the quasi-array graph, that will be used on the next sec-
+tion. In Section 4, we show explicit isomorphisms between certain quasi-
+array graphs and quasi-crystal graphs (Theorems 4.1, for the finite rank
+case, and Theorem 4.5 for finite rank), which implies the isomorphism (as
+unlabelled graphs) of certain quasi-crystal components (Corollaries 4.2 and
+4.7). Following these isomorphisms, we explore in Section 5 a natural geo-
+metric interpretation of connected components of quasi-crystals as lattices.
+In Section 6, we show some application on the relationship of Schur func-
+tions and fundamental quasi-symmetric functions, which proves a conjecture
+of Maas-Gariépy. In Section 7, we recall the notion of skeleton of a connected
+quasi-crystal graph, then prove part of a conjecture of Maas-Gariépy (Propo-
+sition 7.2), and disprove the remaining of this conjecture, by exhibiting a
+counter-example (Example 7.1).
+
+                              2. Preliminaries
+2.1. Alphabets. Throughout this paper, A will be the set of natural num-
+bers viewed as an infinite ordered alphabet: A = {1 < 2 < 3 < . . .}.
+Further, n will be a natural number and An will be the set of the first n
+natural numbers viewed as an ordered alphabet: An = {1 < 2 < . . . < n}.
+The free monoid on an alphabet X (that is, the set of words over X, in-
+cluding the empty word ε, under the operation of concatenation) is denoted
+X ∗.
+   For any w ∈ A∗ and a ∈ A, |w|a is the number of symbols a contained in
+w. For any w ∈ A∗ , ev(w) is the tuple whose a-th component is |w|a ; such
+tuples are truncated to finite length by ignoring the infinite suffix of entries
+0.
+
+2.2. Arrays. This subsection introduces notation and concepts for arrays
+of cells, each of which may contain an entry from A. Young tableaux and
+quasi-ribbon tableaux are particular kinds of array. Rows of arrays are
+indexed from top to bottom; columns are indexed from left to right. Thus
+the (i, j)-th cell of an array is the cell in the i-th row from the top and the
+j-th column from the left. When the (i, j)-th cell of an array A contains
+an entry from A, this element of A is denoted A(i,j) . Further, ev(A) is the
+tuple whose a-th component is the number of symbols a ∈ A appearing in A;
+4           A.J. CAIN, A. MALHEIRO, F. RODRIGUES, AND I. RODRIGUES
+
+as before, such tuples are truncated to finite length by ignoring the infinite
+suffix of entries 0.
+   For k = 1, . . . , m, the k-th diagonal of an array comprises the (i, j)-th
+cells where i + j − 1 = k. That is, the k-th diagonal comprises whichever of
+the (1, k), (2, k − 1), (3, k − 2), . . . , (k − 1, 2), (k, 1)-th cells lie in the array.
+The following diagrams illustrate the k-th diagonals of a Young tableau and
+a quasi-ribbon tableau for k ∈ {1, 2, . . . , 5}:
+
+
+                          d
+
+
+
+
+                                                      d
+                          d
+
+
+
+
+                                                      d
+                         h
+                         h
+
+
+
+
+                                                     h
+                                                     h
+                          t
+
+
+
+
+                                                      t
+                       2n
+
+
+
+
+                                                   2n
+                       1s
+
+
+
+
+                                                   1s
+                       3r
+
+
+
+
+                                                   3r
+                       4t
+                       5t
+
+
+
+
+                                                   4t
+                                                   5t
+2.3. Young tableau and the plactic monoid. Let λ = (λ1 , . . . , λℓ(λ) ) be
+a partition.
+
+Definition 2.1. A Young diagram of shape λ is an array of cells, with λi
+cells in the i-th row, left-aligned.
+
+Definition 2.2. A Young tableau of shape λ is a filling of a Young diagram
+with symbols from A such that the entries in each row are non-decreasing
+from left to right, and the entries in each column are strictly increasing from
+top to bottom. The set of all Young tableaux of shape λ is denoted YT(λ).
+
+    An example of a Young tableau of shape (5, 3, 2, 2) is
+
+                                    1   1 3 3 6
+                                    2   3 4
+(2.1)                                           .
+                                    4   4
+                                    5   6
+
+Definition 2.3. A standard Young tableau of shape λ is a Young tableau
+that is filled with symbols from {1, . . . , |λ|}, with each symbol appearing
+exactly once. The set of all standard Young tableaux of shape λ is denoted
+SYT(λ).
+
+  Given a Young tableau T , its standardization is the standard Young
+tableau obtained by replacing the letters i consecutively from left to right
+with
+
+                             α1 + α2 + . . . + αi−1 + 1,
+                             α1 + α2 + . . . + αi−1 + 2,
+                                ...
+                             α1 + α2 + . . . + αi−1 + αi ,
+
+for 1 ≤ i ≤ k, with αi being the number of occurrences of the letter i in T .
+                    STRUCTURE OF QUASI-CRYSTAL GRAPHS                            5
+
+   For example, the following is a standard tableau, which is the standard-
+ization of the tableau (2.1):
+                                  1 2 5 6 12
+                                  3 4 9
+(2.2)                                        .
+                                  7 8
+                                 10 11
+  The column reading C(T ) of a tableau T is the word in A∗ obtained by
+proceeding through the columns, from leftmost to rightmost, and reading
+each column from bottom to top. For example, the column reading of the
+tableau (2.1) is 5421 6431 41 3 6.
+  For any word w ∈ A∗ , Schensted’s algorithm computes a Young tableau
+Pplac (w); for the details of this algorithm, see [Ful97, § 1.1] or [CM17, § 3.1].
+The essential fact here is that Pplac (C(T )) = T for any Young tableau T .
+  The plactic congruence ≡plac is defined on A∗ by the following:
+                      u ≡plac v ⇐⇒ Pplac (u) = Pplac (v).
+Example 2.4. We have 2113 ≡plac 1213, since
+                                                    1 1 3
+                    Pplac (2113) = Pplac (1213) =         .
+                                                    2
+Definition 2.5. The plactic monoid (of infinite rank) plac is the factor
+monoid A∗ /≡plac . The congruence ≡plac naturally restricts to a congruence
+on A∗n , and the factor monoid A∗n /≡plac is the plactic monoid of rank n (or
+finite rank) and is denoted placn .
+2.4. Quasi-ribbon tableaux and the hypoplactic monoid. This sub-
+section briefly recalls some essential definitions; see [CM17, especially § 4]
+for more background.
+Definition 2.6. A quasi-ribbon diagram of shape σ, where σ = (σ1 , . . . , σk )
+is a composition, is an array of cells, with σi cells in the i-th row (counting
+from the top), aligned so that the leftmost cell of the i + 1-th row is below
+the rightmost cell of the i-th.
+Definition 2.7. Given a composition σ, a quasi-ribbon tableau of shape σ
+is a filling of a quasi-ribbon diagram of the same shape, with symbols from
+A such that the entries in every row are non-decreasing from left to right
+and the entries in every column are strictly increasing from top to bottom.
+  An example of a quasi-ribbon tableau is
+                            1 2 2
+                                3
+(2.3)                                       .
+                                4 4 5 5 5
+                                        6 7
+Note the following immediate consequences of the definition of a quasi-
+ribbon tableau: (1) for each a ∈ A, the symbols a in a quasi-ribbon tableau
+all appear in the same row, which must be the j-th row for some j ≤ a;
+(2) the h-th row of a quasi-ribbon tableau cannot contain symbols from
+{1, . . . , h − 1}.
+6          A.J. CAIN, A. MALHEIRO, F. RODRIGUES, AND I. RODRIGUES
+
+   The set of all quasi-ribbon tableaux of shape σ is denoted QRT(σ).
+   The column reading C(T ) of a quasi-ribbon tableau T is the word in A∗
+obtained by proceeding through the columns, from leftmost to rightmost,
+and reading each column from bottom to top. For example, the column
+reading of the quasi-ribbon tableau (2.3) is 1 2 432 4 5 5 65 7.
+   Given a word u ∈ A∗ , there is an insertion algorithm that computes a
+quasi-ribbon tableau Phypo (u) from u. For the details of this algorithm, see
+[Nov00, Algorithm 4.4] or [CM17, § 4]. If the symbols appearing in u are
+{a1 < a2 < . . . < am } (where ai ∈ A), then Phypo (u) is the unique quasi-
+ribbon tableau containing |u|ai entries ai , with the entries ai and ai+1 on
+different rows if and only if u contains a subsequence ai+1 ai . A straight-
+forward consequence of this is that Phypo (C(T )) = T for any quasi-ribbon
+tableau T .
+   The hypoplactic congruence is defined on A∗ by
+                     u ≡hypo v ⇐⇒ Phypo (u) = Phypo (v).
+Example 2.8. The words 2131 and 1213 are hypoplactic congruent, since
+                                                     1 1
+                    Phypo (2131) = Phypo (1213) =          .
+                                                       2 3
+    We remark that these words are not plactic congruent, as we have
+                                 1 1    1 1 3
+               Pplac (2131) =        ̸=       = Pplac (1213).
+                                 2 3    2
+
+Definition 2.9. The hypoplactic monoid (of infinite rank) hypo is the factor
+monoid A∗ /≡hypo . The congruence ≡hypo naturally restricts to a congruence
+on A∗n , and the factor monoid A∗n /≡hypo is the hypoplactic monoid of rank
+n (or finite rank) and is denoted hypon .
+2.5. Crystal and quasi-crystal graphs. This subsection recalls the basic
+definitions and key results regarding the crystal and quasi-crystal graph and
+their interaction; see [CM17] for a full treatment.
+
+2.5.1. Crystals.
+Definition 2.10. Given i ∈ N, the partial Kashiwara operators ẽi and f˜i
+are defined on u ∈ A∗n as follows. Form a new word in {+, −}∗ by replacing
+each letter i of u by the symbol +, each letter i + 1 by the symbol −, and
+every other symbol with the empty word, keeping a record of the original
+letter replaced by each symbol. Then delete factors −+ until no such factors
+remain: the resulting word is ρi (uw) = +ϕ̃i (uw) −ϵ̃i (u) . Note that factors +−
+are not deleted.
+  Regarding the operator ẽi :
+    • If ϵ̃i (u) = 0, then ẽi (u) is undefined.
+    • If ϵ̃i (u) > 0 then one obtains ẽi (u) by taking the letter i + 1 which
+       was replaced by the leftmost − of ρi (u) and changing it to i.
+Regarding the operator f˜i :
+      • If ϕ̃i (u) = 0, then f˜i (u) is undefined.
+                   STRUCTURE OF QUASI-CRYSTAL GRAPHS                           7
+
+
+      • If ϕ̃i (u) > 0 then one obtains f˜i (u) by taking the letter i which was
+        replaced by the rightmost + of ρi (u) and changing it to i + 1.
+The operators ẽi and f˜i are mutually inverse, in the sense that if ẽi (u) is
+defined, u = f˜i (ẽi (u)), and if f˜i (u) is defined, u = ẽi (f˜i (u)).
+Definition 2.11. The crystal graph for plac, denoted Γ(plac), is the directed
+labelled graph with vertex set A∗ and, for u, v ∈ A∗ , an edge from u to v
+labelled by i if and only if v = f˜i (u) (or, equivalently, u = ẽi (v)). The
+crystal graph for placn , denoted Γ(placn ), is the subgraph of Γ(plac) induced
+by A∗n .
+  Notice that edge labels in Γ(placn ) must lie in {1, . . . , n − 1}. For any
+w ∈ A∗ , let Γ(plac, w) (respectively, Γ(placn , w)) denote the connected com-
+ponent of Γ(plac) (respectively, Γ(placn )) that contains the vertex w.
+  The fundamental connection between crystals and the plactic monoid is
+the following result:
+Theorem 2.12 ([KN94]). Given words u, v ∈ A∗ , u ≡plac v if and only if
+there is a weighted labelled digraph isomorphism θ : Γ(plac, u) → Γ(plac, v)
+or θ : Γ(placn , u) → Γ(placn , v) with θ(u) = v.
+   Here, weighted means that ev(w) = ev(θ(w)) for all w ∈ Γ(plac, u)
+or w ∈ Γ(placn , u). In fact, in the infinite-rank case (that is, plac), all
+labelled digraph isomorphisms between connected components of Γ(plac)
+are weighted; this does not hold in general for Γ(placn ). Henceforth, iso-
+morphisms between connected components of Γ(placn ) are assumed to be
+weighted, and in this context the term ‘isomorphic’ implies ‘weighted’.
+   The column readings of Young tableaux (respectively, of Young tableaux
+with entries from An ) form a union of connected components of Γ(plac)
+(respectively Γ(placn )). Furthermore, each of these connected components
+consists precisely of the column readings of the Young tableaux (respectively,
+of the Young tableaux with entries from An ) of a particular shape. The
+connected component comprising the column readings of the Young tableaux
+(respectively, of Young tableaux with entries from An ) of shape λ is denoted
+Γ(plac, λ) (respectively, Γ(placn , λ)) and each vertex u of this component can
+be identified with the Young tableau Pplac (u).
+2.5.2. Quasi-crystals.
+Definition 2.13. Given i ∈ N, the partial quasi-Kashiwara operators ëi
+and f¨i are defined on u ∈ A∗ as follows.
+      • If u contains a subsequence (i + 1)i, both ëi (u) and f¨i (u) are unde-
+         fined.
+      • If u does not contain a subsequence (i + 1)i, but u contains at least
+         one symbol i+1, then ëi (u) is the word obtained from u by replacing
+         the left-most symbol i + 1 by i; if u contains no symbol i + 1, then
+         ëi (u) is undefined.
+      • If u does not contain a subsequence (i + 1)i, but u contains at least
+         one symbol i, then f¨i (u) is the word obtained from u by replacing
+         the right-most symbol i by i + 1; if u contains no symbol i, then
+         f¨i (u) is undefined.
+8          A.J. CAIN, A. MALHEIRO, F. RODRIGUES, AND I. RODRIGUES
+
+
+                                           211
+                                     1            2
+
+                              212                 311
+                             2                        1
+                              213                 312
+                             2                        1
+                              313                 322
+
+                                 1            2
+                                     323
+
+        Figure 1. The connected components Γ(hypo3 , 211) and
+        Γ(hypo3 , 212) (solid edges). Adding the dashed edges, one
+        obtains the connected component Γ(plac3 , 211).
+
+
+  The operators ëi and f¨i are mutually inverse, in the sense that if ëi (u) is
+defined, u = f¨i (ëi (u)), and if f¨i (u) is defined, u = ëi (f¨i (u)).
+
+Example 2.14. Let u = 12211 ∈ A∗3 . Since u contains a subsequence 21,
+the quasi-Kahsiwara operators ë1 and f¨1 are undefined. Moreover, u does
+not contain a subsequence 32. Thus, as it does not contain any symbol 3, ë2
+is undefined, and since it contains at least one symbol 2, f¨2 is defined and
+obtained by changing the right-most symbol 2 to 3, that is
+
+                                 f¨2 (u) = 12311.
+
+Definition 2.15. The quasi-crystal graph for hypo, denoted Γ(hypo), is the
+directed labelled graph with vertex set A∗ and, for u, v ∈ A∗ , an edge from
+u to v labelled by i if and only if v = f¨i (u) (or, equivalently, u = ëi (v)). The
+quasi-crystal graph for hypon , denoted Γ(hypon ), is the subgraph of Γ(hypo)
+induced by A∗n .
+
+  Notice that edge labels in Γ(hypon ) must lie in {1, . . . , n − 1}. For any
+w ∈ A∗ , let Γ(hypo, w) (respectively, Γ(hypon , w)) denote the connected
+component of Γ(hypo) (respectively, Γ(hypon )) that contains the vertex w.
+  The fundamental connection between quasi-crystals and the hypoplactic
+monoid is the following result:
+
+Theorem 2.16 ([CM17, Theorem 1]). Given words u, v ∈ A∗ , u ≡hypo v if
+and only if there is a weighted labelled digraph isomorphism θ : Γ(hypo, u) →
+Γ(hypo, v) or θ : Γ(hypon , u) → Γ(hypon , v) with θ(u) = v.
+
+   Just as for the plac, all labelled digraph isomorphisms between con-
+nected components of Γ(hypo) are weighted; this does not hold in general
+for Γ(hypon ). Henceforth, isomorphisms between connected components of
+Γ(hypon ) are assumed to be weighted, and in this context the term ‘isomor-
+phic’ implies ‘weighted’.
+                      STRUCTURE OF QUASI-CRYSTAL GRAPHS                             9
+
+
+                                            211
+                                1                 2
+
+                  212                             311
+                                                        3
+                  2                               1
+                  213                             312       411
+                        3                               3           4
+                  2                               1             1
+                  313       214                   322       412         511
+                                    4   2                           4         5
+                  3 2       1                     3 1       2             1
+
+
+
+        Figure 2. Part of the connected components Γ(hypo, 211)
+        and Γ(hypo, 212), in infinite rank (solid edges). Adding the
+        dashed edges, one obtains part of the connected component
+        Γ(plac, 211).
+
+   The column readings of quasi-ribbon tableaux (respectively, of quasi-
+ribbon tableaux with entries from An ) form a union of connected compo-
+nents of Γ(hypo) (respectively Γ(hypon )). Furthermore, each of these con-
+nected components consists precisely of the column readings of the quasi-
+ribbon tableaux (respectively, of quasi-ribbon tableaux with entries from
+An ) of a particular shape. The connected component comprising the col-
+umn readings of the quasi-ribbon tableaux (respectively, of quasi-ribbon
+tableaux with entries from An ) of shape σ is denoted Γ(hypo, σ) (respec-
+tively, Γ(hypon , σ)) and each vertex u of this component can be identified
+with the quasi-ribbon tableau Phypo (u).
+   Throughout this paper, we will use the terminology ‘infinite rank’ (respec-
+tively ‘finite rank’) whenever we refer to the monoids plac or hypo (respec-
+tively placn and hypon ) and their related crystal and quasi-crystal graphs.
+To illustrate these differences, we refer to Figures 1 and 2.
+
+2.5.3. Relationship between crystal and quasi-crystal graphs. Whenever ëi is
+defined, so is ẽi , and similarly whenever f¨i is defined, so is f˜i . Thus every ac-
+tion of a quasi-Kashiwara operator is also an action of a Kashiwara operator.
+Thus the quasi-crystal graph Γ(hypo) (respectively, Γ(hypon )) is a subgraph
+of the crystal graph Γ(plac) (respectively, Γ(placn )). Therefore each con-
+nected component of the crystal graph Γ(plac) (respectively, Γ(placn )) is a
+union of connected components of Γ(hypo) (respectively, Γ(hypon )).
+   Using slightly inconsistent language, an action of a strict Kashiwara op-
+erator is an action of a Kashiwara operator that is not the action of a quasi-
+Kashiwara operator. The actions of strict Kashiwara and quasi-Kashiwara
+operators are distinguished by their effects on the minimal parsings of Young
+tableaux. Only the definition and essential details of minimal parsings are
+recalled below; see [MG23, § 1.2.2] for further background.
+Definition 2.17. The minimal parsing of a Young tableau T is the division
+of T into a minimum number of bands of cells. A band is a set of cells, at
+most one from each column, such that
+10         A.J. CAIN, A. MALHEIRO, F. RODRIGUES, AND I. RODRIGUES
+
+   (1) if it contains cells (i, j) and (i′ , j ′ ) with j < j ′ , then i ≥ i′ and
+       T(i,j) ≤ T(i′ ,j ′ ) ;
+   (2) if it contains the cell with an entry a, it contains all cells with entries
+       a in T .
+A minimal parsing is said to have type α if its i-th band has length αi .
+Example 2.18. For instance, the minimal parsing of the Young tableau
+(2.1) is
+      1   1 3 3 6        1   1 3 3 6            1   1 3 3 6             1   1 3 3 6
+      2   3 4            2   3 4                2   3 4                 2   3 4
+      4   4              4   4                  4   4                   4   4
+      5   6              5   6                  5   6                   5   6
+
+and it has type (2, 4, 3, 3).
+   Note that the minimal parsing is the pattern of cells, not of entries.
+   Actions of quasi-Kashiwara operators do not alter the minimal parsing
+of the Young tableau. Actions of strict Kashiwara operators do alter its
+minimal parsing.
+   For any Young tableau, there is a unique standard Young tableau with
+the same minimal parsing. For example, (2.2) is the unique standard Young
+tableau with the same minimal parsing as (2.1).
+Definition 2.19. The descent set of a standard Young tableau is the set of
+entries i such that i + 1 appears in a row of greater index; each such i is a
+descent. The descent composition associated to the descent set {i1 < i2 <
+. . . < ik } of a standard Young tableau of size n is
+                      α = (i1 , i2 − i1 , i3 − i2 , . . . , n − ik ).
+The descent composition of a standard Young tableau T is denoted DesComp(T ).
+   For standard tableaux, notice that the descent composition gives the
+lengths of the bands making up the minimal parsing, and thus coincides
+with its type.
+Example 2.20. Considering the standard Young tableau (2.2), its descent
+set is {2, 6, 9} and its descent composition is (2, 4, 3, 3). The descent compo-
+sition coincides with the minimal parsing type of the Young tableau (2.1),
+whose standardization is (2.2).
+  We remark that the descent composition does not uniquely determine a
+minimal parsing, and thus, it is possible for distinct quasi-crystal graphs to
+be indexed by the same descent composition, as illustrated by the following
+example.
+Example 2.21. The following tableaux have distinct minimal parsings,
+with the same descent composition (2, 3, 1):
+                             1 1 2             1 1 2 2
+                             2 2               2
+                             3                 3
+                   STRUCTURE OF QUASI-CRYSTAL GRAPHS                          11
+
+   Let T be a Young tableau and let σ be the descent composition of its
+standardization, the unique standard Young tableau with the same mini-
+mal parsing as T . Then σ is the shape of Phypo (u), for any word u with
+Pplac (u) = T . Furthermore, Γ(hypo, u) is made up of precisely those words
+w ∈ Γ(plac, u) such that Pplac (w) has the same minimal parsing as T .
+
+2.6. Symmetric and quasi-symmetric functions. The essential facts
+about the rings of symmetric and quasi-symmetric functions are recalled
+here; for background, see [Ges83].
+   The ring of quasi-symmetric functions QSym has as a basis the funda-
+mental quasi-symmetric functions.
+Definition 2.22. Given a composition α, the fundamental quasi-symmetric
+function Fα is defined by
+                                  X
+                            Fα =      Mβ
+                                       α⪯β
+
+where α ⪯ β indicates that the composition β = (β1 , . . . , βℓ(β) ) is a re-
+                                                                    β
+finement of α, and where Mβ is the sum of monomials xβi11 · · · xiℓ(β)
+                                                                   ℓ(β)
+                                                                        where
+i1 < i2 < . . . < iℓ(β) .
+  Each such monomial corresponds to a quasi-ribbon tableau of shape α
+containing βj symbols ij ∈ A. Hence
+                                    X
+                            Fα =       xQ ,
+                                    Q∈QRT(α)
+
+where xQ denotes the monomial xα1 1 · · · xαnn with ev(Q) = (α1 , . . . , αn ).
+Thus, each Fα corresponds to the isomorphism class of connected compo-
+nents of Γ(hypo) where the quasi-ribbon tableaux have shape α [CM17,
+MG23].
+  The ring of symmetric functions Sym has as basis the Schur functions.
+For a partition λ, the Schur function sλ is defined by
+                                     X
+                              sλ =          xT
+                                     T ∈YT(λ)
+
+where xT denotes the monomial xα1 1 · · · xαnn where ev(T ) = (α1 , . . . , αn )
+(here n is the largest symbol appearing in T ). Thus each sλ corresponds to
+the isomorphism class of connected components of Γ(plac) where the Young
+tableaux have shape λ.
+  Combining these observations, one obtains the following result due to
+Gessel [Ges83],
+                                X
+                          sλ =        FDesComp(T ) .
+                               T ∈SYT(λ)
+
+
+                              3. Quasi-arrays
+  This section is devoted to introducing a combinatorial object that explains
+the existence of unweighted unlabelled digraph isomorphism between certain
+connected components of Γ(hypo) or Γ(hypon ).
+12           A.J. CAIN, A. MALHEIRO, F. RODRIGUES, AND I. RODRIGUES
+
+Definition 3.1. A quasi-array of size m is an array of cells Q, with each
+cell containing an entry from A, having m rows and columns, that satisfies
+the following conditions:
+  (A1) For i = 1, . . . , m, the i-th row has m − i + 1 cells.
+  (A2) The entries in the first row are weakly increasing from left to right.
+         That is, Q(1,j) ≤ Q(1,j+1) for j = 1, . . . , m − 1.
+  (A3) In each diagonal from upper right to lower left, the entries are an
+         increasing sequence of consecutive elements of A. That is, Q(i,j) =
+         Q(i−1,j+1) + 1 (or, equivalently, Q(i,j) = Q(1,j+i−1) + i − 1) for i =
+         2, . . . , m and 1 ≤ j ≤ i − 1.
+     For instance, the following is a quasi-array:
+                                   2 3 3 5 8
+                                   4 4 6 9
+(3.1)                              5 7 10
+                                   8 11
+                                  12
+   It is an immediate consequence of conditions (A2) and (A3) that the
+entries in each row of a quasi-array are weakly increasing from left to right,
+and that the entries in each column of a quasi-array are strictly increasing
+from top to bottom.
+   Thus choosing any quasi-ribbon shape within a quasi-array yields a quasi-
+ribbon tableau. For a given quasi-array Q of size m and a composition σ
+of m, let r(Q, σ) be the quasi-ribbon tableau obtained by taking the quasi-
+ribbon of shape σ within Q whose first entry is the top-left-most entry of
+Q. By the choice of σ as a composition of m, the last entry of r(Q, σ) will
+be on the m-th diagonal.
+Example 3.2. If Q is the quasi-array in (3.1), then
+            r(Q, (4, 1)) = 2 3 3 5 .        r(Q, (1, 2, 2)) = 2       .
+                                    9                        4 4
+                                                               7 10
+   On the other hand, a quasi-ribbon tableau T of length m and shape σ
+determines a unique quasi-array a(T ) of size m such that r(a(T ), σ) = T .
+The quasi-array a(T ) is obtained by taking an empty quasi-array of size
+m, placing T into it so that the top-left-most entries of T and the array
+are aligned, and filling in the rest of the cells so that each diagonal is an
+increasing sequence of consecutive symbols from A. It is easy to see that
+Q = a(r(Q, σ)) for any quasi-array Q of size m and any composition σ of m.
+Example 3.3. If T is the quasi-ribbon tableau on the left side of Example
+3.2, then we recover the quasi-array (3.1):
+                                      2 3 3 5 8
+                                      4 4 6 9
+                             a(T ) = 5 7 10
+                                      8 11
+                                     12
+                   STRUCTURE OF QUASI-CRYSTAL GRAPHS                          13
+
+  The set of all quasi-arrays is denoted QA. The set of all quasi-arrays in
+which the rightmost entry of the first row is at most n is denoted QAn .
+Thus the rightmost entry of the i-th row of a quasi-array in QAn is at most
+n + i − 1. Thus the quasi-array in (3.1) lies in QAn for all n ≥ 8 but not in
+QA7 .
+
+Definition 3.4. For k ∈ N, define partial operators c̈k and d¨k on QA as
+follows. Let Q ∈ QA have size m. Then:
+     • The partial operator d¨m is defined on Q, and d¨m (Q) is obtained from
+       Q by adding 1 to every entry of the m-th diagonal of Q. That is,
+                              (
+                               Q(i,j) + 1 if j = m − i + 1,
+               d¨m (Q)(i,j) =
+                               Q(i,j)       otherwise,
+
+        for i = 1, . . . , m and j = 1, . . . , m − i + 1.
+           For k = 1, . . . , m − 1, the partial operator d¨k is defined on Q if
+        and only if Q(1,k) < Q(1,k+1) ; in this case, d¨k (Q) is obtained from Q
+        by adding 1 to every entry of the k-th diagonal of Q. That is,
+                                  (
+                                    Q(i,j) + 1 if j = k − i + 1,
+                  d¨k (Q)(i,j) =
+                                    Q(i,j)         otherwise,
+
+       for i = 1, . . . , m and j = 1, . . . , m − i + 1.
+          For k > m, the partial operator d¨k is undefined on Q.
+     • For k = 2, . . . , m, the partial operator c̈k is defined on Q if and
+       only if Q(1,k) > Q(1,k−1) ; in this case, c̈k (Q) is obtained from Q by
+       subtracting 1 from every entry of the k-th diagonal of Q. That is,
+                                 (
+                                  Q(i,j) − 1 if j = k − i + 1,
+                  c̈k (Q)(i,j) =
+                                  Q(i,j)          otherwise.
+
+        for i = 1, . . . , m and j = 1, . . . , m − i + 1.
+           The partial operator c̈1 is defined on Q if and only if Q(1,1) > 1;
+        in this case, c̈1 (Q) is obtained from Q by subtracting 1 from the
+        (1, 1)-th entry of Q (which is the unique entry on the first diagonal).
+        That is,
+                                     (
+                                      Q(i,j) − 1 if i = j = 1,
+                      c̈1 (Q)(i,j) =
+                                      Q(i,j)         otherwise,
+
+        for i = 1, . . . , m and j = 1, . . . , m − i + 1.
+           For k > m, the partial operator c̈k is undefined on Q.
+
+Example 3.5. Considering the quasi-array Q in (3.1), of size 5. Adding
+1 to all the entries of the second diagonal, one obtains a diagram that is
+not a quasi-array, as the first row is not weakly increasing, therefore, d¨2 is
+undefined on Q. Now, subtracting 1 to all the entries of this diagonal yields
+14          A.J. CAIN, A. MALHEIRO, F. RODRIGUES, AND I. RODRIGUES
+
+a valid quasi-array, hence
+                                        2 2 3 5 8
+                                       3 4 6 9
+                             c̈2 (Q) = 5 7 10     .
+                                       8 11
+                                       12
+Likewise, subtracting 1 to the entries of the third diagonal does not yield a
+valid quasi-array, hence c̈3 is undefined on Q, while adding 1 to the entries
+of this diagonal, we obtain
+                                        2 3 4 5 8
+                                        4 5 6 9
+                             d¨3 (Q) = 6 7 10     .
+                                        8 11
+                                       12
+
+Lemma 3.6. Let k ∈ N and Q ∈ QA.
+     (1) If c̈k is defined on Q, then c̈k (Q) ∈ QA.
+     (2) If d¨k is defined on Q, then d¨k (Q) ∈ QA.
+Proof. Suppose c̈k is defined on Q. Note that c̈k (Q) has the same shape as
+Q, so c̈k (Q) satisfies condition (A1) in the definition of a quasi-array.
+    Consider first the case where k = 1. Then Q(1,1) > 1, and entries of c̈1 (Q)
+are equal to those of Q except that c̈k (Q)(1,1) = Q(1,1) −1 ∈ A. Since rows of
+Q are weakly increasing from left to right, it follows that rows of c̈1 (Q) are
+weakly increasing left to right, so c̈1 (Q) satisfies condition (A2). The first
+diagonal of c̈1 (Q) comprises only one entry and the other diagonals equal
+those of Q, so c̈1 (Q) satisfies condition (A3).
+    Now suppose k ≥ 2. Then Q(1,k−1) < Q(1,k) , and c̈k (Q) is obtained from
+Q by subtracting 1 from every entry of the k-th diagonal of Q. Since the
+k-th diagonal of Q is a increasing sequence of consecutive elements of A, so
+is the k-th diagonal of c̈k (Q). All other diagonals of Q and c̈k (Q) are equal,
+so c̈k satisfies condition (A3).
+    To prove that c̈k (Q) satisfies condition (A2), it is necessary to show that
+the first row of c̈k (Q) is weakly increasing from left to right. The only place
+this could fail is between entries on the (k − 1)-th and k-th diagonals. But
+c̈k (Q)(1,k−1) = Q(1,k−1) ≤ Q(1,k) − 1 = c̈k (Q)(1,k) , and so c̈k (Q) satisfies
+condition (A2).
+    Hence c̈k (Q) is a quasi-array.
+    Similar reasoning shows that if d¨k is defined on Q, then d¨k (Q) is a quasi-
+array.                                                                         □
+
+  The following result is immediate, and essentially says that c̈k and d¨k are
+mutually inverse when they are defined.
+Lemma 3.7. Let k ∈ N and Q ∈ QA.
+  (1) If c̈k is defined on Q, then d¨k is defined on c̈k (Q) and d¨k c̈k (Q) = Q.
+  (2) If d¨k is defined on Q, then c̈k is defined on d¨k (Q) and c̈k d¨k (Q) = Q.
+                   STRUCTURE OF QUASI-CRYSTAL GRAPHS                             15
+
+
+  The following result establishes the connection between the c̈k and d¨k and
+the quasi-Kashiwara operators.
+
+Proposition 3.8. Let Q ∈ QA be of size m. Let σ be a composition of m.
+Let k ∈ {1, . . . , m}. Suppose the k-th diagonal of Q intersects T = r(Q, σ)
+at a cell containing ℓ. Then
+   (1) c̈k is defined on Q if and only if ëℓ−1 is defined on T and alters
+       the symbol ℓ on the k-th diagonal of T . In this case, ëℓ−1 (T ) =
+       r(c̈k (Q), σ).
+   (2) d¨k is defined on Q if and only if f¨ℓ is defined on T and alters the
+       symbol ℓ on the k-th diagonal of T . In this case, f¨ℓ (T ) = r(d¨k (Q), σ).
+
+Proof. Only part (1) is proved here; part (2) is similar.
+    Suppose c̈k is defined on Q. Suppose C(T ) contains an ℓ(ℓ − 1)-inversion.
+Then, by the definition of a quasi-ribbon tableau, Q(i−1,j) = T(i−1,j) = ℓ − 1.
+Hence Q(1,k) = Q(1,i+j−1) = Q(i−1,j) − (i − 2) = ℓ − i + 1 and Q(1,k−1) =
+Q(1,i+j−2) = Q(i,j−1) − (i − 1) = ℓ − i + 1, which contradicts c̈k being defined
+on Q. Thus, since T contains a symbol ℓ, the operator ëℓ−1 is defined on T .
+    Now suppose that the symbol ℓ in cell (i, j) is not the left-most such
+symbol in T . Then, by the definition of a quasi-ribbon tableau, Q(i,j−1) =
+T(i,j−1) = ℓ. Hence, Q(1,k) = Q(1,i+j−1) = Q(i,j) − (i − 1) = ℓ − i + 1 and
+Q(1,k−1) = Q(1,i+j−2) = Q(i,j−1) − (i − 1) = ℓ − i + 1, which again contradicts
+c̈k being defined on Q. Hence ëℓ−1 alters the symbol ℓ in the (i, j)-th cell of
+T.
+    For the converse, suppose that ëℓ−1 is defined on T and alters the symbol
+ℓ in the (i, j)-th cell of T . Then the (i, j)-th cell contains the leftmost
+appearance of the symbol ℓ in T . Consider two cases:
+   (1) Suppose that the (i, j)-th cell of T does not lie at the leftmost end of a
+       row of T . Then Q(i,j−1) = T(i,j−1) < ℓ. Hence Q(1,k) = Q(1,i+j−1) =
+       Q(i,j) −(i−1) = ℓ−i+1 and Q(1,k−1) = Q(1,i+j−2) = Q(i,j−1) −(i−1) <
+       ℓ − i + 1 and so c̈k is defined on Q.
+   (2) Suppose that the (i, j)-th cell of T lies at the leftmost end of a row
+       of T . Then the cell above cannot contain ℓ − 1, for otherwise w
+       would contain an ℓ(ℓ − 1)-inversion. That is, Q(i−1,j) < ℓ − 1. Hence
+       Q(1,k) = Q(1,i+j−1) = Q(i,j) − (i − 1) = ℓ − i + 1 and Q(1,k−1) =
+       Q(1,i+j−2) = Q(i−1,j) − (i − 2) < ℓ − i + 1 and so c̈k is defined on Q.
+   Finally, suppose that c̈k is defined on Q and ëℓ−1 is defined on T and
+alters the symbol ℓ on the k-th diagonal. Then since ëi (T ) is obtained from
+T by replacing the symbol ℓ on the k-th diagonal by ℓ − 1, and since c̈k (Q)
+is obtained from Q by decreasing every entry on the k-th diagonal by 1, it
+follows that ëℓ−1 (T ) = r(c̈k (Q), σ).                                     □
+
+   The quasi-array graph ∆(QA) is defined to have vertex set QA and, for
+each Q ∈ QA and k ∈ N, an edge from Q to d¨k (Q) labelled by k if and
+only if d¨k is defined on Q. Thus the operator d¨k corresponds to moving
+forward along edges and the operator c̈k corresponds to moving backward
+along edges.
+16       A.J. CAIN, A. MALHEIRO, F. RODRIGUES, AND I. RODRIGUES
+
+                    1 1 1 1
+                    2 2 2
+                    3 3
+                    4
+                        4
+                    1 1 1 2
+                    2 2 3
+                    3 4
+                    5
+                        3     4
+
+                    1 1 2 2     1 1 1 3
+                    2 3 3       2 2 4
+                    4 4         3 5
+                    5           6
+                        2     4     3
+                    1 2 2 2     1 1 2 3
+                    3 3 3       2 3 4
+                    4 4         4 5
+                    5           6
+                        1     4     2       3
+
+                    2 2 2 2     1 2 2 3       1 1 3 3
+                    3 3 3       3 3 4         2 4 4
+                    4 4         4 5           5 5
+                    5           6             6
+                              4     1       3     2
+                                  2 2 2 3     1 2 3 3
+                                  3 3 4       3 4 4
+                                  4 5         5 5
+                                  6           6
+                                      3     1     2
+                                  2 2 3 3     1 3 3 3
+                                  3 4 4       4 4 4
+                                  5 5         5 5
+                                  6           6
+                                            2     1
+                                                2 3 3 3
+                                                4 4 4
+                                                5 5
+                                                6
+                                                    1
+                                                3 3 3 3
+                                                4 4 4
+                                                5 5
+                                                6
+
+
+           Figure 3. The connected component ∆(QA3 , 4).
+
+
+
+   The induced subgraph of ∆(QA) containing quasi-arrays of size m is
+denoted ∆(QA, m); it will be seen shortly that each ∆(QA, m) is a con-
+nected component of ∆(QA). The graph ∆(QAn ) is the induced subgraph
+of ∆(QA) with vertex set QAn , and the connected component of ∆(QAn )
+containing all quasi-arrays in QAn of size m is denoted ∆(QAn , m) (see
+Figure 3).
+                   STRUCTURE OF QUASI-CRYSTAL GRAPHS                           17
+
+               4. Connection to quasi-crystal graphs
+  In this section we will introduce explicit isomorphisms between certain
+quasi-array graphs and quasi-crystal graphs. This will allow us to deter-
+mine when certain connected components of quasi-crystal graphs are iso-
+morphic, as unlabelled graphs. We will cover the infinite and finite rank
+cases separately, as the hypothesis are slightly different.
+4.1. Infinite-rank case. The following result is immediate from Proposi-
+tion 3.8:
+Theorem 4.1. For any composition σ of m, the maps
+                Φσ : ∆(QA, m) → Γ(hypo, σ),               Q 7→ r(Q, σ)
+and
+         a|Γ(hypo,σ) : Γ(hypo, σ) → ∆(QA, m),             T 7→ a(T )
+are mutually inverse unlabelled directed graph isomorphisms.
+   Since Φσ is an unlabelled directed graph isomorphism, and Γ(hypo, σ) is
+a connected component of Γ(hypo), it follows that ∆(QA, m) is a connected
+component of ∆(QA).
+   Note that the map Φσ in Theorem 4.1 does not preserve labels except in
+trivial cases: an edge Q k       Q′ maps to an edge r(Q, σ)       ℓ   r(Q′ , σ)
+where ℓ is the entry of r(Q, σ) that lies on the k-th diagonal (see Figure 4).
+Corollary 4.2. Let σ and τ be compositions of the same natural number.
+Then the map
+(4.1)        Ψσ,τ : Γ(hypo, σ) → Γ(hypo, τ ),      T 7→ r(a(T ), τ )
+is an unlabelled directed graph isomorphism.
+Proof. Suppose σ and τ are both compositions of m ∈ N. Then by Theorem
+4.1, the maps
+                     a|Γ(hypo,σ) : Γ(hypo, σ) → ∆(QA, m)
+                            Φτ : ∆(QA, m) → Γ(hypo, τ )
+are unlabelled directed graph isomorphisms. Their composition is Ψσ,τ ,
+which is thus also an unlabelled directed graph isomorphism.        □
+   The following results are converses of Theorem 4.1 and Corollary 4.2,
+respectively:
+Proposition 4.3. Let m1 , m2 ∈ N. If ∆(QA, m1 ) and ∆(QA, m2 ) are
+isomorphic as (unlabelled) directed graphs, then m1 = m2 .
+Proof. Since the graph ∆(QA, m1 ) describes the action of the partial op-
+erators d¨i for i ∈ {1, . . . , m1 } on quasi-arrays of size m1 , it follows that
+the outdegree of a vertex in ∆(QA, m1 ) must be less than or equal to m1 .
+There are vertices with this outdegree: all that is necessary for all the d¨i
+to be defined is for there to be no equal entries in the first row. Hence the
+(unlabelled) directed graph structure of ∆(QA, m1 ) determines m1 . The
+result is now immediate.                                                       □
+18           A.J. CAIN, A. MALHEIRO, F. RODRIGUES, AND I. RODRIGUES
+
+1 1
+                                                 1 1 1
+  2
+                                                     2
+  3
+
+     3                                              2
+
+1 1
+                                                 1 1 1
+  2
+                                                     3
+  4
+
+     2   4                                          1     3
+
+1 1           1 1
+                                                 1 1 2        1 1 1
+  3             2
+                                                     3            4
+  4             5
+
+     1   4      2                                   1     3     1
+
+1 2           1 1
+                                                 1 2 2        1 1 2
+  3             3
+                                                     3            4
+  4             5
+
+     1   4      1     3                             1     3     1         2
+
+2 2           1 2         1 1
+                                                 2 2 2        1 2 2           1 1 3
+  3             3           4
+                                                     3            4               4
+  4             5           5
+         4      1     3     1                             3     1         2     1
+
+              2 2         1 2
+                                                              2 2 2           1 2 3
+                3           4
+                                                                  4               4
+                5           5
+
+                3     1     2                                   2         1     2
+
+              2 2         1 3
+                                                              2 2 3           1 3 3
+                4           4
+                                                                  4               4
+                5           5
+                      2     1                                             2     1
+
+                          2 3
+                                                                              2 3 3
+                            4
+                                                                                  4
+                            5
+
+                            2                                                   2
+
+                          3 3
+                                                                              3 3 3
+                            4
+                                                                                  4
+                            5
+
+         Figure 4. The connected components Γ(hypo5 , 1321) and
+         Γ(hypo4 , 1121) (which respectively comprise quasi-ribbon
+         tableaux in hypo5 of shape (2, 1, 1) and quasi-ribbon tableaux
+         in hypo4 of shapes (3, 1)).
+
+
+
+
+Corollary 4.4. Let σ1 and σ2 be compositions of m1 and m2 . If Γ(hypo, σ1 )
+and Γ(hypo, σ2 ) are isomorphic as (unlabelled) directed graphs, then m1 =
+m2 .
+                     STRUCTURE OF QUASI-CRYSTAL GRAPHS                              19
+
+Proof. Since Γ(hypo, σ1 ) is isomorphic to ∆(QA, m1 ), and Γ(hypo, σ2 ) is
+isomorphic to ∆(QA, m2 ) by Theorem 4.1, the result follows immediately
+from Proposition 4.3.                                                   □
+4.2. Finite-rank case. The maximum entry in r(Q, σ) is the maximum
+entry in the |σ|-th row of Q. Hence if Q lies in QAn , then r(Q, σ) lies in
+hypon+|σ|−1 . Hence there are similar isomorphisms of unlabelled directed
+graphs between ∆(QAn , m) and Γ(hypon+|σ|−1 , σ), and so there hold the
+following finite-rank analogues of Theorem 4.1 and Corollary 4.2:
+Theorem 4.5. For any composition σ of m, the maps
+                   Φσ : ∆(QAn , m) → Γ(hypon+|σ|−1 , σ),            Q 7→ r(Q, σ)
+and
+      a|Γ(hypon+|σ|−1 ,σ) : Γ(hypon+|σ|−1 , σ) → ∆(QAn , m),        T 7→ a(T )
+are mutually inverse unlabelled directed graph isomorphisms.
+Corollary 4.6. Let σ and τ be compositions of the same natural number.
+Then for any n > |σ| − |τ | , the map
+(4.2)      Ψσ,τ : Γ(hypon , σ) → Γ(hypon−||σ|−|τ || , τ ),      T 7→ r(a(T ), τ )
+is an unlabelled directed graph isomorphism.
+  As a direct consequence, if σ and τ have the same number of parts, we
+have the following finite-rank analogue of Corollary 4.2:
+Corollary 4.7. Let σ and τ be compositions of m ∈ N with the same number
+of parts (that is, with |σ| = |τ |). Then for any n ∈ N, the connected com-
+ponents Γ(hypon , σ) and Γ(hypon , τ ) are isomorphic as unlabelled directed
+graphs under the map (4.2).
+  We recall the classical Schützenberger involution, now restricted to quasi-
+crystal graphs [CM17, § 8.3], a map ♮ : A∗n → A∗n that sends each letter
+a ∈ An to n − a + 1 and is extended to A∗n by (a1 . . . ak )♮ = a♮k . . . a♮1 . Loosely
+speaking, the following result says that, viewed as unlabelled undirected
+graphs, connected components of Γ(hypon ) are ‘vertically symmetrical’.
+Corollary 4.8. For each connected component of Γ(hypon ), there is an
+unlabelled undirected graph automorphism of that component that maps the
+unique highest weight vertex to the unique lowest weight vertex.
+Proof. Let u, v ∈ A∗n . Since f¨i (u) = v if and only if f¨n−i+1 (v ♮ ) = u♮ ,
+the Schützenberger involution · 7→ ·♮ induces an isomorphism of undirected
+graphs from Γ(hypon , u) to Γ(hypon , u♮ ) that maps the highest-weight vertex
+of Γ(hypon , u) to the lowest weight vertex of Γ(hypon , u♮ ) [CM17, Propos-
+tion 20].
+   Furthermore, the shape of Phypo (u♮ ) is obtained by rotating the shape of
+Phypo (u) through a half-turn. In particular, Phypo (u) and Phypo (u♮ ) have the
+same number of rows. Hence Γ(hypon , u) and Γ(hypon , u♮ ) are isomorphic
+as unlabelled directed graphs by Corollary 4.7.
+   Combining these two isomorphisms gives the required undirected graph
+automorphism of Γ(hypon , u).                                                 □
+20          A.J. CAIN, A. MALHEIRO, F. RODRIGUES, AND I. RODRIGUES
+
+   In the infinite-rank case, Corollary 4.4 is a converse of Corollary 4.2. The
+converse of the finite-rank analogue of the latter result, Corollary 4.7, does
+not hold, in the sense that the length of a quasi-ribbon shape (that is, the
+size of a compositon σ) is not determined by the isomorphism type of the
+component Γ(hypon , σ). This is immediate from the fact that every word
+u ∈ A∗n such that the quasi-ribbon tableau Phypo (u) has n rows must contain
+an (i + 1)i-inversion of all i ∈ {1, . . . , n − 1} and so is an isolated vertex in
+Γ(hypon ).
+
+4.3. Isomorphisms and calculation. Note that Corollaries 4.2 and 4.6
+say respectively that connected components of Γ(hypo) and Γ(hypon ) cor-
+responding to quasi-ribbon shapes with the same length are isomorphic as
+unlabelled directed graphs under the maps (4.1) and (4.2).
+   The existence of these isomorphisms is a consequence of a result of Maas-
+Gariépy [MG23, Theorem 2], but the notion of quasi-arrays gives an explicit
+isomorphism. Indeed, quasi-arrays make it very easy to compute the map,
+without actually having to compute the whole quasi-array. For instance, let
+m = 5, σ = (1, 4), τ = (2, 1, 1, 1), and consider computing the image of a
+particular quasi-ribbon tableau via computing the whole quasi-array:
+                                                         
+                                                   2 3 3 5 8
+                                                                      2 3
+                                                   4 4 6 9
+                                                                
+                              2                                         4
+                                                                   
+       Φτ a|Γ(hypo9 ,σ)                      = Φτ  5 7 10         =
+                                                                  
+                              4 4 6 9                                 7
+                                                   8 11           
+                                                                             11
+                                                  12
+But all one has to do is consider the difference in distance between entries
+along the same diagonals and subtract (on moving upwards and rightwards)
+or add (on moving downwards and leftwards):
+                                         1
+                                     −
+
+
+
+
+                                 2       ⇝ 2 3
+                                 4 4 6 9     4
+                                             7
+                                   2 1
+                                  + +
+
+
+
+
+                                             11
+
+4.4. Loop version of quasi-crystals. In the modified notion of quasi-
+crystal used in [CGM23], at each vertex containing an subsequence (i + 1)i
+(where neither ëi nor f¨i is defined) there is a loop labelled by i. With this
+kind of quasi-crystal, the analogues of Corollaries 4.2 and 4.6 do not hold;
+see Figure 5.
+
+                5. Geometry of the quasi-crystal graph
+   The isomorphisms between connected components of Γ(hypo) or Γ(hypon )
+suggest a natural geometric interpretation of connected components as lat-
+tices in m-dimensional space, where m is the length of the words (or quasi-
+ribbon tableaux) contained in that component.
+   When the quasi-ribbon tableau has the row shape (m), one can view the
+entries of the quasi-ribbon tableau x1 x2 · · · xm as coordinates (x1 , x2 , . . . , xm )
+                       STRUCTURE OF QUASI-CRYSTAL GRAPHS                           21
+
+
+               1 1 1                                   1 1
+      1                                        1
+                   2                                     2 2
+                 2                                        2
+               1 1 1                                   1 1
+                                               1
+                   3                                     2 3
+                 1      3                                 2    3
+
+               1 1 2        1 1 1                      1 1         1 1
+      2                                                                       1
+                   3            4                        3 3         2 4
+                 1      3     1                           1    3     2
+
+          Figure 5. The connected components Γ(hypo4 , 1121) and
+          Γ(hypo4 , 1212) using the notion of quasi-crystals used in
+          [CGM23]. The two shapes of quasi-ribbon tableaux have
+          the same length, but the loops indicating the presence of
+          (i + 1)i-inversions mean that the graphs are not isomorphic
+          as (unlabelled) directed graphs.
+
+
+
+in m-dimensional space. In this case, the action of the operator f¨i , when de-
+fined, increases some coordinate xh from i to i + 1. Thus each edge between
+a vertex in the hyperplane xh = i and a vertex in the hyperplane xh = i + 1
+is labelled by i.
+   For Γ(hypo, (m)), a lattice element (x1 , x2 , . . . , xm ) corresponds to a quasi-
+ribbon tableau if and only if it satisfies 1 ≤ x1 ≤ x2 ≤ . . . ≤ xm , which is
+equivalent to the coordinates being the entries of a quasi-ribbon tableau
+with a single row. The (infinite) convex hull of lattice elements correspond-
+ing to quasi-ribbon tableaux is bounded by the n − 1 hyperplanes (each of
+dimension n − 1) defined by x1 = 1 and by xh = xh+1 for some h.
+   For Γ(hypon , (m)), a lattice element (x1 , x2 , . . . , xm ) corresponds to a
+quasi-ribbon tableau if and only if it satisfies 1 ≤ x1 ≤ x2 ≤ . . . ≤ xm ≤ n.
+(Moving from the infinite-rank to the finite-rank case adds the additional
+condition xm ≤ n.) The (finite) convex hull of lattice elements corresponding
+to quasi-ribbon tableaux is bounded by the n hyperplanes (each of dimen-
+sion n − 1) defined by x1 = 1, by xh = xh+1 for some h, and (unlike for
+Γ(hypo, (m))) by xm = n. Figure 6 shows Γ(hypon , (m)) as a lattice com-
+prising points in three-dimensional space. In this example, the convex hull
+is tetrahedral, bounded by four (two-dimensional) planes, on each of which
+there are ten lattice points corresponding to quasi-ribbon tableaux:
+      • the plane x1 = 1, which passes through the ten vertices of the form
+         1 x2 x3 , 1 x2 x3 , 1 x2 x3 , 1 x2 x3 at the ‘front’ of the dia-
+        gram;
+      • the plane x1 = x2 , which passes through the ten vertices of the form
+         1 1 x3 , 2 2 x3 , 3 3 x3 , 4 4 x3 at the angled ‘back’ of the
+        diagram;
+      • the plane x2 = x3 , which passes through the ten vertices of the form
+         x1 1 1 , x1 2 2 , x1 3 3 , x1 4 4 at the angled ‘top’ of the
+        diagram;
+22           A.J. CAIN, A. MALHEIRO, F. RODRIGUES, AND I. RODRIGUES
+
+                                                                                    444
+
+                                                                333
+                                                                                3
+                                 222                             3
+                                                        2
+       111                        2                                   3
+                         1                                      334       344
+         1                       223      2       233
+                                                        2             2
+       112    1   122
+                         1        3       1        3
+         2           2           224      2       234       3   244
+
+       113    1   123        2   133
+                         1                1                 1
+         3           3                3
+
+       114    1   124        2   134          3   144
+
+
+         Figure 6. The connected component Γ(hypo4 , (3)), drawn
+         as a three-dimensional lattice, placing each entry of the quasi-
+         ribbon tableau x1 x2 x3 at the point (x1 , x2 , x3 ).
+
+
+       • the plane x3 = 4, which passes through the ten vertices of the form
+          x1 x2 4 , x1 x2 4 , x1 x2 4 , x1 x2 4 at the ‘bottom’ of the dia-
+         gram.
+   Similarly, one can place the vertices of Γ(hypo, σ) (where σ is a com-
+position of m) as lattice elements by treating each entry of a coordinate.
+Furthermore, Γ(hypo, σ) is isomorphic as an unlabelled directed graphs to
+Γ(hypo, (m)), and the explicit description of the isomorphism in Subsec-
+tion 4.3 indicates that the entries in each vertex of can be obtained by adding
+fixed amounts to the the entries of the corresponding vertex of Γ(hypo, (m)).
+This corresponds to shifting each lattice point by a fixed amount. Thus
+Γ(hypo, σ) is obtained by shifting Γ(hypo, (m)) by a fixed amount in m-
+dimensional space, and relabelling edges when necessary so that an edge
+from a vertex in the hyperplane xh = i to one in xh = i + 1 is labelled by i.
+   Applying an analogous shift and relabelling to Γ(hypon , (m)) yields Γ(hypon , σ);
+see Figure 7. This argument proves the following result:
+
+Proposition 5.1. Let m ≥ 1 and n ≥ 1. The connected component
+Γ(hypon , (m)) of the quasi-crystal graph is isomorphic to the labelled directed
+graph whose vertices are integer points in the convex polytope
+
+     Pn,m := conv {(x1 , x2 , . . . , xm ) ∈ Zm : 1 ≤ x1 ≤ x2 ≤ · · · ≤ xm ≤ n} ,
+
+with an edge labelled by i from any vertex whose h-th coordinate is i to the
+vertex obtained by replacing that coordinate by i + 1, whenever the resulting
+point is in Pn,m . More generally, the connected component Γ(hypon , σ), for
+any composition σ of m, is isomorphic to the graph obtained by translating
+this one in Zm and relabelling so that any edge from a point in the hyperplane
+xh = i to one in xh = i + 1 is labelled by i.
+                   STRUCTURE OF QUASI-CRYSTAL GRAPHS                                  23
+
+                                                                                 44
+                                                                                  5
+                                                              33
+                                                               4             3
+                               22
+                                3                     2        4
+      11
+       2                        3                             33    3   34
+                       1                                       5         5
+       2                       22       2       23
+                                4                4    2             2
+      11    1    12
+       3          3    1        4       1        4
+       3           3           22       2       23        3    24
+                                5                5              5
+      11    1    12        2    13
+       4          4    1          4     1                 1
+       4           4                4
+      11    1    12        2    13          3    14
+       5          5              5                5
+
+
+       Figure 7. The connected component Γ(hypo4 , (2, 1)),
+       drawn as a three-dimensional lattice, placing each entry of
+       the quasi-ribbon tableau x1 xx23 at the point (x1 , x2 , x3 ). As
+       a lattice, this component is obtained from Γ(hypo4 , (3)) by
+       applying a shift of +(0, 0, 1) and relabelling with i any edge
+       from a vertex in the plane with x3 = i to one in the plane
+       x3 = i + 1. (The relabelling applies to the edges drawn ver-
+       tically downwards in this diagram.)
+
+
+6. Schur functions and fundamental quasi-symmetric function
+  Maas-Gariépy conjectured [MG23, Conjecture 2.6] the following result:
+
+Theorem 6.1. Let α be a composition and let λ be the partition obtained by
+sorting the parts of α into weakly decreasing order. Then the fundamental
+quasi-symmetric function Fα occurs in the Schur function sλ .
+
+  Given the relationship between crystals and quasi-crystals, and the fact
+that their characters are, respectively, Schur functions and fundamental
+quasi-symmetric functions, Theorem 6.1 follows from the next statement
+about quasi-crystals.
+
+Theorem 6.2. Let α be a composition and let λ be the partition obtained
+by sorting the parts of α into weakly decreasing order. Any component of
+Γ(plac) comprising words whose tableaux have shape λ contains a component
+of Γ(hypo) comprising words whose quasi-ribbon tableaux have shape α.
+
+Proof. Let α and λ be as in the statement. Let Q be a highest weight
+quasi-ribbon tableau of shape α = (α1 , . . . , αℓ(α) ). Then the i-th row of Q
+comprises entries i, for i ∈ {1, . . . , ℓ(α)}.
+   Let T be the array obtained from Q by the following process: Slide all
+the rows leftwards until the leftmost entry of each is in column 1. Now
+slide all the cells upwards along their columns until the topmost entry in
+each column is in the first row and there are no gaps in each column. The
+24          A.J. CAIN, A. MALHEIRO, F. RODRIGUES, AND I. RODRIGUES
+
+following is an example:
+
+                     1 1           ⇝ 1 1
+                       2 2 2          2 2 2
+                           3             3
+                           4 4 4 4       4 4 4 4
+                                 5         5
+                                             ⇝ 1 1
+                                                  2 2 2
+                                                  3
+                                                  4 4 4 4
+                                                  5
+                                             ⇝ 1 1
+                                                      2
+                                                  2 2   4
+                                                  3   4
+                                                    4
+                                                  4
+                                                  5
+                                             ⇝ 1 1 2 4
+                                                  2 2 4
+                                                  3 4
+                                                  4
+                                                  5
+
+   The result of sliding each row leftwards is an array S where the i-th row
+has length αi and contains only symbols i. Thus, although the columns of
+S contain gaps, the entries in each column are strictly increasing from top
+to bottom. Therefore after sliding cells upwards to obtain T , the entries in
+each column are still strictly increasing from top to bottom. Further, if a
+column of S has a gap in a given row, then so do all columns further to the
+right. Hence if an entry in T comes from a given row of S, then each entry
+to its right in T comes from the same row or a lower row of S. Since the i-th
+row of S comprises only symbols i, it follows that each row of T is weakly
+decreasing from left to right. Hence T is actually a Young tableau.
+   For any composition β = (β1 , . . . , βℓ(β) ), define β ′ = (β1′ , . . . , βmax(β)
+                                                                               ′      ) by
+                ′
+letting each βj be the number of parts of β that are greater than or equal to
+j. In the special case where β is a partition, β ′ is the conjugate partition and
+describes the number of cells in the columns of a Young tableau with shape
+β [And76, § 1.3]. It is immediate from the definition that β ′ is invariant
+under the reordering of the parts of β. So, since the partition λ is obtained
+by reordering the parts of α into weakly decreasing order, α′ = λ′ . Further,
+each αj is also the number of entries in the column j of the array S, and the
+number of cells in each column does not change when cells are slid upwards.
+So α′ is the conjugate of the shape of T . Hence, since partition conjugation
+is a bijection, T has shape λ.
+   Let u be the column reading of T . Notice that, for i ∈ {1, . . . , ℓ(α)}, the
+i-th row of Q comprises symbols i, and the (i, 1)-th entry of T is a symbol
+                   STRUCTURE OF QUASI-CRYSTAL GRAPHS                           25
+
+i. Thus u has as a prefix ℓ(α) · · · 21 and so contains an (i + 1)i inversion for
+all i ∈ {1, . . . , ℓ(α) − 1}. Furthermore, Q and T , and so u, have the same
+evaluation. Hence Phypo (u) = Q.
+   Thus the connected component Γ(hypo, u), which comprises words whose
+quasi-ribbon tableaux have shape α, is contained in the connected compo-
+nent Γ(plac, u), which comprises words whose Young tableau have shape
+λ.                                                                             □
+
+Corollary 6.3. Let Q be a quasi-ribbon tableau and let ξ(Q) denote the
+Young tableau obtained from Q by applying the previous algorithm. Then, if
+f¨i (Q) is defined, for some i ∈ I,
+                             ξ(f¨i (Q)) = f˜i (ξ(Q)).
+Proof. Suppose that f¨i (Q) is defined. Thus, Q has a symbol i and its column
+reading word has no (i + 1)i inversions. Equivalently, Q has a symbol i and
+the symbols i + 1 that might occur in Q must appear on the same row as i.
+   Therefore, the row reading word of Q comprising the letters i and i + 1
+is of the form ia (i + 1)b , for a > 0, b ≥ 0. Then, f¨i changes the rightmost i
+to i + 1 and thus, the row reading word consisting of the letters i and i + 1
+becomes ia−1 (i + 1)b+1 . By construction, ξ does not alter this word.
+   Now suppose that ξ is first applied to Q. Thus, as before, the row reading
+word consisting of the letters i and i + 1 is not altered. Then, applying f˜i
+results in changing the rightmost i in the row reading word of ξ(Q) into
+i + 1, becoming ia−1 (i + 1)b+1 .
+   Therefore, ξ(f¨i (Q)) and f˜i (ξ(Q)) have the same shape and the same row
+reading word, consisting of letters i and i + 1. Since the remaining letters
+were not changed during this process, we have ξ(f¨i (Q)) = f˜i (ξ(Q)).        □
+
+
+                          7. Skeletal structure
+   In [MG23], Maas-Gariépy introduced the notion of skeleton of a connected
+crystal, that we recall here. Let λ be a partition and let n ∈ N be at least
+equal to the maximum length of a descent composition of a standard Young
+tableau of shape λ. Take a connected component of Γ(placn ) whose associ-
+ated Young tableaux have shape λ. Replace each quasi-crystal component it
+contains with the associated standard Young tableau, keeping one oriented
+edge with minimal label of all those that joined each pair of adjacent quasi-
+crystal components. The result is the skeleton of the original connected
+component of Γ(placn ). It is independent of the choice of n [MG23, Theo-
+rem 5]. Since all connected components of Γ(placn ) whose associated Young
+tableaux have shape λ are isomorphic, the skeleton is only dependent on λ
+and so is denoted Skel(λ).
+   Maas-Gariépy presented several conjectures about the skeleton of a con-
+nected crystal. In [MG23, Conjecture 5.3], it is conjectured that the dual
+equivalence graph of a partition λ is a subgraph of Skel(λ). This was re-
+cently proved by Brauner, Corteel, Daugherty and Schilling [BCDS25, The-
+orem 4.1], although the definition of skeleton graph considered here differs
+slightly on the labelling of the edges.
+26           A.J. CAIN, A. MALHEIRO, F. RODRIGUES, AND I. RODRIGUES
+
+   Another conjecture concerns the structure of the induced subgraph Hs
+of Skel(λ), whose vertices are the standard Young tableaux with descent
+compositions having exactly s parts. The author gave some conjectures
+based on computations when λ is a partition of a number n ≤ 6: that each
+Hs is a disjoint union of singletons; a disjoint union of chains; or a union
+of cycles possibly with an extra source and sink vertex attached [MG23,
+Conjecture 4.10]. However, these conjectures largely fail for the following
+example, where λ is a partition of 7.
+Example 7.1. Let λ = (3, 2, 2). There are 21 standard Young tableaux of
+this shape, and the maximum length of any of their descent compositions is
+5. The skeleton Skel(λ) is as shown in Figure 8.
+      • The 3 tableaux at the top have descent compositions with 3 parts,
+        and the subgraph H3 they induce is a chain.
+      • The 6 tableaux at the bottom have descent compositions with 5
+        parts, and the subgraph H5 they induce is a union of a chain and a
+        singleton.
+      • The remaining 12 tableaux have descent compositions with 4 parts,
+        and the subgraph H4 they induce contains two cycles of even length
+        and four additional vertices.
+The subgraphs H4 and H5 suffice to show that the conjecture does not hold.
+     One part of the conjecture is true:
+Proposition 7.2. Let λ be a partition and let Hs be the subgraph of Skel(λ)
+induced by the standard Young tableaux whose descent compositions have
+exactly s parts. Then any cycle in Hs has even length.
+Proof. By the proof of [MG23, Theorem 5], if T and T ′ are Young tableaux
+with descent compositions α and α′ with the same number of parts, and
+f¨i (T ) = T ′ , then α′ can be obtained from α by decrementing one part by 1
+and incrementing an adjacent part by 1. In terms of quasi-ribbon diagrams,
+this corresponds to moving a cell from the i-th row to the (i + 1)-th or vice
+versa.
+     Define the parity of a Young tableaux with descent composition α =
+                                          P⌊ℓ(α)/2⌋
+(α1 , . . . , αℓ(α) ) to be the partity of j=1      α2j ; that is, the parity of the
+sum of the even-indexed parts of α. By the previous paragraph, any two
+Young tableaux that are adjacent in Hs will have opposite parities. Hence
+any path from a vertex of Hs back to that vertex must have even length. □
+
+                            8. Acknowledgments
+   The authors are thankful to the anonymous referees for their careful read-
+ing of the paper and several helpful comments.
+
+                                  References
+[And76]  George E. Andrews. The Theory of Partitions. Number 2 in Encyclopedia of
+         Mathematics and its Applications. Addison-Wesley, Reading, MA, 1976.
+[BCDS25] Sarah Brauner, Sylvie Corteel, Zajj Daugherty, and Anne Schilling. Crystal
+         skeletons: Combinatorics and axioms, 2025.
+                          STRUCTURE OF QUASI-CRYSTAL GRAPHS                                                27
+
+                                                 123   1   125       2       127
+                                                 45        34                34
+                                                 67        67                56
+
+
+                                     2
+                 1                                                                                   2
+                                             3
+                      3                                                                          4
+                                                                                   2
+                               123                                                         126
+                               46                      3         3            4            34
+                               57                          1             1                 57
+                                1                                                           2
+                               124                                                         126
+                               36                                                          35
+                               57                                        1                 47
+                                         1                                    2                  3
+                           3                                                           1
+                124                              134        2                136                     127
+                35                               26                          25                      35
+                67                               57                          47                      46
+                           1                                                           3
+                                         3                                                       1
+                               134                                                         137
+                               25                                                          25
+          3 2                  67                                                          46
+                                2                                                           3
+                               135                                                         137
+                               24                                                          24
+                               67                                                          56
+                                                                                                     2 3
+                                                       3
+
+                                                   4       136
+                                                           24
+                                                 3 2       57                3 2
+
+                               125       1       135   2   145       3       146       4   147
+                               36                26        26                25            25
+                               47                47        37                37            36
+
+
+                          Figure 8. Skel(λ), where λ = (3, 2, 2).
+
+
+[CGM19]     Alan J. Cain, Robert D. Gray, and António Malheiro. Crystal monoids & crys-
+            tal bases: Rewriting systems and biautomatic structures for plactic monoids
+            of types An , Bn , Cn , Dn , and G2 . J. Combin. Theory Ser. A, 162:406–466,
+            February 2019.
+[CGM23]     Alan J. Cain, Ricardo P. Guilherme, and António Malheiro. Quasi-crystals
+            for arbitrary root systems and associated generalizations of the hypoplactic
+            monoid. 2023.
+[CM17]      Alan J. Cain and António Malheiro. Crystallizing the hypoplactic monoid:
+            from quasi-Kashiwara operators to the Robinson–Schensted–Knuth-type cor-
+            respondence for quasi-ribbon tableaux. J. Algebraic Combin., 45(2):475–524,
+            March 2017.
+[CM18]      Alan J. Cain and António Malheiro. Crystals and trees: Quasi-Kashiwara
+            operators, monoids of binary trees, and Robinson–Schensted-type correspon-
+            dences. J. Algebra, 502:347–381, May 2018.
+[Ful97]     William Fulton. Young Tableaux: With Applications to Representation Theory
+            and Geometry. Number 35 in LMS Student Texts. Cambridge University Press,
+            1997.
+[Ges83]     Ira M. Gessel. Multipartite P -partitions and inner products ofskew Schur func-
+            tions. In Curtis Greene, editor, Combinatorics and Algebra, number 34 in
+28          A.J. CAIN, A. MALHEIRO, F. RODRIGUES, AND I. RODRIGUES
+
+         Contemporary Mathematics, pages 289–301, Providence, RI, 1983. American
+         Mathematical Society.
+[Gir12]  Samuele Giraudo. Algebraic and combinatorial structures on pairs of twin
+         binary trees. J. Algebra, 360:115–157, June 2012.
+[HK02]   Jin Hong and Seok-Jin Kang. Introduction to Quantum Groups and Crystal
+         Bases. Number 42 in Graduate Studies in Mathematics. American Mathemat-
+         ical Society, 2002.
+[Kas90]  Masaki Kashiwara. Crystalizing the q-analogue of universal enveloping alge-
+         bras. Comm. Math. Phys., 133(2):249–260, 1990.
+[Kas91]  Masaki Kashiwara. On crystal bases of the Q-analogue of universal enveloping
+         algebras. Duke Math. J., 63(2):465–516, July 1991.
+[KN94]   Masaki Kashiwara and Toshiki Nakashima. Crystal graphs for representations
+         of the q-analogue of classical lie algebras. Journal of Algebra, 165(2):295–345,
+         1994.
+[KT97]   Daniel Krob and Jean-Yves Thibon. Noncommutative symmetric functions
+         iv: Quantum linear groups and hecke algebras at q = 0. Journal of Algebraic
+         Combinatorics, 6(4):339–376, 1997.
+[LMvW13] Kurt Luoto, Stefan Mykytiuk, and Stephanie van Willigenburg. An Intro-
+         duction to Quasisymmetric Schur Functions: Hopf Algebras, Quasisymmetric
+         Functions, and Young Composition Tableaux. SpringerBriefs in Mathematics.
+         Springer, 2013.
+[LS81]   Alain Lascoux and Marcel-P. Schützenberger. Le monoı̈de plaxique. In Non-
+         commutative structures in algebra and geometric combinatorics (Naples,
+         1978), volume 109 of Quad. “Ricerca Sci.”, pages 129–156. CNR, Rome, 1981.
+[MG23]   Florence Maas-Gariépy. Quasicrystal Structure of Fundamental Quasisymmet-
+         ric Functions, and Skeleton of Crystals. 2023.
+[Nov00]  Jean-Christophe Novelli. On the hypoplactic monoid. Discrete Math., 217(1–
+         3):315–336, April 2000.
+
+  (A.J. Cain) Center for Mathematics and Applications (NOVA Math), NOVA
+School of Science and Technology, NOVA University of Lisbon, 2829–516 Ca-
+parica, Portugal
+  Email address: a.cain@fct.unl.pt
+
+  (A. Malheiro) Center for Mathematics and Applications (NOVA Math) / De-
+partment of Mathematics, NOVA School of Science and Technology, NOVA
+University of Lisbon, 2829–516 Caparica, Portugal
+  Email address: ajm@fct.unl.pt
+
+  (F. Rodrigues) Center for Mathematics and Applications (NOVA Math) /
+Department of Mathematics, NOVA School of Science and Technology, NOVA
+University of Lisbon, 2829–516 Caparica, Portugal
+  Email address: mfsr@fct.unl.pt
+
+  (I. Rodrigues) Center for Mathematics and Applications (NOVA Math), NOVA
+School of Science and Technology, NOVA University of Lisbon, 2829–516 Ca-
+parica, Portugal
+  Email address: ima.rodrigues@fct.unl.pt
+

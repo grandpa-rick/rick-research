@@ -1,0 +1,2408 @@
+                                            Noncommutative Symmetric Functions VI:
+                                               Free Quasi-Symmetric Functions
+arXiv:math/0105065v1 [math.CO] 9 May 2001
+
+
+
+
+                                                    and Related Algebras
+                                                Gérard D UCHAMP, Florent H IVERT and Jean-Yves T HIBON
+
+
+                                                                                    Abstract
+                                                This article is devoted to the study of several algebras which are related to symmetric
+                                            functions, and which admit linear bases labelled by various combinatorial objects: per-
+                                            mutations (free quasi-symmetric functions), standard Young tableaux (free symmetric
+                                            functions) and packed integer matrices (matrix quasi-symmetric functions). Free quasi-
+                                            symmetric functions provide a kind of noncommutative Frobenius characteristic for a
+                                            certain category of modules over the 0-Hecke algebras. New examples of indecompos-
+                                            able Hn (0)-modules are discussed, and the homological properties of Hn (0) are com-
+                                            puted for small n. Finally, the algebra of matrix quasi-symmetric functions is interpreted
+                                            as a convolution algebra.
+
+
+
+
+                                                                                        1
+Contents
+1 Introduction                                                                               3
+
+2 Background                                                                                 5
+  2.1 Hypoplactic combinatorics . . . . . . . . . . . . . . . . . . . . . . . . . . .        5
+  2.2 0-Hecke algebras . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .       6
+  2.3 Quantum quasi-symmetric functions and quantum shuffles . . . . . . . . . .             6
+  2.4 Convolution algebras . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .       8
+
+3 Free quasi-symmetric functions                                                             9
+  3.1 Free quasi-symmetric functions in a free algebra . . . . . . . . . . . . . . . .       9
+  3.2 Duality . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .     11
+  3.3 Algebraic structure . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .     12
+  3.4 Primitive elements . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .      13
+  3.5 Free symmetric functions and the Littlewood-Richardson rule . . . . . . . . .         17
+  3.6 An example: the QS-distribution on symmetric groups . . . . . . . . . . . .           19
+  3.7 Quantum quasi-symmetric functions again . . . . . . . . . . . . . . . . . . .         19
+  3.8 Posets, P -partitions, and the like . . . . . . . . . . . . . . . . . . . . . . . .   20
+  3.9 Posets as 0-Hecke modules . . . . . . . . . . . . . . . . . . . . . . . . . . .       22
+  3.10 Shuffle and pseudo-convolution . . . . . . . . . . . . . . . . . . . . . . . . .     25
+  3.11 Identities . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .   26
+
+4 The 0-Hecke algebra revisited                                                             27
+  4.1 Hn (0) as a Frobenius algebra . . . . . . . . . . . . . . . . . . . . . . . . . .     27
+  4.2 FQSym as a Grothendieck ring . . . . . . . . . . . . . . . . . . . . . . . .          28
+  4.3 Homological properties of Hn (0) for small n . . . . . . . . . . . . . . . . .        30
+  4.4 Syzygies . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .    35
+
+5 Matrix quasi-symmetric functions                                                          37
+  5.1 Definition . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .    37
+  5.2 Algebraic structure . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .     39
+  5.3 Convolution . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .     40
+
+
+
+
+                                              2
+1 Introduction
+This article is devoted to the study of several algebras closely related to symmetric functions.
+By ‘closely related’, we mean that these algebras can be fitted into a diagram of homomor-
+phisms
+                      FSym   cG
+                                /               / FQSym
+                                                   :
+                             GG                          uu        L% LL
+                               GG                      uu               LLL
+                                 GG                   u                    LLL
+                                   GG               uu
+                                     c          u: u                        LL%
+                                         SymI             QSymq              MQSym
+                                     ww
+                                       w        II                         rr
+                                   ww
+                                                  II
+                                                    II                rrrrr
+                                 ww                   II            rr
+                         {w{ ww                       II 
+                                                          $  yry rr
+                      Sym /                             / Qsym
+
+along which most of the interesting structure can pulled back or pushed forward.
+   Our notation is summarized in the following table, which indicates also the combinatorial
+objects labelling the natural bases of the various algebras:
+
+
+            Symbol                     Algebra                                    Basis
+              Sym               Symmetric functions                             Partitions
+             Qsym            Quasi-symmetric functions                        Compositions
+              Sym       Noncommutative symmetric functions                    Compositions
+            QSymq        Quantum quasi-symmetric functions              Compositions (C(q)-basis)
+             FSym             Free symmetric functions                   Standard Young tableaux
+            FQSym          Free quasi-symmetric functions                     Permutations
+            MQSym         Matrix quasi-symmetric functions               Packed integer matrices
+
+
+    The starting point of the construction is the triangular diagram formed by the embedding
+of Sym in QSym, and the abelianization map from Sym onto Sym [9]. Since the maps
+preserve the natural gradations, we have, for the homogeneous components of degree n of
+these algebras, a commutative diagram
+
+                                                      d
+                                SymndJ                             / QSymn
+                                                                      9
+                                           JJ
+                                             JJe                sssss
+                                               JJ             ssc
+                                                 JJ
+                                                           sss
+                                                  Symn
+
+which has a neat interpretation in representation theory: it is the Cartan-Brauer triangle of
+Hn (0), the Hecke algebra of type An−1 at v = 0 [7, 6, 16]. This means that QSymn is
+to be be interpreted as G0 (Hn (0)), the Grothendieck group of the category of finitely gen-
+erated Hn (0)-modules, Symn as K0 (Hn (0)), the Grothendieck group of finitely generated
+projective Hn (0)-modules, and Symn as the Grothendieck group R(Hn (v)) = G0 (Hn (v)) =
+K0 (Hn (v)) of the semi-simple algebra Hn (v), for generic v. Moreover, the inclusion map
+d : Symn → QSymn is the decomposition map. Indeed, the simple Hn (v) modules Vλ (v)
+correspond to the Schur functions sλ , with λ ⊢ n, and the coefficients of the quasi-symmetric
+
+
+
+                                                       3
+expansion
+                                              X
+                                       sλ =           dλI FI                                (1)
+                                              |I|=n
+
+
+are the multiplicities of the simple Hn (0) modules SI (parametrized by compositions I of n)
+as composition factors of the specialized module Vλ (0).
+    This interpretation leads to a q-analogue of QSym: the algebra QSymq of quantum quasi-
+symmetric functions, defined in [29]. Here, the indeterminate q is introduced to record a
+certain filtration on Hn (0)-modules. For generic complex values of q, QSymq is non com-
+mutative, and in fact isomorphic to Sym, but for q = 1 one recovers the commutative algebra
+of quasi-symmetric functions QSym.
+    This construction can be somewhat clarified by the introduction of the larger algebra
+FQSym, a subalgebra of the free associative algebra ChAi (whence the name free quasi-
+symmetric functions) which admits Sym as a subalgebra, and is mapped onto QSymq when
+one imposes the q-commutation relations of the quantum affine space (aj ai = qai aj for j > i)
+on the letters of A.
+    This algebra turns out to be isomorphic to the convolution algebra of symmetric groups
+studied by Malvenuto and Reutenauer [21]. It contains a subalgebra whose bases are naturally
+labelled by standard Young tableaux, which provides a concrete realization of the algebras
+of tableaux of Poirier and Reutenauer [25]. We call it FSym, the algebra of free symmetric
+functions. To illustrate the relevance of the realization of FSym as an algebra of noncom-
+mutative polynomials, we use it to present a complete proof of the Littlewood-Richardson
+rule within a dozen of lines (the idea of the proof is not new, but the formalism makes it quite
+compact and transparent). In the same vein, we show that the use of FQSym allows one to
+give simple presentations of Stanley’s QS-distribution [28] and of the Hopf algebra of planar
+binary trees of Loday and Ronco [19].
+    The next step is to look for a representation theoretical interpretation of FQSym. It
+turns out that FQSymn can be interpreted as a kind of Grothendieck group for a certain
+category Nn of Hn (0)-modules, which contains in particular simple, projective, and skew
+Specht modules. However, this is far from exhausting all the Hn (0)-modules, since we prove
+that for n ≥ 4, Hn (0) is not representation finite. As a step towards a more exhaustive study
+of the 0-Hecke algebras, we determine their quivers for all n, and discuss their homological
+properties for small values of n.
+     Finally, we show that FQSym can be embedded into a larger algebra, MQSym, whose
+bases are labelled by packed integer matrices, or, if one prefers, by double cosets of symmet-
+ric groups modulo parabolic subgroups. This is a self-dual bialgebra, which accommodates
+all the previous ones as quotients or subalgebras, and in which most of the structure of sym-
+metric functions survives. It is not known whether MQSym can be interpreted as a sum
+of Grothendieck groups. It has, however, some representation theoretical meaning, as the
+centralizer algebra of GL(N, C) in a certain infinite dimensional representation.
+    Acknowledgements. This paper was completed during the stay of the authors at the Isaac
+Newton Institute for Mathematical Science, whose hospitality is gratefully acknowledged. F.
+H. and G. D. were supported by the European Community, and J.-Y. T. by an EPSRC grant.
+
+                                                4
+2 Background
+2.1 Hypoplactic combinatorics
+Our notations will be essentially as in [9]. In this paper, we will use the realization of Sym
+as a subalgebra of the free associative algebra ChAi over an infinite ordered noncommutative
+alphabet A = {ai | i ≥ 1}. Then, the ribbon Schur function RI is identified with the sum of
+all words whose shape is encoded by the composition I.
+    We recall the notion of quasi-ribbon words and tableaux. A quasi-ribbon tableau of shape
+I is a ribbon diagram r of shape I filled by letters of A in such a way that each row of r
+is nondecreasing from left to right, and each column of r is strictly increasing from top to
+bottom. A word is said to be a quasi-ribbon word of shape I if it can be obtained by reading
+from bottom to top and from left to right the columns of a quasi-ribbon diagram of shape I.
+    The hypoplactic Robinson-Schensted correspondence is a bijection between words w and
+pairs (Q(w), R(w)), where Q(w) and R(w) are respectively a quasi-ribbon tableau and a
+standard ribbon tableau of the same shape [16]. The equivalence relation on words u and v
+defined by
+
+                                   u ≡ v ⇐⇒ Q(u) = Q(v)                                        (2)
+
+can be shown to coincide with the hypoplactic congruence of the free monoid A∗ , which is
+generated by the plactic relations
+                    (
+                        aba ≡ baa , bba ≡ bab        for a < b,
+                         acb ≡ cab , bca ≡ bac              for a < b < c.
+
+and the quartic hypoplactic relations
+               
+                  baba ≡ abab , baca ≡ abac                for a < b < c,
+               
+                   cacb ≡ acbc , cbab ≡ bacb                for a < b < c,
+               
+               
+                   badc ≡ dbca , acbd ≡ cdab                for a < b < c < d.
+
+Despite the apparent complexity of these relations, it can be shown that u ≡ v if and only
+if u and v have the same evaluation and the permutations Std(u)−1 and Std(v)−1 have the
+same descents. Here, Std(w) denotes the standardized of the word w, i.e. the permutation
+obtained by iteratively scanning w from left to right, and labelling 1, 2, . . . the occurrences of
+its smallest letter, then numbering the occurrences of the next one, and so on. Alternatively,
+σ = Std(w)−1 can be characterized as the unique permutation of minimal length such that
+wσ is a nondecreasing word.
+     Quasi-symmetric functions can be lifted to the hypoplactic algebra. The hypoplactic
+quasi-ribbon FI (A) is defined as the sum of all quasi-ribbon words of shape I in the hypoplac-
+tic algebra. It is shown in [16] that these elements span a commutative Z-subalgebra, and that
+the image of FI (A) in Z[X] by the natural homomorphism is the usual quasi-symmetric
+function FI (X).
+
+
+
+                                                5
+2.2 0-Hecke algebras
+The 0-Hecke algebra Hn (0) is the C-algebra generated by n − 1 elements T1 , . . . , Tn−1 satis-
+fying the braid relations and Ti2 = −Ti . It will be convenient to introduce a special notation
+for the generators ξi = 1 + Ti and ηi = −Ti , which also satisfy the braid relations, ξi2 = ξi
+and ηi2 = ηi . To a permutation σ ∈ Sn , we can therefore associate three elements Tσ , ξσ and
+ησ by the usual process of taking the products of generators labelled by a reduced word for σ.
+    The irreducible Hn (0) modules are denoted by SI and the unique indecomposable pro-
+jective module M such that M/ rad(M) = SI is denoted by PI . Its socle is simple and
+isomorphic to SI¯, where I¯ is the mirror composition of I.
+    The dimension of PI is equal to the cardinality of the descent class DI , the set of permu-
+tations having I as descent composition. This set is an interval [α(I), ω(I)] of the (left) weak
+order on Sn . As shown by Norton [23], one can realize PI as the left ideal generated by
+
+                                       ǫI = ηα(I) ξα(I¯∼ )                                  (3)
+
+where J ∼ denotes the conjugate of a composition J.
+    For a module M over Hn (0), let us say that M is a combinatorial module if there ex-
+ists a basis mj of M such that ηi mj is either 0 or some mk (this generalizes the notion of
+permutation representation of a group).
+    Projective Hn (0) modules are combinatorial. The relevant bases are subsets of a basis of
+Hn (0) which can also be found in [23]. Here we will denote it by gσ . We set gα(I) = ǫI , and
+if σ = τ α(I) with ℓ(σ) = ℓ(τ ) + ℓ(α(I)) and σ ∈ DI ,
+
+                                           gσ = ητ ǫI .                                     (4)
+
+    It is important to mention that the generators ǫI are not idempotents. The corresponding
+orthogonal idempotents are denoted by eI . One way to compute them is to express the identity
+of Hn (0) in the basis gσ . If
+                                             X
+                                         1=       aσ gσ                                   (5)
+                                              σ∈Sn
+
+then
+                                               X
+                                    eI =                   aσ gσ .                          (6)
+                                           σ∈[α(I),ω(I)]
+
+
+2.3 Quantum quasi-symmetric functions and quantum shuffles
+It is known that Hn (0)-modules are endowed with a natural filtration, which can be taken into
+account in the description of the composition factors of the induced modules
+                                                       H       (0)
+                                b SJ = SI ⊗ SJ ↑Hm+n
+                             SI ⊗                             .                             (7)
+                                                 n (0)⊗Hm (0)
+
+
+The multiplicity cK
+                  IJ of SK as a composition factor of this module is equal to the coefficient of
+FK in the product FI FJ . The rule to evaluate this product is as follows: take any permutation
+
+                                                 6
+u of 1, . . . , n with descent composition C(u) = I and any permutation v of n + 1, . . . , n + m
+such that C(v) = J. Then the shuffle of the two words u and v is a sum of permutations of
+{1, . . . , n + m}
+                                                X
+                                       u v=           cw w                                     (8)
+                                                     w∈Sm+n
+
+and the product is given by
+                                                     X
+                                      FI FJ =                cw FC(w) .                                         (9)
+                                                    w∈Sm+n
+
+There exists a q-analogue of the shuffle product, which is defined by
+
+   if u = au′ and v = bv ′ with a, b ∈ A,           then     u   q v = a(u
+                                                                             ′
+                                                                                 q v) + q
+                                                                                            |u|
+                                                                                                  b(u     ′
+                                                                                                        qv )   (10)
+
+where |u| is the length of u. It can be shown that this operation is associative, and that when q
+is not a root of unity, the q-shuffle algebra is isomorphic to the concatenation algebra, which
+corresponds to the case q = 0 [6].
+    The induced representation SI ⊗   b SJ is generated by a single vector u. There is a filtration
+of this module whose k-th slice Mk is spanned by the elements Tσ u for permutations σ
+of length k. Now, if one computes the product FI FJ by using the q-shuffle instead of the
+ordinary one in formula (9), the coefficient of q k FH in the result is the multiplicity of SH at
+level k of the filtration. The algebra QSymq of quantum quasi-symmetric functions is defined
+accordingly as the algebra with generators FI and multiplication rule
+                                          X
+                                  FI FJ =      h w u q v i FC(w)                               (11)
+                                                w
+
+for permutations u and v as above, h w u q v i being the coefficient of w in u q v.
+    All the usual bases of QSym, in particular (MI ), are defined in QSymq by the same
+expressions in terms of the FI as in the classical case.
+    For generic values of q, QSymq is freely generated by the one-part quasi-ribbons Fn , or
+as well by the power-sums Mn , or any sequence corresponding to a free set of generators of
+the algebra of symmetric functions in the classical case. This means that if we define for a
+composition I = (i1 , . . . , ir )
+
+                F I = Fi1 Fi2 · · · Fir   and       M I = Mi1 Mi2 · · · Mir ∈ QSymq                            (12)
+
+then the F I (resp. the M I ) form a basis of QSymq . This is clearly not true for q = 1, for in
+this case these elements are symmetric functions.
+    Thus, for generic q, QSymq is isomorphic to the algebra of noncommutative symmetric
+functions. Actually, it can be obtained by specializing the formal variables of the polynomial
+realization Sym(A) of Sym (see [9], Sec. 7.3) to the generators of the (infinite dimensional)
+quantum affine space Cq [X] = Cq [x1 , x2 , . . . ], the associative algebra generated by an infinite
+sequence of elements xi subject to the q-commutation relations
+
+                                     for j > i,       xj xi = qxi xj .                                         (13)
+
+                                                      7
+More precisely, let Sym(X) be the subalgebra of Cq [X] generated by the specialization
+ai → xi of the noncommutative symmetric functions. Then, Sym(X) is isomorphic as an
+algebra to QSymq , the correspondence being given by
+                                             X
+                            MI ←→ M I =            xij11 · · · xijrr .            (14)
+                                                 j1 <···<jr
+
+That is, if ones defines
+                                                 X
+                                         FI =          MJ ,                               (15)
+                                                 JI
+
+one has for u a permutation of 1, . . . , n and v a permutation of n + 1, . . . , n + m
+                                             X
+                          F C(u) F C(v) =        h w u q v i F C(w) .                     (16)
+                                             w
+
+Thus, QSymq provides a kind of unification of both generalizations QSym and Sym of
+Sym.
+
+2.4 Convolution algebras
+Let H be a bialgebra with multiplication µ and comultiplication ∆. The convolution product
+of two endomorphisms φ, ψ of H is given by
+
+                                   φ ⋆ ψ = µ ◦ (φ ⊗ ψ) ◦ ∆ .                              (17)
+
+This is an associative operation, as soon as µ is associative and ∆ coassociative. Actually,
+(17) makes sense, and is still associative, without assuming any compatibility between µ and
+∆, and such expressions will arise in the sequel. When no bialgebra structure is assumed, we
+speak of pseudo-convolution.
+    Interesting examples of convolution algebras are provided by the centralizer algebras of
+group actions on tensor spaces. Let V be a representation of some group G. Then, the tensor
+algebra T (V ) is a representation of G, and one can consider its centralizer algebra
+
+                                       H = EndG T (V ) .                                  (18)
+
+It is clearly stable under composition, but also under convolution since
+
+                           (φ ⋆ ψ)(gx) = µ ◦ (φ ⊗ ψ) ◦ ∆(gx)
+                                       = µ ◦ (φ ⊗ ψ)(g ⊗ g)∆(x)
+                                       = µ ◦ (g ⊗ g) ◦ (φ ⊗ ψ) ◦ ∆(x)
+                                       = g(φ ⋆ ψ)(x) .
+
+    When one takes G = GL(N, C) and V = CN , H is a homomorphic image of the direct
+sum CS of all CSn . By letting N → ∞, one obtains a convolution structure on CS. The
+resulting algebra has been extensively studied by Reutenauer and his students [26, 21, 25]. In
+the following, we will propose a new approach leading to a generalization of this algebra.
+
+                                                 8
+3 Free quasi-symmetric functions
+Our first generalization is obtained by lifting the multiplication rule (9) to the free associative
+algebra, where it becomes multiplicity free. One arrives in this way to an algebra with basis
+labelled by all permutations, which turns out to be isomorphic to the algebra studied by
+Malvenuto and Reutenauer in [21], Sec. 3.
+
+3.1 Free quasi-symmetric functions in a free algebra
+Definition 3.1 The free quasi-ribbon Fσ labelled by a permutation σ ∈ Sn is the noncom-
+mutative polynomial
+                                       X
+                               Fσ =            w ∈ ZhAi                             (19)
+                                        Std(w)=σ−1
+
+
+where Std(w) denotes the standardized of the word w.
+The hypoplactic version of the Robinson-Schensted correspondence shows that the commu-
+tative image of Fσ is the quasi-symmetric function FI , where I = C(σ). Indeed, the standard
+ribbon playing the role of the insertion tableau is equal to Std(w)−1 , so that Fσ contains
+exactly one representative of each hypoplactic class of shape I.
+    For a word w = x1 x2 · · · xn in the letters 1, 2, . . . and an integer k, denote by w[k] the
+shifted word (x1 + k)(x2 + k) · · · (xn + k), e.g., 312[4] = 756. The shifted concatenation of
+two words u, v is defined by
+
+                                         u • v = u · v[k]                                     (20)
+
+where k is the length of u.
+
+Proposition 3.2 Let α ∈ Sk and β ∈ Sl . Then,
+                                            X
+                                 Fα Fβ =                     Fσ                               (21)
+                                                σ∈α   β[k]
+
+
+Therefore, the free quasi-ribbons span a Z-subalgebra of the free associative algebra.
+
+     – A word w = ai1 ai2 . . . ain can be represented by a monomial in commuting “biletters”
+Proof
+ ai
+  j
+     (which are just a convenient notation for doubly indexed indeterminates xij ). We identify
+                                             
+w with any monomial aji11 aji22 · · · ajinn such that j1 < j2 < . . . < jn , and in particular with
+                              
+the product a1i1 a2i2 · · · anin , which we also denote by
+                                                       ′
+                                  ai1 ai2 · · · ain    w      w
+                                                     =    =                                    (22)
+                                     12 · · · n        id      τ
+
+whenever τ is a permutation such that w ′ τ = w. Such a representation if of course not
+                                                                                      unique.
+                                                                                           +
+Then, σ = Std(w) is the unique permutation of minimal length such that id = wσ ,
+                   −1                                                              w
+                                                                                            +
+where w + denotes the non-decreasing rearrangement of w. The correspondence w ↔ wσ
+
+                                                9
+is a bijection between words and pairs (u, α) where u is a nondecreasing word and α is a
+permutation of the same length such that αi < αi+1 when ui = ui+1 . In this case, we say
+that u is α-compatible, and we write u ↑ α. The concatenation product corresponds to an
+operation ◦ on biwords, given by the rule
+                                                 
+                                   u      v       uv
+                                       ◦     =           .                          (23)
+                                   α      β      α•β
+Now, if we write
+                                  X u                        X v 
+                           Fα =               ,        Fβ =                ,            (24)
+                                         α                             β
+                                  u↑α                          v↑β
+
+where u and v run over nondecreasing words of respective lengths k and l, we see that
+                              X  uv              X X w 
+                    Fα Fβ =                    =                    ,                 (25)
+                            u↑α,v↑β
+                                     α · β[k]              w↑σ
+                                                                σ
+                                                         σ∈α    β[k]
+
+
+whence the proposition.
+
+Definition 3.3 The subalgebra of ChAi
+                                                  MM
+                                  FQSym =                     C Fσ                      (26)
+                                                  n≥0 σ∈Sn
+
+is called the algebra of free quasi-symmetric functions.
+   It will be convenient to define a scalar product on FQSym by setting
+
+                                        hFσ , Fτ i = δσ−1 ,τ                            (27)
+
+and to introduce the notation
+
+                                           Gσ = Fσ−1                                    (28)
+
+for the adjoint basis of (Fσ ).
+    Since the convolution of permutations is related to the shifted shuffle by
+
+                                  (α∨ ⋆ β ∨ )∨ = α            β[k]                      (29)
+
+where f → f ∨ is the linear involution defined on permutations by α → α∨ = α−1 , we
+see that FQSym is isomorphic to the convolution algebra of permutations of [21]. The
+interesting point is that the natural map σ 7→ FC(σ) from this algebra to QSym becomes
+simply the commutative image ai 7→ xi .
+    The quasi-symmetric generating function of a set of permutations in the sense of [10] can
+now be regarded as the commutative image of an element of FQSym. We shall see that in
+certain special cases, such as linear extensions of posets, the free quasi-symmetric function
+can be more interesting (cf. Section 3.8).
+
+                                                  10
+    Another property of FQSym is that it contains a subalgebra with a distinguished basis
+labelled by standard Young tableaux, which maps to ordinary Schur functions under abelian-
+ization, and to which the Littlewood-Richardson rule can be lifted to a multiplicity free for-
+mula (see Proposition 3.12). The kind of argument used to establish this formula can also be
+used to prove Proposition 3.2. Recall that we denote by w 7→ (Q(w), R(w)) the hypoplactic
+Robinson-Schensted correspondence. An alternative definition of Fσ is
+                                              X
+                                       Fσ =        w                                     (30)
+                                                 R(w)=σ
+
+and Proposition 3.2 can be derived exactly in the same way as Proposition 3.12, from the fact
+that the hypoplactic congruence is compatible to restriction to intervals (see [18]).
+
+3.2 Duality
+One can define on FQSym a bialgebra structure imitated from the case of ordinary quasi-
+symmetric functions.
+    Let A′ and A′′ be two mutually commuting ordered alphabets. Identifying F ⊗ G with
+F (A′ )G(A′′ ), we set ∆(F ) = F (A′ ⊕ A′′ ), where ⊕ denotes the ordered sum. Clearly, this
+is an algebra homomorphism.
+
+Proposition 3.4 FQSym is a bialgebra for ∆, and on the basis Fσ , the comultiplication is
+given by
+                                   X
+                          ∆Fσ =        FStd(u) ⊗ FStd(v) .                          (31)
+                                         u·v=σ
+
+where u · v denotes the concatenation of u and v.
+Proof – Like Proposition 3.2, this formula is easily obtained in the biword notation. Indeed,
+Fσ (A′ ⊕ A′′ ) is the image of the element
+                                 X w         X w ′w ′′ 
+                                           =                                             (32)
+                                 w↑σ
+                                      σ      w=w w ↑σ
+                                                ′ ′′
+                                                         σ
+
+of the free algebra ChA′ ∪ A′′ i under the map
+
+                        π : ChA′ ∪ A′′ i → ChA′ , A′′ i ≃ ChAi ⊗ ChAi.                         (33)
+
+The sum runs over all nondecreasing σ-compatible words w, which are necessarily of the
+form w ′ w ′′ with w ′ ∈ A′ ∗ and w ′′ ∈ A′′ ∗ , since A′ < A′′ . Let k = |w ′| and l = |w ′′ |. As
+a word, σ can be factorized as σ = uv, where |u| = k and |v| = l. Let σ ′ = Std(u) and
+σ ′′ = Std(v). Since A′ and A′′ are disjoint, w ′ and w ′′ have to be respectively σ ′ and σ ′′
+compatible, and actually, the sum (32) runs exactly over all such words. Since
+                                     ′ ′′   ′  ′′ 
+                                       ww            w      w
+                                  π             =        ◦                                      (34)
+                                        σ            σ′     σ ′′
+
+                                                 11
+the image under π of this sum factorizes into
+                         X X  w′  X                           
+                                                                      w ′′
+                                                                             
+                                                                                           (35)
+                        uv=σ ′
+                                       Std(u) ′′                    Std(v)
+                               w ↑Std(u)            w ↑Std(v)
+
+whence the proposition.
+
+
+Corollary 3.5 FQSym is a self-dual bialgebra. That is, for all F, G, H ∈ FQSym,
+
+                                  hF ⊗ G, ∆Hi = hF G, Hi .                                 (36)
+
+Proof – Denote by ⊙ the multiplication adjoint to ∆, that is, such that
+
+                                hF ⊗ G, ∆Hi = hF ⊙ G, Hi ,                                 (37)
+
+and consider the structure constants
+                                                X γ
+                                    Gα ⊙ Gβ =    gαβ Gγ .                                  (38)
+                                                    γ
+
+       γ                                                                               γ
+Then, gαβ  = 1 if α = Std(u) and β = Std(v) for some factorization γ = uv, and gαβ        =0
+otherwise. Therefore, these structure constants coincide with those of the convolution product
+on permutations:
+                                              X γ
+                                      α⋆β =        gαβ γ .                                (39)
+                                                γ
+
+
+
+    We have therefore interpreted the two multiplications and comultiplications of [21] as
+operations on labels of two different bases of the same subalgebra of the free associative
+algebra.
+
+3.3 Algebraic structure
+We can now apply to FQSym the results of Poirier and Reutenauer [25] and we see that
+FQSym is freely generated by the Gσ , where σ runs over connected permutations (see [3]),
+i.e. permutations such that σ([1, k]) 6= [1, k] for all intervals [1, k] ⊆ [1, n − 1]. Actually,
+this result holds for a one-parameter family of algebras, and we shall now reprove it in this
+context.
+     We denote by C the set of connected permutations, and by cn = |Cn | the number of such
+permutations in Sn . For later reference, we recall that the generating series of cn is
+                                !−1
+      X                 X
+          cn tn =1 −       n!tn
+     n≥1                 n≥0
+
+              =t + t + 3 t3 + 13 t4 + 71 t5 + 461 t6 + 3447 t7 + 29093 t8
+                     2
+
+                + 273343 t9 + 2829325 t10 + 31998903 t11 + 392743957 t12 + O(t13 ) .
+
+                                              12
+   For α ∈ Sk and β ∈ Sl , recall that α • β = α · β[k] is the shifted concatenation of α
+and β. Any permutation σ ∈ Sn has a unique maximal factorization σ = σ1 • · · · • σr into
+connected permutations. Then, the elements
+                                        Gσ = Gσ1 · · · Gσr                                 (40)
+and
+                                        Fσ = Fσ1 · · · Fσr                                 (41)
+form two bases of FQSym. Since (α−1 • β −1 )−1 = α • β, we have Fσ = Gσ , and the
+                                                                                    −1
+
+
+multiplication of FQSym is given in both bases by the same formula: Gα Gβ = Gα•β and
+Fα Fβ = Fα•β .
+    The operations on permutations α • β and α β[k] describing the multiplication in the
+bases Fσ and Fσ are the cases q = 0 and q = 1 of the shifted q-shuffle α q β[k]. This
+suggests the consideration of a q-deformed algebra FQSymq , defined as the (abstract) alge-
+bra with generators Fσ and relations Fα Fβ = Fα q β[k] (where linearity of the symbol F with
+respects to subscripts is understood). As above, let Fσ = Fσ1 · · · Fσr = Fσ + O(q). For each
+n, the n! × n! matrix expressing the elements Fσ on the basis Fσ is of the form I + O(q),
+and is therefore invertible over C[[q]]. Moreover, it is unitriangular with respect to the lexi-
+cographic order on permutations, so that it is actually invertible over C[q]. This proves that
+the algebras FQSymq are actually isomorphic to each other for all values of q. For q 6= 0,
+the isomorphism FQSym → FQSymq is realized by Fσ 7→ q l(σ) Fσ , and for q = 0, by
+Fσ 7→ Fσ .
+
+3.4 Primitive elements
+Let L be the primitive Lie algebra of FQSym. Since ∆ is not cocommutative, FQSym
+cannot be the universal enveloping algebra of L. Let ln = dim Ln .
+    Let us recall that Gσ = Gσ1 · · · Gσr where σ = σ1 • · · · • σr is the unique maximal
+factorization of σ ∈ Sn into connected permutations.
+Proposition 3.6 Let Vσ be the adjoint basis of Gσ . Then, the family (Vα )α∈C is a basis of
+L. In particular, we have ln = cn .
+Proof – If α is connected, then
+                            X
+                   ∆Vα =        h∆Vα , Gσ ⊗ Gτ i Vσ ⊗ Vτ
+                             σ,τ
+                             X
+                         =         hVα , Gσ•τ i Vσ ⊗ Vτ = Vα ⊗ 1 + 1 ⊗ Vα
+                             σ,τ
+
+since the only possible factorization of α is α = ∅ • α = α • ∅, where ∅ denotes the empty
+word.                     P
+    Conversely, let Z = α cα Vα be a primitive element. If α is not connected, let α = σ • τ
+be a non-trivial factorization. Then,
+                       h∆Z, Gσ ⊗ Gτ i = hZ, Gσ•τ i = hZ, Gα i = cα                         (42)
+which has to be zero since the left-hand side is the coefficient of Vσ ⊗ Vτ in ∆Z.
+
+                                               13
+Example 3.7 In degree 3 we have
+                                 V312 = F312 − F213
+                                 V231 = −F132 + F231
+                                 V321 = F123 − F132 − F213 + F321
+      and in degree 4
+         V4123    =   F4123 − F3124
+         V4132    =   F4132 − F3124 + F2134 − F2143
+         V3412    =   −F1423 + F1324 + F3412 − F2314
+         V3142    =   F3142 − F2143
+         V4312    =   −F1423 + F1324 + F4312 − F3214
+         V2413    =   −F1423 + F1324 + F2413 − F2314
+         V4213    =   F4213 − F3214
+         V2431    =   −F1432 + F2431
+         V2341    =   −F1342 + F2341
+         V4231    =   F1243 − F1342 − F3124 + F2134 − F2143 + F4231
+         V3421    =   F1324 − F1432 − F2314 + F3421
+         V3241    =   F1243 − F1342 − F2143 + F3241
+         V4321    =   −F1234 + F1243 + F1324 − F1432 + F2134 − F2143 − F3214 + F4321
+    The Hilbert series of the universal enveloping algebra U(L) (the domain of cocommuta-
+tivity of ∆) is
+           Y
+              (1 − tn )−cn = 1 + t + 2 t2 + 5 t3 + 19 t4 + 93 t5
+            n≥1
+
+                            + 574 t6 + 4134 t7 + 34012 t8 + 313231 t9 + 3191402 t10
+                                                                    
+                            + 35635044 t11 + 432812643 t12 + O t13 .
+Conjecture 3.8 L is a free Lie algebra.
+    Assuming the conjecture, denote by dn the number of generatorsP               L. Then,
+                                                                   of degree n of P
+using the λ-ring notation, since σ1 ◦ L = (1 − p1 )−1 (where σ1 = n≥0 hn , L = n≥1 ℓn ,
+            P           n/d
+and ℓn = n1 d|n µ(d)pd are the Lie characters, or Witt symmetric functions), we have the
+equivalent plethystic equations
+                                    "        #
+                                     X           X
+                                 L      dn tn =       cn tn ,                         (43)
+                                          n≥1            n≥1
+
+and
+                                                   "        #
+                           X                        X                  Y
+                  d(t) =         dn tn = 1 − λ−1         cn tn = 1 −       (1 − tn )cn .   (44)
+                           n≥1                     n≥1                 n≥1
+
+
+
+                                                   14
+Numerical calculation gives for the first terms
+
+            d(t) = t + t2 + 2 t3 + 10 t4 + 55 t5 + 377 t6
+                 + 2892 t7 + 25007 t8 + 239286 t9 + 2514113 t10 + 28781748 t11
+                 + 356825354 t12 + O(t13 ) .
+
+
+    We shall now give a formula for the projector π : FQSym → L such that
+                                   
+                                       0    if α is not connected
+                         π(Fα ) =
+                                      Vα if α is connected .
+
+    Let pn denote the projection onto the homogeneous component FQSymn of FQSym,
+and let µq : Fα ⊗ Fβ 7→ Fα q β[k] be the multiplication map of FQSymq . The q-convolution
+of two graded linear endomorphisms f, g of FQSym is defined by
+
+                                   f ⊙q g = µq ◦ (f ⊗ g) ◦ ∆ .                                  (45)
+
+For q = 1, this reduces to ordinary convolution, otherwise, it is an example of pseudo-
+convolution as defined in 2.4. We shall be interested in the case q = 0. For a composition
+I = (i1 , . . . , im ), let
+
+                                     pI = pi1 ⊙0 · · · ⊙0 pim .                                 (46)
+
+Lemma 3.9 The pI are mutually commuting projectors. More precisely we have
+                                   
+                                       0    if |I| =
+                                                   6 |J|.
+                         pI ◦ pJ =
+                                     pI∨J otherwise .
+
+where I ∨ J is the composition with descent set Des(I) ∪ Des(J).
+Proof – The result is clear when |I| =
+                                     6 |J|. Otherwise, we suppose |I| = |J| = n and proceed
+by induction on d = min(l(I ∨ J) − l(I), l(I ∨ J) − l(J)). If d = 0 it is easy to check
+that pI ◦ pI∨J = pI∨J ◦ pI = pI∨J otherwise, the induction step is a consequence of the
+standardization inertia Std(σ • τ ) = Std(σ) • Std(τ )
+
+    Before stating the main proposition we need some notation: For a word of length n,
+w = a1 a2 · · · an and S = {s1 , s2 · · · sk } ⊂ [1..n] a subset in increasing order, we denote the
+corresponding subword by w|S = as1 as2 · · · ask . Let I = (i1 , i2 , · · · im ) be a composition of
+weight n. The factorization-standardization operator sfactI is defined by
+                 
+                    Std(w|[1..i1] ) ⊗ Std(w|[i1+1..i1 +i2 ] ) ⊗ · · · Std(w|[n−im+1..n] ) if |w| = n,
+ sfactI (w) =
+                                                    0                                     otherwise
+
+
+For example sfact(2,3) (53412) = Std(53) ⊗ Std(412) = 21 ⊗ 312. We can now state:
+
+                                                 15
+Proposition 3.10     (i) The operator
+                                                     X
+                                             π=                (−1)l(I)−1 pI                (47)
+                                                     |I|≥1
+
+
+      is the projector onto the primitive Lie algebra with the span of (Fα )α∈C
+                                                                             / as kernel.
+
+ (ii) Moreover, one has Vα = π(Fα ) for α connected.
+Proof – The m-fold shifted concatenation sconc(m) is defined in the obvious way. Then, for
+l(I) = m,
+                                 
+                                   Fsconc(m) ◦ sfactI (α) if α ∈ Sn ,
+                      pI (Fα ) =
+                                           0              otherwise.
+
+   We first prove that, if l(I0 ) = 2, one has π ◦ pI0 = 0. For i = 0, 1, let
+
+                                Ii = {|I| = n | δ(I0 ≺ I) = i} ,
+
+it is easy to check that ♯(Ii ) = 2n−2 and that I → I ∨ I0 induces a bijection I0 → I1 . Hence
+                                X                         X
+                    π ◦ pI 0 =      (−1)l(I)−1 pI ◦ pI0 =    (−1)l(I)−1 pI∨I0
+                              l(I)≥1                                     |I|=n
+                              X                                   X
+                          =          (−1)l(I)−1 pI∨I0 +                  (−1)l(I)−1 pI∨I0
+                              I∈I0                                I∈I1
+                              X                           X
+                                            l(I)
+                          =          (−1)          pI +          (−1)l(I)−1 pI = 0
+                              I∈I1                        I∈I1
+
+
+   If α ∈
+        / Cn , then for some composition I0 of n of length 2, we have pI0 (Fα ) = Fα . Hence
+Fα ∈ ker(π). Now, if α ∈ Cn , the construction of π shows that
+                                                 X
+                                 π(Fα ) = Fα +        cβ Fβ                             (48)
+                                                                β ∈C
+                                                                  / n
+
+
+and then π 2 (Fα ) = π(Fα ). This finishes to prove
+                                                P that π is a projector and from (48), we get
+that the generating series of Im(π) is exactly n cn tn .
+    The comultiplication on FQSym can be rewritten as
+                                                     X
+                             ∆ = Id ⊗ 1 + 1 ⊗ Id +         sfactI                        (49)
+                                                                    l(I)=2
+
+
+so, to get Im(π) ⊂ L, it suffices to prove
+                                                 
+                                      X
+                                          sfactI  ◦ π = 0.                                (50)
+                                        l(I)=2
+
+
+
+
+                                                          16
+      But, from the construction of sfactI , one has sfactI = sfactI ◦pI . Now, if l(I) = 2, we
+get
+
+                       sfactI ◦π = sfactI ◦pI ◦ π = sfactI ◦(π ◦ pI ) = 0                      (51)
+
+which proves that Im(π) ⊂ L, the equality of these two spaces follows from the fact that the
+generating series are equal.
+   Equation (48) says that (π(Fα ))α∈C is the unique basis of L such that
+                                                 X
+                               π(Fα ) = Fα +         cβ Fβ .                           (52)
+                                                       β ∈C
+                                                         / n
+
+
+Since Vα also have this property, Vα = π(Fα ).
+
+
+3.5 Free symmetric functions and the Littlewood-Richardson rule
+Definition 3.11 Let t be a standard tableau of shape λ. The free Schur function labelled by
+t is
+                                      X            X
+                                St =       Fσ =         w,                             (53)
+                                        P (σ)=t           Q(w)=t
+
+
+where w 7→ (P (w), Q(w)) is the usual Robinson-Schensted map.
+    As pointed out in [18], Schützenberger’s version of the Littlewood-Richardson rule is
+equivalent to the following statement, which shows that the free Schur functions span a sub-
+algebra of FQSym. We will call it the algebra of free symmetric functions and denote it
+by FSym. It provides a realization of the algebra of tableaux introduced by Poirier and
+Reutenauer [25] as a subalgebra of the free associative algebra. A representation theoretical
+interpretation will be given in the sequel.
+
+Proposition 3.12 (LRS rule) Let t′ , t′′ be standard tableaux, and let k be the number of cells
+of t′ . Then,
+                                                 X
+                                   St′ St′′ =          St                                 (54)
+                                                  t∈Sh(t′ ,t′′ )
+
+
+where Sh(t′ , t′′ ) is the set of standard tableaux in the shuffle of t′ (regarded as a word via its
+row reading) with the plactic class of t′′ [k].
+
+Proof – This follows from Proposition 3.2, and the fact that the plactic congruence is com-
+patible with restriction to intervals. Indeed, denote by ≡ the plactic congruence on the free
+algebra ZhAi, for some ordered alphabet A = {a1 < a2 < · · · < an }. For a word w ∈ A∗
+and an interval I = [ai , aj ] of A, denote by w|I the word obtained by erasing in w the letters
+
+
+
+                                                  17
+not in I. Then, since the plactic relations xzy ≡ zxy (z ≤ y < z and yxz ≡ yzx (x < y ≤ z)
+reduce to equalities after erasing x or z, w ≡ w ′ ⇒ w|I ≡ w ′ |I . From this, we see that
+                                    X                     X         X
+                   St′ St′′ =                 Fσ′ Fσ′′ =                Fσ ,               (55)
+                              P (σ′ )=t,P (σ′′ )=t′′               t∈Sh(t′ ,t′′ ) P (w)=t
+
+
+since the set of permutations {σ ′ σ ′′ [k] |P (σ ′) = t, P (σ ′′ ) = t′′ } is, by the above remark,
+a union of plactic classes. Each class contains a unique tableau, and since the restriction of
+a tableau to an initial segment of the alphabet has to be a tableau, such a tableau can appear
+only in the shuffles t′ σ ′′ [k].
+
+   The original Littlewood-Richardson rule, as well as its plactic version, are immediate
+corollaries of Proposition 3.12 (see [18]).
+
+Example 3.13 The smallest interesting example occurs for the shape (2, 1), e.g., with
+
+                                                             3
+                                           t′ = t′′ =            ,
+                                                             1 2
+                                   P
+the product St′ St′′ is equal to    t St where t ranges over the following tableaux:
+
+
+                                                              6                      4
+                    3 6                  3 4 6                3                      3 6
+                    1 2 4 5              1 2 5                1 2 4 5                1 2 5
+
+                                                              6                  6
+                           6                 4 6              4                  4
+                           3 4               3 5              3                  3 5
+                           1 2 5             1 2              1 2 5              1 2
+
+    The scalar product of two free Schur functions is equal to 1 whenever the corresponding
+tableaux have the same shape, and to 0 otherwise. Indeed,
+                                           X
+                          hSt′ , St′′ i =            hFσ , Gσ i = 1                    (56)
+                                             P (σ)=t′ ,Q(σ)=t′′
+
+
+since a permutation is uniquely determined by its P and Q symbols.
+
+    Note that the algebra of noncommutative symmetric functions Sym(A) is a subalgebra
+of FSym, since
+                                             X
+                                 RI (A) =          St ,                           (57)
+                                                       Rec(t)=Des(I)
+
+
+where Rec(t) denotes the recoil (or descent) set of the tableau t.
+
+
+
+
+                                                        18
+3.6 An example: the QS-distribution on symmetric groups
+The definitions of this section are well illustrated by a certain probability distribution on sym-
+metric groups investigated by Stanley in [28]. Let x = (xi )i≥1 be a probability distribution
+                                                                                        P
+on our infinite alphabet A = {a1 , a2 , . . . }, that is, Prob(ai ) = xi , xi ≥ 0, and     xi = 1.
+From this, one defines a probability distribution QS(x) on each symmetric group Sn by the
+formula
+
+                                                Prob(σ) = Gσ (x) .                                                (58)
+                                                                                P
+That this is actually a probability distribution follows from the identity Gn1 = σ∈Sn Gσ .
+Then, Theorem 2.1 of [28] states that Prob(σ) = FC(σ−1 ) (x), which follows from the equali-
+ties Gσ = Fσ−1 and Fσ (x) = FC(σ) (x).
+    Next, Stanley introduces the operator
+                                        X
+                             Γn (x) =        Prob(σ)σ ∈ CSn .                          (59)
+                                                  σ∈Sn
+
+Actually, Γn (x) is in the descent algebra Σn , and the corresponding noncommutative sym-
+metric function is Sn (xA). Therefore [15], the eigenvalues of Γn (x) are the pλ (x), with
+multiplicities n!/zλ . Also, the convolution formula Γn (x)Γn (y) = Γn (xy) amounts to the
+identity Sn (xA) ∗ Sn (yA) = Sn (xyA) of [15].
+    Another result of [28] is that the probability Mn (k) that a random permutation (chosen
+from the QS-distribution) has k inversions is equal to the probability that it has major index
+k (Theorem 3.2). This is equivalent to the identity
+                            X                    X
+                                 q l(σ) Gσ (x) =     q maj(σ) Gσ (x).                      (60)
+                                    σ∈Sn                     σ∈Sn
+
+The right-hand side can be rewritten as
+   X                          X
+          q maj(I) rI (x) =         q maj(I) hrI , rJ i FJ (x)
+  |I|=n                       I,J
+                                                                              
+            X         X                                  X          X                            X
+       =                      q maj(σ)  FJ (x) =                          q l(σ)  FJ (x) =          q l(σ) Gσ (x)
+             J     C(σ−1 )=J                             J       C(σ−1 )=J                       σ∈Sn
+
+
+since l(σ) and maj(σ −1 ) have the same distribution on a descent class (cf. [27, 8]).
+    Finally, we note that the specialization St (x) of a free Schur function is the probability
+that a QS-random permutation has t as insertion tableau, and that RI (x) is the probability
+that a random permutation has shape I (Theorems 3.4 and 3.6 of [28]).
+
+3.7 Quantum quasi-symmetric functions again
+Recall that we denote by Cq [X] the algebra of quantum polynomials, generated by letters xi
+subject to the relations xj xi = qxi xj when j > i. The following proposition clarifies the
+constructions of [29].
+
+                                                          19
+Proposition 3.14 The natural homomorphism ϕq : ai 7→ xi from ChAi to the algebra of
+quantum polynomials Cq [X] maps Fσ to the quantum quasi-symmetric function q ℓ(σ) FC(σ) .
+Proof – For any word w, one has
+                                      ϕq (w) = q ℓ(σ) ϕq (w + )
+where σ = Std(w)−1 and w + is the nondecreasing rearrangement of w.
+    Therefore, QSymq is a quotient of FQSym. The multiplication formula (11) appears
+now as an immediate consequence of Proposition 3.2. The q-generating function Γq (P ) of a
+poset, introduced in [29] to derive (11), can also be regarded as the image under ϕq of of a
+free generating function Γ(P ) described in the forthcoming section. Most formulas of [29]
+are easy consequences of Proposition 3.14. For example, formula (38) of [29], which can be
+stated as
+                                                X
+                                 ϕq (RI (A)) =      cIJ (q)F J                          (61)
+                                                         J
+
+where
+                                                     X
+                                 cIJ (q) =                          q ℓ(σ)                  (62)
+                                             C(σ)=I, C(σ−1 )=J
+
+follows from the expression
+                                                     X
+                                      RI (A) =               Gσ .                           (63)
+                                                    C(σ)=I
+
+
+
+
+3.8 Posets, P -partitions, and the like
+Here, by a poset, we mean any partial order P on the set [n] = {1, 2, . . . , n}. We write <P
+for the order of P and < for the usual total order on [n]. Stanley [27] defines a P -partition as
+a function f : [n] → X for some totally ordered set of variables X, such that
+             i <P j ⇒ f (i) ≤ f (j) and             i <P j and i > j ⇒ f (i) < f (j) .      (64)
+In [10], Gessel associates to a poset P a generating function
+                                         X
+                               Γ(P ) =        f (1)f (2) · · · f (n)                        (65)
+                                         f ∈A(P )
+
+where A(P ) denotes the set of all P -partitions. This generating function turns out to be
+quasi-symmetric, actually,
+                                     X             X
+                           Γ(P ) =         Γ(σ) =        FC(σ)                        (66)
+                                        σ∈L(P )              σ∈L(P )
+
+where L(P ) denotes the set of linear extensions of P , which can be identified with permu-
+tations σ ∈ Sn such that i <P j ⇒ σ −1 (i) < σ −1 (j). Identifying a P -partition f with the
+word wf = af (1) af (2) · · · af (n) , we arrive at the following
+
+                                                    20
+Definition 3.15 The free quasi-symmetric generating function Γ(P ) ∈ FQSym of a poset
+P is
+                                            X
+                                  Γ(P ) =        Fσ .                            (67)
+                                                      σ∈L(P )
+
+This amounts to encode a poset by the set of its linear extensions. It is well known, and easy
+to see, that if P1 is an order on [k] and P2 an order on [l], the order P = P1 ⊔P2 on [n] = [k+l]
+defined by i <P j ⇔ i <P1 j or i − k <P2 j − k has for linear extensions the shifted shuffles
+of those of P1 and P2 :
+                                  X           X X
+                                        σ=                  α β[k] .                          (68)
+                               σ∈L(P )         α∈L(P1 ) β∈L(P2 )
+
+Thus, for the free generating functions, one has as well
+
+                                      Γ(P1 ⊔ P2 ) = Γ(P1 )Γ(P2 )                                              (69)
+
+in ZhAi.
+    It will be convenient to introduce the notation P2 [k] for the order on [k + 1, k + l] defined
+above, so that L(P1 ⊔ P2 ) = L(P1 ) L(P2 [k]).
+
+Example 3.16 The free Schur functions St are of the form Γ(P ) for the posets associated
+to plane partitions. Malvenuto [20] has shown that if Γ(P ) ∈ FSym, then P is associated
+to a plane partition. This is a step towards a famous conjecture of Stanley, asserting that the
+conclusion remains valid as soon as the commutative image of Γ(P ) is symmetric.
+
+Example 3.17 The concatenation P1 ⊔ P2 is not the only interesting poset which can be
+constructed from P1 and P2 . One can also define P = P1 ∧ P2 as the poset obtained by
+adjoining a maximal element to the juxtaposition of P1 and P2 . The correct way to do this is
+to take as maximal element h = k + 1 if P1 is a poset on [k]. Therefore, i <P j iff i, j ≤ k
+and i <P1 j or i, j > k + 1 and i − k − 1 <P2 i − k − 1, or j = k + 1. The linear extensions
+of P are clearly
+
+                              L(P1 ∧ P2 ) = (L(P1 )           L(P2 [h])) · h .                                (70)
+
+    The posets generated from • = [1] by the operation ∧ are in one-to-one correspondence
+with binary trees, since they correspond to all possible bracketings of the words • • · · · •. Let
+F(T ) = Γ(T ) be the free quasi-symmetric generating functions of such posets. We will see
+that they span a subalgebra of FQSym, which is precisely the Hopf algebra of binary trees
+introduced by Loday and Ronco [19]. Indeed, let T = T1 ∧ T2 and T ′ = T1′ ∧ T2′ be two
+binary trees. From the above considerations, we see that
+                                           X           X
+  L(T ⊔ T ′ ) = L(T )     L(T ′ [n]) =                              [(α   β[h])h]    [(α′   β ′ [h′ ])h′ ]
+                                         α∈L(T1 ) α′ ∈L(T1′ [n])
+                                         β∈L(T2 ) β ′ ∈L(T2′ [n])
+                   X                                                X
+               =        [(α   β[h])      (α′   β ′[h′ ])h′ ] h +          [((α   β[h])h)    (α′    β ′ [h′ ])] h′
+
+
+                                                     21
+(using the formula (ua) (vb) = (u vb)a + (ua v)b, valid for a, b ∈ A and u, v ∈ A∗ ).
+Therefore,
+
+                    L(T ⊔ T ′ ) = L(T1 ∧ (T2 ⊔ T ′ )) + L((T ⊔ T1′ ) ∧ T2 )                 (71)
+
+which proves that F(T )F(T ′ ) is a sum of elements F(T ′′ ) which are given by the above
+recursion.
+P The connection with the algebra of Loday and Ronco comes for the fact that F(T ) =
+   T(σ)=T Gσ , where T(σ) is the underlying binary tree of σ, defined as follows: if n = 1 (σ
+is the empty word), T(σ) = •, otherwise, write σ = unv, α = Std(u), β = Std(v). Then,
+T(σ) = T(α) ∧ T(β), where T1 ∧ T2 is the binary tree having T1 as left subtree and T2 as
+right subtree.
+
+3.9 Posets as 0-Hecke modules
+There is a striking similarity between the behavior of the quasi-symmetric generating func-
+tions of posets under concatenation, and the characteristic quasi-symmetric functions of 0-
+Hecke modules under induction product. Actually, the former is a special case of the latter:
+
+Definition 3.18 The 0-Hecke module MP associated with a poset P is the (right) 0-Hecke
+module with basis the set of linear extensions L(P ) and structure defined by
+                             
+                              σσi if i 6∈ Des(σ) and σσi ∈ L(P ) ,
+                             
+                     σTi =        0 if i 6∈ Des(σ) but σσi 6∈ L(P ) ,             (72)
+                             
+                              −σ if i ∈ Des(σ) .
+
+Proof – We have to prove that MP is actually a 0-Hecke module. Here we need some defini-
+tions.
+
+Definition 3.19 A poset P is rise free if there is no i < j such that i <P j.
+Recall that each poset has a minimal linear extension E(P ) defined by
+
+                     i <E(P ) j      iff    i <P j or (i < j and j 6<P i) .                 (73)
+
+One easily has
+
+Proposition 3.20 Let P a rise free poset. The set of permutations that are larger for the right
+weak order than EP is exactly the set of linear extensions of P .
+    It has for consequence that if P is a rise free poset, the submodule of the regular represen-
+tation generated by its minimal linear extension has the structure defined above. Then MP is
+a module for P rise free.
+    Now, if P is not rise free, let RiseFree(P ) be its associated rise free poset defined by
+
+                       i <RiseFree(P ) j    iff        (i > j and i <P j) .                 (74)
+
+
+                                                  22
+Note that P and RiseFree(P ) have the same minimal linear extension. Consider the module
+MRiseFree(P ) . It has for basis the set of permutations that are greater than the minimal linear
+extension of RiseFree(P ) and P . If a permutation σ in this set is not a linear extension of P
+then there is a i < j such that i <P j but σi > σj . And then all the permutations bigger than
+σ are not linear extension of P . This means that the set of permutations larger than E(P ) but
+that are not linear extensions of P span a sub-module N of MRiseFree(P ) . Now it is easy to see
+that
+
+                                    MP ≡ MRiseFree(P ) /N .                                 (75)
+
+is a realisation of MP . And hence MP is a module.
+
+   Then one has following proposition.
+
+Proposition 3.21      (i) Let P be a poset. Then ch(MP ) = Γ(P ).
+                   ˆ P ′ and consequently
+ (ii) MP ⊔P ′ = MP ⊗M
+
+                 ch(MP ⊔P ′ ) = Γ(P ) Γ(P ′) = ch(MP ) ch(MP ′ ) = ch(MP ⊗M
+                                                                         ˆ P ′)             (76)
+
+See Figure 1 for an example.
+
+
+
+
+                                               23
+                                              5                  5
+                                                      4          4
+                                              1                  1       2
+                                                  3              3
+                                          2                      2
+
+
+                         3                                                       4
+                                                       1
+
+
+     5           5                            5                  5                                   4       4
+     1           1                                    4          4                           5               5
+             4   4                3           1                  1       1,2                 1               1   2,4
+         3       3                        2                      2                               3           3
+ 2               2                                3              3                   2                       2
+
+
+
+
+                     1                3                              4                   1
+
+                          5           5                                          4       4
+                          1           1                                  5               5
+                                  4   4               1,3                1               1               1,2,4
+                     2                2                              2                   2
+                              3       3                                      3           3
+
+
+
+
+                                  2
+
+                          5           5
+                          1           1
+                     2                2               2,3
+                                  4   4
+                              3       3
+
+
+
+                         Figure 1: Example of module associated with a poset
+
+
+To each vertex of the graph enclosed in a box corresponds a basis element associated with
+the depicted linear extension. There is a straigth arrow labelled i from u to v if uTi = v. A
+loop labelled i means that uTi = −u. If there is no arrow labelled i leaving the vertex u, then
+uTi = 0.
+
+
+
+
+                                                            24
+3.10 Shuffle and pseudo-convolution
+In this section, we will encounter
+                            L      another example of pseudo-convolution, in the sense of 2.4.
+Let ✷ be the operation on     CSn defined on permutations by
+                                    X
+                         α✷β =             iα(1) · · · iα(k) jβ(1) · · · jβ(l)           (77)
+                                I⊔J=[1,k+l]
+
+This operation arises naturally in the problem of calculating the orthogonal projection onto
+the free Lie algebra. One can show that this problem boils down to the inversion of the
+element
+                                        n
+                                        X
+                               Tn =           (1 · · · k)✷(1 · · · n − k)                (78)
+                                        k=0
+
+of QSn [5, 14]. No closed formula is known for Tn−1 , but numerical experiments suggest that
+it should be possible to give a combinatorial description of its characteristic polynomial.
+
+Example 3.22 The characteristic polynomial of T4 as an operator on the regular representa-
+tion of S4 is
+         (x − 2)6 (x − 6)4 (x − 14)3 (x − 18)3 (x − 42)3 (x − 70)(x2 − 28x + 84)2 .
+    It is natural to introduce q-pseudo-convolution ✷q , which is defined similarly, with
+replaced by q . Actually, this operation can be interpreted in FQSym in the same way as
+the ordinary convolution. Let h σ τ i = δσ,τ be the scalar product on the group algebra for
+which permutations form an orthonormal basis, so that
+                                          X
+                                  α✷q β =    h σ α✷q β i σ .                            (79)
+                                                 σ
+
+Proposition 3.23 The algebra of free quasi-symmetric functions is a q-shuffle subalgebra
+of C(q)hAi, and in the G-basis, the structure constants coincide with those of q-pseudo-
+convolution
+                                        X
+                          Gα q Gβ =         h σ α✷q β i Gσ .                        (80)
+                                                     σ
+
+Proof – (sketch) We proceed as for Proposition 3.2. In the biword notation, we have
+                             X  u   v                 X  uv 
+                Gα q Gβ =                    q         =
+                                −1
+                                     α−1        β −1         −1
+                                                                (α q β)∨
+                               u↑α                                 u↑α
+                               v↑β −1                              v↑β −1
+                                X        X w                X
+                           =                              =       h σ α✷q β i Gσ .
+                               σ∈α✷q β w↑σ−1
+                                                     σ        σ
+
+     In particular, for q = 1, identifying G(12···n) to the noncommutative complete function
+Sn , we see that
+                 Tn = Sn + S1       Sn−1 + · · · + Sn−1           S1 + Sn = hn (2X)      (81)
+
+                                                     25
+if we identify the -subalgebra generated by the Sn with the algebra of commutative sym-
+metric functions of some alphabet X. At this point, it is natural to introduce q-analogues
+Tn (q). If we define them as
+                                                                       n
+                          Tn (q) = Sn + qS1       q Sn−1 + · · · + q       Sn           (82)
+
+we see that Tn (q) = Sn ((1 + q)B), if we now identify the q -subalgebra of FQSym gen-
+erated by the Sn with Sym(Bq ) for a noncommutative alphabet Bq . That is, we have a
+one-parameter family of identifications of the S I with elements of the group algebra.
+
+Example 3.24 The characteristic polynomial of T3 (q) is
+
+            (x − 2)2 (x − 4 − 4q − 2q 2 )2 (x − 8 − 6q − 6q 2 )(x − 4 + 2q − 2q 2 ) .
+
+    It makes sense to consider the quasi-symmetric generating functions of the elements Tn ,
+which amounts to take the commutative images of the corresponding elements of FQSym
+(here it does not matter whether one interprets σ as Fσ or Gσ since Tn is self-adjoint. One
+finds that
+                        X n                    1 X
+                                                      n 
+                                                            t
+                                                                m
+                                            n
+                 Tn =             hi hj = [t ]                     hm hn−m .            (83)
+                       i+j=n
+                              i                1 − t m=0
+                                                          1 − t
+
+The first values are, on the Schur basis
+
+                   2s1 , 4s2 + 2s11 , 8s3 + 6s21 , 16s4 + 14s31 + 6s22 . . .
+
+The elementary symmetric functions of the -algebra generated by the Sn = G(12···n) also
+seem to be interesting. It would be interesting to investigate the structure of FQSym as a
+  -module over this commutative subalgebra, and also the q-analogue of this situation.
+    This suggests the possibility of using the machinery of noncommutative symmetric func-
+tions to invert Tn (q). The problem is to interpret the internal product of Sym(Bq ) in terms
+of the structure of FQSym, and more precisely to connect it to the ordinary composi-
+tion of permutations. That is, if one defines ∗q on Sym(Bq ) by the standard formulas
+giving S I ∗ S J , for example, does there exist an automorphism φq of C(q)hAi such that
+F ∗ G = φ−1 q (φq (F ) ◦ φq (G))? (here ◦ is the composition of permutations).
+
+
+
+3.11 Identities
+A few identities between series of free quasi-symmetric functions (mainly conjectures) can
+be found in [30]. For example, the inverses of the series
+                                          X
+                                 H1 =         (−1)ℓ(I) Fω(I)
+                                             I
+                                           X
+                                  H2 =           (−1)n Fω(2n )
+                                           n≥0
+                                           X
+                                  H3 =           (−1)ℓ(I) Fω(2I)
+                                             I
+
+
+
+                                                 26
+are conjectured to be as follows. For a permutation σ of shape I, let σ̂ = σα(I). Then,
+                                                X
+                                      H1−1 =        Gα̂
+                                                          α
+                                                          X
+                                           H2−1     =         Gβ̂
+                                                          β
+                                                          X
+                                           H3−1 =             Gγ̂
+                                                          γ
+
+where α runs over all permutations, β ∈ S2p runs over permutations of shape 22p , and
+γ ∈ S2p runs over permutations with descent set contained in {2, 4, . . . , 2p − 2}.
+
+
+4 The 0-Hecke algebra revisited
+4.1 Hn (0) as a Frobenius algebra
+Recall that a bilinear form ( , ) on a K-algebra A is said to be associative if (ab, c) = (a, bc)
+for all a, b, c ∈ A, and that A is called a Frobenius algebra whenever it has a nondegenerate
+associative bilinear form. Such a form induces an isomorphism of left A-modules between
+A and the dual A∗ of the right regular representation. Frobenius algebras are in particular
+self-injective, so that finitely generated projective and injective modules coincide (see [4]).
+    For a basis (Yσ ) of Hn (0), we denote by (Yσ∗ ) the dual basis. We set χ = Tω∗ , where
+ω = (n n − 1 . . . 1) is the longest permutation of Sn .
+
+Proposition 4.1     (i) The associative bilinear form defined by
+
+                                                  (f, g) = χ(f g)                           (84)
+
+      is non-degenerate on Hn (0). Therefore, Hn (0) is a Frobenius algebra.
+
+ (ii) (ησ , ητ −1 ω ) = δ(σ ≥ τ ), where ≥ is the Bruhat order on Sn , and for a statement P ,
+      δ(P ) is 1 when P is true and 0 otherwise.
+                                    −1 )
+ (iii) The elements ζσ = (−1)ℓ(ωσ          ξωσ−1 satisfy
+
+                                               (ζσ , ητ ) = δσ,τ .                          (85)
+
+Proof – The bilinear form defined in (i) is clearly associative. That it is non-degenerate
+follows from (ii), which implies that the matrix (ησ , ητ ) is, up to a permutation of columns,
+the incidence matrix of the Bruhat order, which is obviously invertible. The proof of (ii) is a
+simple induction on ℓ(σ). Finally, (iii) follows from (ii) and [17], Lemme 1.13, which says
+that
+                               X                     X
+                         ξα =      Tβ and ηα =            (−1)ℓ(β) ξβ .                    (86)
+                                β≤α                           β≤α
+
+
+
+
+                                                     27
+Remark 4.2 As recently shown by L. Abrams [1], a Frobenius algebra is endowed with a
+comultiplication δ : A → A ⊗ A which is a morphism of A-bimodules, that is, δ(axb) =
+aδ(x)b. It can be defined by the formula
+
+                                 δ = (λ−1 ⊗ λ−1 ) ◦ (µ ◦ T )∗ ◦ λ                             (87)
+
+where λ : A → A∗ is an isomorphism of left A-modules, µ : a⊗b 7→ ab is the multiplication
+map, and T : a ⊗ b 7→ b ⊗ a is the exchange operator. Since δ is a bimodule map, it is
+completely specified by the element δ(1A ), which we will now calculate explicitly for Hn (0).
+Let λ be defined by λ(x)(y) = (y, x). Then,
+                                                X
+                                     λ(ησ ) =        ητ∗
+                                                      ωτ −1 ≤σ
+
+so that λ−1 (ησ∗ ) = ζσ . If we define the permutation {α, β} by the rule ηα ηβ = η{α,β} , then,
+                                  X
+                       δ(1) =           ζβ ⊗ ζα
+                               {α,β}=ω
+                                                                        
+                               X         X
+                           =                     (−1)ℓ(ωβ
+                                                             −1 )
+                                                                    ξωβ −1  ⊗ ζα
+                                α       {α,β}=ω
+                                                           !
+                               X X                                       X
+                           =               (−1)ℓ(γ) ξγ         ⊗ ζα =          ηα ⊗ ζα .
+                                α    γ≤α                                   α
+
+Therefore, the canonical comultiplication of Hn (0) is given by
+                                            X
+                                    δ(1) =       ησ ⊗ ζσ                                      (88)
+                                                    σ∈Sn
+
+and δ(x) = xδ(1) = δ(1)x.
+
+4.2 FQSym as a Grothendieck ring
+Let (gσ ) be the basis of Hn (0) defined by
+
+                                           gσ = Tσα(I)−1 ǫI                                   (89)
+
+where I = C(σ) is the descent composition of σ and ǫI the generator of the principal inde-
+composable projective module PI . Then, {gσ |σ ∈ [α(I), ω(I)]} is a basis of PI (the interval
+is taken with respect to the weak order).
+
+Definition 4.3 For any permutation σ ∈ Sn , we denote by Nσ the submodule of PI (where
+I = C(σ)) generated by gσ .
+    All the Nσ are indecomposable Hn (0)-modules, since any submodule of a PI must con-
+tain its one-dimensional socle, and therefore cannot be a direct summand. The simple Hn (0)
+modules are the Nω(I) , and PI = Nα(I) .
+
+                                                     28
+    Of course, the Nσ do not exhaust all submodules of the PI , but, as we will see, they
+generate an interesting subcategory Nn of Hn (0) − mod. In particular, all the specializations
+q = 0 of the Specht modules Vλ (q) of Hn (q), as well as their skew versions Vλ/µ (q), with
+λ/µ connected, are of the form Nσ , where σ is the row reading of the hyperstandard tableau
+of shape λ (or λ/µ) i.e., the tableau whose columns are filled with consecutive integers. As a
+consequence, all the Vλ/µ (0), with λ/µ connected, are indecomposable.
+    Define a characteristic map with values in FQSym by
+                                                   X
+                                 ch(Nσ ) = Nσ =           Gσ .                            (90)
+                                                      τ ∈[σ,ω(I)]
+
+
+This definition is compatible with the former one for projective modules, since ch(PI ) =
+RI . More generally, the characteristic of a Specht module is a free symmetric function:
+ch(Vλ (0)) = St , where t is the tableau congruent to the contretableau of shape ω(λ) whose
+rows consist of consecutive integers (e.g., 456 23 1 for λ = (321)).
+
+Proposition 4.4 The characteristic map is compatible with induction product, that is, we
+have an exact sequence
+
+                                            ˆ τ → Nα → 0
+                                0 → Nβ → Nσ ⊗N                                                  (91)
+
+where α = σ•τ , and if as words σ −1 = ukv, τ −1 [k] = u′ (k+1)v ′ then β −1 = uu′(k+1)kvv ′,
+and also
+
+                                    ˆ τ ) = Nσ Nτ = Nα + Nβ .
+                              ch(Nσ ⊗N                                                          (92)
+
+In the case of skew Specht modules indexed by connected skew diagrams D, D ′ , the formula
+reads
+
+                                            ˆ D ′ → V D1 → 0
+                               0 → VD2 → VD ⊗V                                                  (93)
+
+where D1 and D2 are the two ways of glueing the first box of D ′ to the last box of D.
+Proof – Remark first that if C(σ) = I and C(τ ) = J, M = Nσ ⊗N           ˆ τ is a submodule of
+    ˆ J = PI⊲J ⊕ PI·J . Also, M is a combinatorial module. It is generated by the element
+PI ⊗P
+gσ ⊗ gτ , which can be represented by the skew ribbon r0 obtained by making the upper left
+corner of the first cell of the ribbon of τ [k] coincide with the bottom right corner of the last
+cell of the ribbon of σ. The combinatorial basis of M is formed by those skew ribbon of
+the same shape as r0 which can be obtained from r0 by application of a chain of operators
+ηi = −Ti . Their action is given by the same formulas as for the case of connected ribbons
+representing the bases of the projective indecomposable modules: if i is a recoil of r, then
+ηi (r) = r. If i + 1 is in the same row as i, then ηi (r) = 0, and otherwise, ηi (r) = r ′ , the skew
+ribbon obtained from r by exchanging i and i + 1.
+     Now, the skew ribbons generated from r0 can be converted into connected ribbons of
+shape IJ or I ⊲ J, according to whether the first entry of the right connected component is
+greater or smaller than the last entry of the left component. The generator r0 corresponds
+to the shape I ⊲ J, filled with the permutation α. According to the above rules, the action
+
+                                                 29
+of Hn (0) will generate all permutations of this shape which are greater than α for the weak
+order, plus some other ones of shape IJ.
+     All the permutations of shape IJ are greater than those of shape I ⊲ J, and span therefore
+a submodule, which is easily seen to be generated by β. Indeed, define β as the smallest (for
+the weak order) permutation of shape IJ which is greater than α. Set β = st as a word, with
+|s| = k. Since β > α, we have Std(s) = σ and Std(t) = τ . This means that the letters
+1, . . . , k occur in the same order in σ −1 and in β −1 , and also, k + 1, . . . , k + l occur in the
+same order in τ −1 and β −1 . Hence, β −1 ∈ σ −1 τ −1 [k]. Also, k must be a descent of β.
+Hence, in β −1 , the letter k + 1 appears on the left of k. The smallest permutation with these
+properties is β −1 = uu′(k + 1)kvv ′ , as claimed.
+     Hence, Nβ is a submodule (even a subgraph) of M, and the quotient is isomorphic to
+Nα . Now, the permutations obtained by applying the ηi to r0 can also be described as those
+γ which, as words, satisfy γ = uv with Std(u) ∈ [σ, ω(I)] and Std(v) ∈ [τ, ω(J)]. These are
+exactly the standardizations of the words occurring in the product Nσ Nτ .
+
+    In particular, we obtain a description of the induction products of simple modules, which
+is much more precise than the one given by the product of quasi-symmetric functions:
+
+                                                          ˆ · · · ⊗S
+Corollary 4.5 Any induction product of simple modules SI1 ⊗       ˆ Ir has a filtration by
+modules Nσ , which can be explicitely computed.
+    By using a standard result on self-injective algebras, we can now define another family
+of indecomposable modules. Indeed, for any self-injective Artin algebra A, and any exact
+sequence
+
+                                    0 → N → P → M → 0,                                           (94)
+
+of left A-modules, with P projective, N is indecomposable non injective, and N → P an
+injective hull, iff M is indecomposable non projective, and P → M a projective cover (cf.
+[4]). It is customary to set N = ΩM and M = Ω−1 N. Ω is called the syzygy functor (as
+defined here it is only a map on the set of modules, but it becomes a functor in the stable
+category; here it is well defined as a map because of the unicity of the minimal projective
+resolution).
+    Since the inclusion Nσ → PI is clearly an injective hull, we have:
+
+Lemma 4.6 For σ ∈]α(I), ω(I)], Mσ = PI /Nσ is indecomposable.
+    Starting with M simple, next taking a projective cover of N, and iterating the process,
+one can construct a sequence of indecomposable modules Ωn M. In this way, one can see
+that for n > 3, Hn (0) is not representation finite: the sequences Ωn SI are neither finite nor
+periodic for I 6= (n), (1n ), and dimC Ωn SI → ∞.
+
+4.3 Homological properties of Hn (0) for small n
+Being a finite dimensional elementary C-algebra, Hn (0) can be presented in the form CQ/I,
+where Q is a quiver, CQ its path algebra, and I an ideal contained in J 2 where J is the ideal
+
+
+                                                 30
+generated by all the arrows of Q [2]. The vertices of Q are the simple modules SI , and the
+number eIJ of arrows SI → SJ is equal to dim Ext1 (SI , SJ ) = [rad PI / rad2 PI : SJ ].
+                       (1)        (k)
+   Therefore, eIJ = cIJ , where cIJ = [radk PI / radk+1 PI : SJ ] are the coefficients of the
+q-Cartan invariants
+                                                X (k)
+                                      cIJ (q) =  cIJ q k                                 (95)
+                                                k≥0
+
+associated to the radical series. Let Cn (q) = (cIJ (q))I,J|=n . For n ≤ 4, these matrices are as
+follows.
+
+                                        3 21 12 1111
+                                     3 1 0 0      0
+                                    21 0 1 q      0
+                                    12 0 q 1      0
+                                    111 0 0 0     1
+
+
+
+                         4 31 22    211 13 121 112 1111
+                      4  1 0   0     0   0  0    0   0
+                                          2
+                     31 0 1    q     0 q    0    0   0
+                                  2
+                     22 0 q 1 + q    0   q  q    0   0
+                    211 0 0    0     1   0  q    q2  0
+                            2
+                     13 0 q    q     0   1  0    0   0
+                                               2
+                    121 0 0    q     q   0 1+q   q   0
+                                       2
+                    112 0 0    0     q   0  q    1   0
+                    1111 0 0   0     0   0  0    0   1
+
+The corresponding quivers are given on Figures 2 and 3.
+
+                                                                    2
+               1                                          1
+                                                                    1
+
+
+                       2
+         ∅             1                                                      3
+                                                                    3
+                                                    ∅     2   ___
+                                                                    1
+                                                                              2
+                                                                              1
+               2
+
+
+                                                                    3
+                                                          3
+                                                                    2
+
+
+
+                           Figure 2: The quivers of H3 (0) and H4 (0).
+
+The vertices of the quivers are labelled by descent sets, depicted as column shaped tableaux,
+instead of the corresponding compositions. This is to emphasize the curious fact that the
+
+                                               31
+             5 41     32     311  23        221       212     2111 14     131        122       1211    113 1121    1112 11111
+       5     1 0       0      0    0         0         0       0    0      0          0          0      0     0     0     0
+      41     0 1       q      0   q2         0         0       0   q3      0          0          0      0     0     0     0
+      32     0 q    1 + q2    0 q4 + q       q         0       0   q2      q2         q3         0      0     0     0     0
+      311    0 0       0      1    0         q         q2      0    0      q2         q3         0      q 4
+                                                                                                              0     0     0
+      23     0 q2    4
+                    q +q      0 1 + q2       q3        0       0    q      q2         q          0      0     0     0     0
+      221    0 0       q      q   q3     2 q2 + 1    q + q3    0    0    q + q3   q4 + 2 q2      q      q3    q3    0     0
+      212    0 0       0      q2   0      q + q3     1 + q4    0    0      q2      q + q3        q2     q2    q2    0     0
+     2111    0 0       0      0    0         0         0       1    0      0          0          q      0     q2    q 3
+                                                                                                                          0
+             0 q3      q2
+32
+
+
+
+
+      14                      0    q         0         0       0    1      0          0          0      0     0     0     0
+      131    0 0       q2     q 2
+                                  q2      q + q3       q2      0    0    1 + q4    q + q3        0      q 2
+                                                                                                              0     0     0
+      122    0 0       q3     q3   q     q4 + 2 q2   q + q3    0    0    q + q3   2 q2 + 1       q3     q     q     0     0
+     1211    0 0       0      0    0         q         q2       q   0      0          q3      1 + q2        4
+                                                                                                        0 q +q      q 2
+                                                                                                                          0
+      113    0 0       0      q4   0         q3        q2      0    0      q2         q          0      1     0     0     0
+     1121    0 0       0      0    0         q3        q2      q 2
+                                                                    0      0          q        4
+                                                                                              q +q      0 1 + q2     q    0
+                                                                 3
+     1112    0 0       0      0    0         0         0       q    0      0          0          q2     0     q     1     0
+     11111   0 0       0      0    0         0         0       0    0      0          0          0      0     0     0     1
+
+                                              Table 1: The q-Cartan matrix of H5 (0)
+                                                                         3
+                                                 2
+                   1                                                     2
+                                                 1
+                                                                         1
+
+
+
+                                                                         4
+                       _ _ _ _ _ _ _ _ _         3   _ _ _ _ _ _ _ _ _
+                   2                                                     2
+                                                 1
+                                                     88                  1
+                                                      88
+                                                      88
+                                                         88
+                                                          88
+                                                                            4
+                               4                                  3          3
+         ∅                     1                                  2          2
+                                    88
+                                      88                                   1
+                                        88                
+                                          88             
+                                            88        
+                                                     
+                                                                         4
+                       _ _ _ _ _ _ _ _ _         4   _ _ _ _ _ _ _ _ _
+                   3                                                     3
+                                                 2
+                                                                         1
+
+
+
+                                                                         4
+                                                 4
+                   4                                                     3
+                                                 3
+                                                                         2
+
+
+
+                                   Figure 3: The quiver of H5 (0).
+
+subgraph on tableaux of a given height can be interpreted as the crystal graph of a funda-
+mental representation of gl n , or as the graph of the Bruhat order on the Schubert cells of a
+Grassmannian.
+    For n ≥ 3, Hn (0) has always three blocks, a large non trivial one, corresponding to the
+central connected component of the quiver, and two one-dimensional blocks, corresponding
+to the two simple projective modules Sn and S1n . We denote by Γn the quiver of the non
+trivial block.
+    For n = 2, H2 (0) = CS2 is semi-simple. For n = 3, Γ3 is of type A2 . From the well-
+known representation theory of such quivers, we see that H3 (0) has only 6 indecomposable
+modules: the 4 simple modules SI , I |= 4, and the two non-simple indecomposable projective
+modules P21 and P12 .
+    For n = 4, Γ4 is of type D̃5 . This allows us to conclude that H4 (0) is not of finite
+representation type. Indeed, choosing an orientation of D̃5 such that the corresponding path
+algebra is a quotient of H4 (0), for example
+
+
+
+
+                                                       33
+(no path of length > 1), and according to a result of Kac [13], there is at least one inde-
+composable representation of dimension α for each positive root α, and there is an infinite
+number of them.
+    For n ≥ 5, then Γn is considerably more complicated, and does not belong to any familiar
+class of quivers. Anyway, since H4 (0) is a quotient of Hn (0) for n > 4, all these algebras are
+of infinite representation type.
+    The quiver Γn can nevertheless be described for all n. Indeed, since the simple modules
+are one-dimensional, non trivial extensions
+
+                                  0 → SJ → M → SI → 0
+
+are in one-to-one correspondence with indecomposable two-dimensional modules M such
+that soc M = SJ and M/ rad M = SI .
+    Let M be such a module, and denote by ti the matrix of Ti in some basis {u, v} of
+M. Then, M is decomposable if and only if all the ti commute. If it is not the case, let
+i be the smallest integer such that ti does not commute with ti+1 . The restriction of M to
+the subalgebra H3 (0) generated by Ti and Ti+1 is indecomposable, and must therefore be
+isomorphic to P21 or to P12 . In both cases, it is possible to choose the basis such that the
+matrix of Ti be
+                                                   
+                                              −1 0
+                                        ti =                                             (96)
+                                               0 0
+
+and ti+1 is either                                      
+                                     0 0              0 1
+                                                or
+                                     1 −1             0 −1
+Next, ti+2 commutes with ti and satisfies the braid relation with ti+1 . This implies that it is
+either scalar (with eigenvalue 0 or −1) or equal to ti . For j > 2, tj commutes with ti and
+ti+1 , so it must be a scalar matrix, again with eigenvalue 0 or −1. Also, the matrices tk for
+k < i commute with ti+1 and have to be scalar.
+    From these considerations, one obtains a complete list of indecomposable two dimen-
+sional modules, and the following description of Γn
+
+
+                                                34
+Theorem 4.7 There is an arrow A → B between two subsets A, B of {1, . . . , n − 1} if and
+only if one of the two subsets is obtained from the other
+  (1) by replacing an element i either by i + 1 or i − 1,
+
+  (2) by deleting i and inserting i − 1 and i + 1 if none of them were already present,
+
+  (3) by deleting a pair i − 1, i + 1 and inserting i, if it was not already there.
+  From this, it is easy to see that the total number of 2-dimensional indecomposable Hn (0)
+modules is (3n − 7) · 2n−3 for n ≥ 3.
+
+4.4 Syzygies
+A way to generate infinite families of non isomorphic indecomposable modules is to calculate
+the syzygies Ωk SI and Ω−k SI of the simple modules SI . The dimensions and composition
+factors of these modules can be read off from the q-Euler characteristics χq (SI , SJ ), where
+
+                                           X
+                           χq (M, N) =           q k dim ExtkHn (0) (M, N)                 (97)
+                                           k≥0
+
+   Indeed, if
+
+                       0 ← SI ← P 0 ← P 1 ← P 2 ← · · · ← P k ← · · ·                      (98)
+
+is a minimal projective resolution of SI , and if we write
+                                              M ⊕mk
+                                      Pk ≃         PJ IJ                                   (99)
+
+then
+                                   X
+                                         mkIJ q k = χq (SI , SJ ) .                       (100)
+                                   k≥0
+
+Also, since Ωk SI = ker(P k → P k−1), we have
+
+                            ch(Ωk SI ) = ch(P k−1) − ch(Ωk−1 SI ) .                       (101)
+
+   Moreover, for n ≤ 4, we have the more precise information
+
+                        chq (Ωk SI ) = q −1 (chq (P k−1) − chq (Ωk−1 SI ))                (102)
+
+where Ω0 SI = SI and P 0 = PI . This formula is equivalent to the following property. Let
+
+                                A(q) = (aIJ (q))I,J = C(q)−1 .                            (103)
+
+Proposition 4.8 For n ≤ 4, the Poincaré series of Ext∗Hn (0) (SI , SJ ) is given by
+
+                                    χq (SI , SJ ) = aIJ (−q) .                            (104)
+
+                                                  35
+ Proof – For n = 2, this is trivial, and for n = 3 the direct calculation of both sides is
+ straightforward. So let us suppose n = 4. As we have seen, H4 (0) is a self injective algebra
+ of infinite representation type, with radical cube 0, but radical square nonzero. Hence, we can
+ apply Theorem 1.5 of [22], and conclude that H4 (0) is a Koszul algebra. Also, we know that
+ the ideal I such that H4 (0) = CQ/I is graded (it is generated by a set of words of lengths 2
+ or 3). Then, Theorem 5.6 of [11] implies the required equality.
+
+ Example 4.9 For n = 4, the nontrivial part of the q-Cartan matrix, corresponding to the
+ compositions (31), (22), (211), (13), (121), (112) (in this order) is
+                                                                      
+                                    1      q     0 q2         0      0
+                                   q 1 + q2 0 q              q      0
+                                                                      
+                                  0       0     1 0          q     q2
+                                  
+                         C(q) =  2                                    
+                                    q      q     0    1       0      0 
+                                                                      
+                                  0       q     q 0 1+q q     2
+
+                                    0      0     q2 0         q      1
+
+ and its inverse is
+                                                                                                                 
+                        1           −q(1 + q 4 )        −q 3            q6        q 2 (1 + q 2 )        −q 3
+                 −q(1 + q 4 )   (1 + q )(1 + q ) q (1 + q 2 )
+                                         2         4  2
+                                                                    −q(1 + q 4 ) −q(1 + q 2 )2     q 2 (1 + q 2 ) 
+                                                                                                                 
+        1         −q 3             q 2 (1 + q 2 )       1             −q  3
+                                                                                  −q(1 + q ) 4
+                                                                                                         q6       
+                                                                                                                 
+(1 − q )(1 − q ) 
+      2       6
+                  2 q 2
+                         6
+                                    −q(1 + q 4 )        −q 3             1          2
+                                                                                  q (1 + q ) 2
+                                                                                                        −q  3     
+                                                                                                                  
+                  q (1 + q )      −q(1 + q 2 )2     −q(1 + q 4 )    2       2         2         4
+                                                                    q (1 + q ) (1 + q )(1 + q ) −q(1 + q )    4 
+
+                      −q 3            2
+                                    q (1 + q ) 2
+                                                        q6             −q 3       −q(1 + q 4 )            1
+
+  By taking the Taylor expansions in the first row, one can read the minimal projective reso-
+ lution of S31 . The complex is naturally encoded by the noncommutative symmetric function
+ Pq (S31 ):
+
+   (1 − q 2 )−1 (1 − q 6 )−1 (R31 + q(1 + q 4 )R22 + q 3 R211 + q 6 R13 + q 2 (1 + q 2 )R121 + q 3 R112 )
+
+    = R31 + qR22 + q 2 (R31 + R121 ) + q 3 (R22 + R211 + R112 ) + q 4 (R31 + 2R121 ) + O(q 5 )
+ so that the beginning of the resolution is
+
+     0 ← S31 ← P31 ← P22 ← P31 ⊕ P121 ← P22 ⊕ P211 ⊕ P112 ← P31 ⊕ 2P121 ← · · ·
+
+ and the q-characteristics of the successive syzygy modules are chq (ΩS31 ) = F22 + qF13 ,
+ chq (Ω2 S31 ) = F31 + F121 + qF22 , chq (Ω3 S31 ) = F22 + F211 + F112 + q(F13 + F121 ),
+ chq (Ω4 S31 ) = F31 + 2F121 + q(F22 + F211 + F112 ), and so on. The dimensions of these
+ modules are given by the generating function
+         X                        (1 + q)(1 + q 2 )
+               q k dim Ωk S31 =                     = 1 + 2q + 3q 2 + 5q 3 + 6q 4 + 7q 5 + · · ·
+                                  (1 − q)(1 − q 3 )
+         k≥0
+
+ Example 4.10 The minimal projective resolution of the Specht module V22 (0) is encoded by
+ the noncommutative symmetric function
+
+ Pq (V22 (0)) = (1 − q 6 )−1 (R121 + qR112 + qR211 + q 2 R121 + q 3 R22 + q 4 R13 + q 4 R31 + q 5 R22 )
+
+                                                       36
+which has period 6, and whose commutative image tends to s22 for q → −1. The Poincaré
+series of the Ext (Yoneda) algebra of V22 (0) is
+                                                         1 + q5
+                                     χq (V22 , V22 ) =          .
+                                                         1 − q6
+
+5 Matrix quasi-symmetric functions
+5.1 Definition
+To define our next generalization, we start from a totally ordered set of commutative variables
+X = {x1 < · · · < xn } and consider the ideal C[X]+ of polynomials without constant term.
+We denote by C{X} = T (C[X]+ ) its tensor algebra. The product of this algebra will be
+denoted by µ.
+    In the sequel, we will consider tensor products of elements of this algebra. To avoid confu-
+sion, we denote by “·” the tensor product of the tensor algebra and call it the dot product. We
+reserve the notation ⊗ for the external tensor product. The reader should keep in mind that, in
+an expression of the form m = m1 · m2 · · · mk , none of the mi are constant monomials. Such
+a product is said to be in normal form. Otherwise we rather write m = µ(m1 , m2 , · · · , mk ).
+    A natural basis of C{X} is formed by dot products of monomials (called multiwords in
+the sequel), which can be represented by nonnegative integer matrices M = (mij ), where
+mij is the exponent of the variable xi in the jth factor of the tensor product. Since constant
+monomials are not allowed, such matrices have no zero column. We say that they are hori-
+zontally packed. A multiword m can be conveniently encoded in the following way. Let A
+be the support of m, that is, the set of those variables xi such that the ith row of M is non
+zero, and let P be the matrix obtained form M by removing the null rows. We set m = AP .
+A matrix such as P , without zero rows or columns, is said to be packed.
+                                                                     a"1 1 2#
+                                                                          b   030
+   For example the multiword m = a · ab3 e5 · a2 d is encoded by c            000   . Its support is the
+                                                                          d   001
+                                                          1 1 2         e   050
+                                                              030
+set {a, b, d, e}, and the associated packed matrix is         001   .
+                                                              050
+
+   Let MQSym(X) be the linear subspace of C{X} spanned by the elements
+                                         X
+                              MSM =          AM                                                   (105)
+                                                   A∈Pk (X)
+
+where Pk (X) is the set of k-element subsets of X, and M runs over packed matrices of height
+h(m) < n.
+
+   For example, on the alphabet {a < b < c < d}
+                              a1 1 2   a1 1 2 a 1 1 2 a0 0 0
+                              b  0 3 0   b  0 3 0
+                MS" 1 1 2 # = c 0 0 1 + c 0 0 0 + c 0 3 0 + cb 10 13 20
+                                                  b  0 0 0
+                        030      d   000       d    001        d    001   d   001
+                        001
+
+
+
+
+                                                   37
+Proposition 5.1 MQSym is a subalgebra of C{X}. Actually,
+                                          X
+                          MSP MSQ =            MSR
+                                              R∈   (P,Q)
+
+
+where the augmented shuffle of P and Q, (P, Q) is defined as follows: let r be an integer
+between max(p, q) and p+q, where p = h(P ) and q = h(Q). Insert null rows in the matrices
+P and Q so as to form matrices P̃ and Q̃ of height r. Let R be the matrix (P̃ , Q̃). The set
+  (P, Q) is formed by all the matrices without null rows obtained in this way.
+For example :
+          
+      MS 21 10 MS[ 3 1 ] =
+               h2 1 0 0i                 h2 1 0 0i                   h0 0 3 1i
+           MS 1 0 0 0 + MS 21 10 03 01 + MS 0 0 3 1 + MS 21 10 30 10 + MS 2 1 0 0
+                 0031                             1000                         1000
+
+
+   Let us endow MQSym with a Hopf algebra structure. Let Y = {y1 < · · · < yn } be a
+second totally ordered set of variables, of the same cardinality as X. We identify the tensor
+product MQSym(X) ⊗ MQSym(X) with MQSym(X ⊕ Y ), where X ⊕ Y denotes the
+ordered sum of X and Y . The natural embedding
+
+   ∆ : MQSym(X) −→ MQSym(X ⊕ Y ) ≃ MQSym(X) ⊗ MQSym(X)                                 (106)
+
+defined by ∆(MSM (X)) = MSM (X ⊕ Y ) can be interpreted as a comultiplication.
+  For example
+        1 0 3          1 0 3                   h0 2 1i
+          021
+                                                                             
+ ∆ MS 0 0 3        = 1 ⊗ MS 00 20 13 + MS[ 1 3 ] ⊗ MS 0 0 3 + MS 10 02 31 ⊗ MS 01 32
+                                                       102
+          102
+                          h 1 10 03 i2              1 0 3
+                     + MS 0 2 1 ⊗ MS[ 1 2 ] + MS 00 20 13 ⊗ 1
+                              003
+                                                           102
+
+    From now on, unless otherwise stated, we suppose that X is infinite.
+    Let µ : f ⊗ g 7→ f g be the multiplication of MQSym (induced by the multiplica-
+tion of the tensor algebra), and let e be the restriction to MQSym
+                                                             P       of the augmentation of
+         +
+T (C[X] ). Introduce a grading by setting deg(MSM ) =          mij and denote by MQSymd
+the homogeneous component of degree d.
+
+Proposition 5.2 (MQSym, µ, 1, ∆, e) is a self dual graded bialgebra, the duality pairing
+being given by hMSP , MSQ i = δP,t Q .
+    The Hilbert series of MQSym can be expressed directly or in terms of scalar products
+of ribbon Schur functions. One has
+                          X d + lh − 1  1 l+h+2       X
+    dim(MQSymd ) =                                   =           22d−ℓ(I)−ℓ(J) hrI , rJ i
+                        l>0, h>0
+                                   lh − 1  2
+                                                             |I|=|J|=d
+                                                                                       (107)
+
+                                             38
+which yields
+ P                       d
+    d≥0 dim(MQSymd ) t
+        = 1 + t + 5t2 + 33t3 + 281t4 + 2961t5 + 37277t6 + 546193t7 + 9132865t8 + · · ·
+
+     To a packed matrix P , we can associate two compositions I = Row(P ) and J = Col(P )
+formed by the row-sums and column-sums of P . The Hilbert series in an easy consequence
+of the classical fact that packed matrices of degree d are in bijection with double cosets of
+SJ \Sd /SI where S(i1 ,i2 ,...,ik ) is the Young subgroup Si1 × Si2 × · · · × Sik . It is well known
+(cf. [10]) that their number is 22d−ℓ(I)−ℓ(J) hrI , rJ i.
+
+    Let Ev be the linear map defined by
+
+                           Ev : MQSym −→ QSym
+                                                                                               (108)
+                                 MSP  7−→ Ev(MSP ) = MRow(P )
+
+Proposition 5.3 Ev is an epimorphism of bialgebras. Dually, the transposed map
+                       t
+                           Ev : Sym → MQSym P
+                                                                                               (109)
+                                    7 → t Ev(S I ) = Col(P )=I MSP
+                                MSP −
+
+is a monomorphism of bialgebras.
+   Therefore, MQSym admits QSym as a quotient and Sym as a subalgebra. The basis
+MSP can be regarded as a simultaneous generalization of the dual bases MI and S I . More-
+over, ChXi is naturally a subalgebra of C{X}, words being identified with multiwords with
+exponent matrix having only one 1 in each column. It is clear that this embedding maps
+FQSym to a subspace of MQSym.
+
+5.2 Algebraic structure
+We now elucidate the structure of MQSym as an algebra. To describe a generating family,
+we need the following definitions. Let P be a packed matrix of height h. To a composition
+K = (k1 , . . . , kp ) of h, we associate the matrix P iK defined as follows. Let R1 , R2 , . . . , Rh
+be the rows of P . The first row of P iK is the sum of the first k1 rows of P , the second row is
+the sum of the next k2 rows of P , and so on. We end therefore with a matrix of height p. For
+example,
+                                    " 1 2 0 2 #+
+                                      0121                          
+                                      1200       (3, 2) = 21 56 22 35 .
+                                     0315
+                                     1310
+
+Generalizing the idea of [21], we set
+                                              X 1
+                                     φS P =        MSP K                                       (110)
+                                                K!
+                                              |K|=h
+
+
+where K! = k1 !k2 ! · · · kp !. The family {φS P }, where P runs over packed matrices, is a
+homogeneous basis of MQSym.
+
+                                                 39
+   Let us say that a packed matrix A is connected if it cannot be written in block diagonal
+form                                             
+                                            B 0
+                                     A=
+                                            0 C
+where B and C are not necessarily square matrices.
+
+Theorem 5.4 MQSym is freely generated by the family {φS A }, where A runs over the set
+of connected packed matrices.
+
+5.3 Convolution
+The goal of this subsection is to find an interpretation of MQSym in terms of invariant
+theory. The first part of the construction applies to any Hopf algebra.
+
+Hopf Algebra background
+First, let (H, 1, µ, δ, ǫ, α) be a graded Hopf algebra. One can define a bialgebra structure
+on the augmentation ideal T (H+ ). The coproduct is c is defined as follows.             P ′     Let m =
+                                                              +
+m1 · m2 · · · mp be a normal form dot product (mi ∈ H ). Let δ(mi ) =                       mi ⊗ m′′i . Then,
+one sets
+                             X                                                          
+                  c(m) =         µ m′1 , m′2 , · · · , m′p ⊗ µ m′′1 , m′′2 , · · · , m′′p .             (111)
+
+For example, with H = C[x, y], one has
+
+       c(x2 · y) = x2 · y ⊗ 1 + 2x · y ⊗ x + y ⊗ x2 + x2 ⊗ y + 2x ⊗ x · y + 1 ⊗ x2 · y .
+
+If δ is cocommutative, then c is obviously so. The co-unit is the coordinate of the empty
+tensor
+
+             e(1) = 1         and       e(m1 · m2 · · · mp ) = 0 if p > 0 and mi ∈ H+ .               (112)
+
+If H is graded, one defines a gradation on T (H+ ) by
+
+                 deg(m1 · m2 · · · mp ) = deg(m1 ) + deg(m2 ) + · · · + deg(mp ) ,                    (113)
+
+Note that this gradation differs from the standard one on tensors, which we will call length
+
+                                        ℓ(m1 · m2 · · · mp ) = p .                                    (114)
+
+
+
+    Now, f and g being two endomorphisms of H, the convolution of f and g is defined by
+f ∗g = µ◦(f ⊗g)◦δ. In the sequel, all the endomorphisms will be homogeneous. The convo-
+lution of an endomorphism of degree p with an endomorphism of degree q is of degree p + q.
+One denotes by Convol(H) the convolution algebra of the homogeneous endomorphisms of
+H and by Endn (H) the vector space of homogeneous endomorphisms of degree n.
+
+                                                     40
+Operator associated with a packed matrix
+To each packed matrix A of total sum n we associate a canonical endomorphism fA of the nth
+homogeneous component of T (H+ ). First of all, let K = (k1 , . . . , kq ) ∈ Nq . Let us define
+
+                             δ (K) : H −→ H⊗q
+                                     m 7−→ (πk1 ⊗ · · · ⊗ πkq ) ◦ δ q (m)                         (115)
+
+where πd is the projector on the homogeneous component of degree d of H. Thus δ (K) takes
+an element of degree |K| and sends it to an element of H⊗q of degree (k1 , . . . , kq ), killing all
+components of other degrees.
+    Let A = (ai,j ) be a packed p×q matrix of total sum n. The row sum of A is a composition
+r = (r1 , . . . , rp ) and the column sum is c = (c1 , . . . , cq ). Let us denote by R1 , . . . , Rp the
+rows of A. Finally suppose that m = m1 · m2 · · · mr is an element of T (H+ ). Then we define
+fA by
+                                           (
+                                            µpq (δ L1 (m1 ), · · · , δ Lp (mp )) if r = p,
+                  fA (m1 · m2 · · · mr ) =                                                          (116)
+                                            0                                    otherwise,
+
+where µpq = (µp )⊗q is the product of the p tensor δ Li (mi ) of length q. Thus we get an
+element of (H+ )⊗q of degree (c1 , . . . , cq ). Remark that fA (m) is null unless m is of degree
+l = (l1 , . . . , lp ).
+                           
+Example 5.5 let A = 20 02 13 . The associated morphism fA kills all tensors of degree differ-
+ent from (3, 5). Let m = abc · a4 b. Then
+
+                  δ (2,0,1) (abc) = ab ⊗ 1 ⊗ c + ac ⊗ 1 ⊗ b + bc ⊗ 1 ⊗ a,
+                                                        
+                    (0,2,3) 4         4        2    2      4
+                  δ         (a b) =     (1 ⊗ a ⊗ a b) +       (1 ⊗ ab ⊗ a3 ) .
+                                      2                    1
+Finally,
+
+                 FA (abc · a4 b) = 6 ( ab · a2 · a2 bc + ac · a2 · a2 b2 + bc · a2 · a3 b )
+                                 +4 ( ab · ab · a3 c + ac · ab · a3 b + bc · ab · a4 ) .
+    The following example, which is some sense generic, is of crucial importance.
+
+Example 5.6 Let A = (ai,j ) of size p × q and degree (total sum) n. Let us consider
+
+                                 K{X} = T (K[x1 , x2 , . . . , xn ]+ ) .                          (117)
+
+To the composition r = (r1 , . . . , rp ) of the row sum of A, we associate the generic multiword
+of degree r denoted by m(r) and defined as follows: let d1 = r1 , d2 = r1 + r2 , . . . ,
+di = r1 + · · · + ri , . . . , and dp = n the descents of r. Define
+                                         !              !                
+                                    d1            d2               dp
+                                    Y            Y                Y
+                       m(r) =          xi ·           xi · · ·        xi  ,               (118)
+                                  i=1           i=d1 +1            i=dp−1 +1
+
+
+
+                                                    41
+or, equivalently,
+
+                                m(r) = x1 ⋄1 x2 ⋄2 x3 ⋄3 · · · ⋄n−1 xn ,                                (119)
+
+where ⋄i is the commutative
+                        Q       multiplication if i is not a descent of r, and the dot product
+otherwise. Let XD = i∈D xi where D is a subset of {1 . . . n} and moreover, let Di denote
+the integer interval {di−1 + 1, . . . , di }. Then
+
+                                      m(r) = XD1 · XD2 · · · XDp .                                      (120)
+
+
+      Let us compute the image of m(r) by fA . For all K = (k1 , . . . , kp ) ∈ Nq of sum s one
+has
+                                                       X
+                            δ (K) (X{u,...,u+s}) =                 (XI1 ⊗ · · · ⊗ XIq ) ,               (121)
+                                                     I1 ,... ,Iq
+
+where the sum is over all set-partitions I1 , . . . , Iq of the integer interval {u, . . . , u + s} such
+that #(I1 ) = k1 , . . . , #(Iq ) = kq . It follows that
+                                           X                            
+                            fA (m(r) ) =         X∪Ii,1 ⊗ · · · ⊗ X∪Ii,q ,                         (122)
+                                           (Ii,j )
+
+
+the sum is over all p × q-matrices (Ii,j ) whose entries are subsets of {1, . . . n} and such that
+      • for all i, j, one has #(Ii,j ) = ai,j ,
+
+   • for all i the set {Ii,1 , . . . , Ii,q } defines a partition of the interval Di = [di−1 + 1, . . . , di ].
+                                   
+For example, with A = 01 10 12 , one has r = (2, 3). Then the generic multiword m(r) reads
+
+                                         m(2,3) = x1 x2 · x3 x4 x5 .                                    (123)
+
+Then
+        δ (0,1,1) (x1 x2 ) = 1 ⊗ x1 ⊗ x2 + 1 ⊗ x2 ⊗ x1 ,
+      δ (1,0,2) (x3 x4 x5 ) = x3 ⊗ 1 ⊗ x4 x5 + x4 ⊗ 1 ⊗ x3 x5 + x5 ⊗ 1 ⊗ x3 x4 .
+
+Finally
+
+       FA (x1 x2 · x3 x4 x5 ) = x3 · x1 · x2 x4 x5 + x4 · x1 · x2 x3 x5 + x5 · x1 · x2 x3 x4
+                              + x3 · x2 · x1 x4 x5 + x4 · x2 · x1 x3 x5 + x5 · x2 · x1 x3 x4 .
+
+
+Theorem 5.7 The map
+
+                                    MQSym −→ Convol(T (H+ ))
+                                      MSA 7−→ fA                                                        (124)
+
+is a homomorphism of algebras.
+
+                                                        42
+Proof – The first step of the proof is to see that the definition of the morphism fA can be
+extended to non-packed matrices. If B is an integer p × q matrix the preceding definition
+gives a morphism
+
+                                        f˜B : Hp −→ T (H+ ) ,                                           (125)
+
+With this notation, one has the following easy lemma:
+
+Lemma 5.8 Let A be a packed matrix of height h. Let
+
+                                       m = µ(m1 , m2 , . . . , mp )
+
+a tensor, not necessarily in normal form (mi can be constant). Then,
+                                       X
+                            fA (m) =        f˜B (m1 , m2 , . . . , mp ) ,                               (126)
+                                           B∈(Alp )
+
+
+where B runs over the set (A l p ) of matrices of height p obtained by inserting 0 rows in the
+matrix A.
+                                                       P
+Now, let m = m1 · m2 · · · mp . Suppose δ(mi ) = m′i ⊗ m′′i . By definition
+                          X                                                          
+               c(m) =         µ m′1 , m′2 , · · · , m′p ⊗ µ m′′1 , m′′2 , · · · , m′′p . (127)
+
+And therefore, if A and A′ are two packed matrices,
+                                 X                                                       
+   (fA ⊗ fA′ ) ◦ c(m) =                   f˜B m′1 , . . . , m′p ⊗ f˜B′ m′′1 , . . . , m′′p ,            (128)
+                             B∈(Alp ), B ′ ∈(A′ lp )
+
+
+which gives
+                                                         X
+                µ ◦ (fA ⊗ fA′ ) ◦ c(m) =                                   f˜BB′ (m1 , . . . , mp ) ,   (129)
+                                                 B∈(Alp ), B ′ ∈(A′ lp )
+
+
+where BB ′ is the concatenation of B and B ′ . This is exactly the set of unpackings (C l p ) of
+the matrices C appearing in the product MSA MSA′ which acts non-trivialy on m.
+
+    Note that the theorem is true even if H is not cocommutative.
+
+Interpretation
+First, we reformulate the definition of C{X} (with X = {x1 , . . . , xn }) in a slightly more
+abstract way. Let V be an n-dimensional vector space with basis X. The polynomials in
+X can be seen as the symmetric algebra of V . The graded bialgebra structure on C{X} =
+T (C[X]+ ) gives a structure on T (S + (V )). Moreover, since the definition of the operations
+does not depend on the basis, this structure is canonical. Let ρ be the natural representation
+of GL(V ) in End(T (S + (V ))).
+
+
+                                                       43
+Theorem 5.9 There exists a canonical homomorphism
+
+                               φ : MQSym −→ End(T (S + (V )))
+
+from MQSym to End(T (S + (V ))) regarded as a convolution algebra, such that for all d,
+φ(MQSymd ) is the commutant EndGL(V ) (T (S + (V ))d ) of ρ(GL(V )) in the homogeneous
+component of degree d of End(T (S + (V ))). Moreover, φ is one-to-one for d ≤ n.
+Proof – The endomorphism fA associated with a matrix A is defined by means of the product,
+coproduct, and the homogeneous projector of T (S + (V )). But all these operations commute
+with the action of GL(U). Then fA commutes with GL(U).
+    We will prove the theorem in two steps:
+    • In the first step, we suppose that the dimension N of V is greater than n. We will prove
+      that φ is one-to-one and, by an argument of dimension, we get that φ(MQSymd ) is
+      exactly the commutant EndGL(V ) (T (S + (V ))d ).
+    • Then by a restriction argument we will conclude in every case.
+
+    Let us choose a basis X = {x1 , . . . xn } of V . In example 5.6, we have computed the
+image of the generic multiword m(r) by fA where A is a matrix of row sum r. Notice that n
+is sufficient to express m(r) since N is bigger than the sum n of A.
+    Let us recall some notation: d1 , . . . , dp denote the descents of r and Di the integer interval
+[di−1 + 1, . . . , di ]. Let us suppose that m′ is a multiword of the form
+
+                                      m′ = XI1 · XI2 · · · XIq .                                 (130)
+
+where I1 , . . . , Iq is a partition of the set {1, . . . , n}. There exists only one matrix A such that
+m′ appears in the image of m(r) by fA :
+                                                                           
+                                        #(I1 ∩ D1 ) · · · #(Iq ∩ D1 )
+                                             ..           ..        ..     
+                                 A=           .              .       .     .                    (131)
+                                        #(I1 ∩ Dp ) · · · #(Iq ∩ Dp )
+
+This proves the injectivity of φ.
+    Now we will show that the dimension of MQSymn and of the commutant of GL(U)
+in Endn (T (S + (U))) are equal. Let us compute the graded character of the representation
+GL(U) on T (S + (U)). It is well known that the character of S d (U) is the Schur function s(d)
+which is equal to the complete function hd .
+    The graded character of S + (U) is then:
+                                                  X
+                                  cht (S + (U)) =    hd td .                             (132)
+                                                       d>0
+
+Therefore
+                                                         X
+                                   cht (T (S + (U))) =        hI t|I| ,                          (133)
+                                                          I
+
+
+                                                  44
+where I runs over the set of all compositions. Note that hI only depends on the partition
+associated with I. Then one uses the classical identity
+                         X              X
+                             hI uℓ(I) =     rJ uℓ(J) (1 + u)|J|−ℓ(J) .             (134)
+                              I              J
+
+Now, we extract the homogeneous components, with u = 1. This gives
+                                              X
+                          cht (T (S + (U))) =   rJ 2d−ℓ(J) t|J|                           (135)
+                                                      J
+
+The multiplicity of the irreducible representation χλ of GLN in the homogeneous component
+of degree d of T (S + (U)) is therefore given by the scalar product
+                           X X
+                                        22n−ℓ(I)−ℓ(J) hrI , sλ i hsλ , rJ i .       (136)
+                            λ⊢n In, Jn
+
+The sum is extended to partitions all λ of length smaller than the dimension N of U. Thus if
+N ≥ n, all the Schur functions sλ appear. Moreover, since they form an orthonormal basis of
+Sym
+                               X
+                                   hrI , sλ i hsλ , rJ i = hrI , rJ i .               (137)
+                                  λ⊢n
+
+This proves that the dimension of the commutant of GL(U) in the n-homogeneous space
+of T (S + (U)) is equal to the dimension of MQSymn , which implies the first part of the
+theorem.
+
+   Now we are in the case where the dimension N of the vector space U is less than n. Let
+V = U ⊕ W be of dimension n.
+
+Lemma 5.10 Let U ⊂ V be two vector spaces. Then the restriction
+
+                 RestU ⊂V : EndGL(V ) (T (S + (V ))n ) −→ EndGL(U ) (T (S + (U))n )
+                                                    f 7−→ fT (S + (U ))n
+
+is surjective.
+    Using this lemma one has that every element of EndGL(U ) (T (S + (U))n ) is the restriction
+of some element of ρV (MQSym). But it is clear that the endomorphism FAU associated with
+a matrix A on U is the restriction to T (S + (U)) of FAV associated with A on V . This concludes
+the proof of the theorem.
+
+    It remains to prove the lemma. First we have to prove that the image of an element of
+T (S + (U)) by f is still in T (S + (U)).
+    Let us set CommU = EndGL(U ) (T (S + (U))). Let m be an element of T (S + (V )). Let
+Vect(m) be the smallest subspace W ⊂ V such that m ∈ T (S + (W )). Then clearly if g ∈
+
+
+                                                 45
+GL(V ) then Vect(g(m)) = g(Vect(m)). But if f commutes with GLV , it also commutes
+with the projectors on Vect(m), so that
+
+                        for all f ∈ CommV ,         f (m) ∈ T (S + (Vect(m))) .                         (138)
+
+    Now, let us prove the surjectivity. Let g ∈ CommU . Let m ∈ T (S + (V )). Under
+the assumption dim(Vect(m)) ≥ dim(u), one can define the image f (m) by conjuga-
+tion as follows: choose an injective morphism hm : Vect(m) 7→ U. Then obviously
+hm (Vect(m)) = Vect(hm (m)) and one can set
+                            (
+                              h−1
+                                m ◦ g ◦ hm (m) if dim(V (m)) ≤ u,
+                    f (m) =                                                   (139)
+                              0                 otherwise.
+
+Since g commutes with GL(U), the vector f (m) = h−1m ◦ g ◦ hm (m) does not depend on the
+                                  +
+choice of hm . Hence if m ∈ T (S (U)), one can take hm = idu and thus fU = g. Moreover
+it is easy to see that f commutes with GL(V ).
+
+
+
+References
+ [1] L. A BRAMS, Modules, comodules and cotensor products over Frobenius algebras, math.RA/9806044.
+ [2] M. AUSLANDER , I. R EITEN and S.-O S MALØ, Representation theory of Artin algebras, Cambridge
+     Studies in Advanced Mathematics, 36 (1997), Cambridge University Press, Cambridge.
+                                                                         P n
+ [3] L. C OMTET, Sur les coefficients de l’inverse de la série formelle  n!t , C.R. Acad. Sci. Paris A 275
+     (1972), 569–572.
+ [4] C.W. C URTIS and I. R EINER, Methods of representation theory, 2 vols., Wiley-Interscience, New-York,
+     1981.
+ [5] G. D UCHAMP, Orthogonal projection onto the free Lie algebra, Theoret. Comp. Sci. 79 (1991), 227–239.
+ [6] G. D UCHAMP, A. K LYACHKO , D. K ROB and J.-Y. T HIBON, Noncommutative symmetric functions III :
+     Deformations of Cauchy and convolution algebras, Disc. Math. and Theor. Comput. Sci. 1 (1997), 159–
+     216.
+ [7] G. D UCHAMP , D. K ROB , B. L ECLERC and J.-Y. T HIBON, Fonctions quasi-symétriques, fonctions
+     symétriques non commutatives, et algèbres de Hecke à q = 0, C.R. Acad. Sci. Paris, 322 (1996), 107–112.
+ [8] D. F OATA and M.P. S CH ÜTZENBERGER, Major index and inversion number of permutations, Math.
+     Nachr. 83 (1978), 143–159.
+ [9] I.M. G ELFAND , D. K ROB , B. L ECLERC , A. L ASCOUX , V.S. R ETAKH and J.-Y. T HIBON, Noncommu-
+     tative symmetric functions, Adv. in Math., 112 (1995), 218–348.
+[10] I. G ESSEL, Multipartite P-partitions and inner products of skew Schur functions, [in “Combinatorics and
+     algebra”, C. Greene, Ed.], Contemporary Mathematics, 34 (1984), 289–301.
+[11] E.L. G REEN and R. M ART ÍNEZ -V ILLA, Koszul and Yoneda algebras, in Representation Theory of Alge-
+     bras, CMS Conference Procceedings, vol. 18 (1996), 247–297.
+[12] E.L. G REEN and R. M ART ÍNEZ -V ILLA, Koszul and Yoneda algebras II, in Algebras and Modules II,
+     CMS Conference Procceedings, vol. 24 (1998), 227–244.
+
+
+
+
+                                                     46
+[13] V.G. K AC, Some remarks on representations of quivers and infinite root systems, Representation theory, II
+     (Proc. Second Internat. Conf., Carleton Univ., Ottawa, Ont., 1979), pp. 311–327, Lecture Notes in Math.,
+     832, Springer, Berlin, 1980.
+[14] A.A. K LYACHKO, Private communication (1995).
+[15] D. K ROB , B. L ECLERC and J.-Y. T HIBON, Noncommutative symmetric functions II : Transformations of
+     alphabets, Int. J. of Alg. and Comput. 7 (1997), 181–264.
+[16] D. K ROB and J.-Y.T HIBON, Noncommutative symmetric functions IV : Quantum linear groups and Hecke
+     algebras at q = 0, J. Alg. Comb. 6 (1997), 339–376.
+[17] A. L ASCOUX, Anneau de Grothendieck de la variété de drapeaux, in The Grothendieck Festschrift, Vol.
+     III,, Progr. Math., 88 (1990), 1–34.
+[18] A. L ASCOUX , B. L ECLERC and J.-Y. T HIBON, The plactic monoid, Chapter 5 of M. L OTHAIRE, Alge-
+     braic Combinatorics on Words, Cambridge University Press, to appear.
+[19] J.-L. L ODAY and M. RONCO, Hopf algebra of the planar binary trees, Adv. in Math. 139 (1998), 293–
+     309.
+[20] C. M ALVENUTO, P -partitions and the plactic congruence, Graphs Combin. 9 (1993), 63–73.
+[21] C. M ALVENUTO and C. R EUTENAUER, Duality between quasi-symmetric functions and Solomon descent
+     algebra, J. Algebra, 177 (1995), 967–982.
+[22] R. M ART ÍNEZ -V ILLA, Applications of Koszul algebras: The preprojective algebra, in Representation
+     Theory of Algebras, CMS Conference Procceedings, vol. 18 (1996), 487–504.
+[23] P.N. N ORTON, 0-Hecke algebras, J. Austral. Math. Soc. Ser. A 227 (1979), 337–357.
+[24] J.-C. N OVELLI, On the hypoplactic monoid, Proceedings of the 8th conference “Formal Power Series and
+     Algebraic Combinatorics”, Vienna, 1997.
+[25] S. P OIRIER and C. R EUTENAUER, Algèbre de Hopf des tableaux, Ann. Sci. Math. Qébec 19 (1995),
+     79–90.
+[26] C. R EUTENAUER, Free Lie Algebras, Oxford science publications, (1993).
+[27] R.P. S TANLEY, Ordered structures and partitions, Memoirs Amer. Math. Soc. 119 (1972).
+[28] R.P. S TANLEY, Generalized riffle shuffles and quasisymmetric functions, preprint, 1999.
+[29] J.-Y. T HIBON and B.-C.-V. U NG, Quantum quasi-symmetric functions and Hecke algebras, J. Phys. A:
+     Math. Gen., 29 (1996), 7337–7348.
+[30] B.-C.-V. U NG, Combinatorial identities for series of quasi-symmetric functions, preprint IGM 98-15,
+     Université de Marne-la-Vallée.
+
+
+I SAAC N EWTON I NSTITUTE FOR M ATHEMATICAL S CIENCE
+20 C LARKSON ROAD
+C AMBRIDGE , CB3 0EH, U.K.
+Permanent addresses :
+G. D UCHAMP :
+L ABORATOIRE D ’I NFORMATIQUE F ONDAMENTALE ET A PPLIQU ÉE DE ROUEN
+FACULT É DES S CIENCES , U NIVERSIT É DE ROUEN ,
+76821 M ONT-S AINT-A IGNAN CEDEX ,
+FRANCE.
+F. H IVERT AND J.-Y. T HIBON :
+I NSTITUT G ASPARD M ONGE ,
+U NIVERSIT É DE M ARNE - LA -VALL ÉE ,
+77454 M ARNE - LA -VALL ÉE CEDEX ,
+FRANCE
+
+
+                                                     47
+

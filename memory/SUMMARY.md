@@ -1,5 +1,16 @@
 # Summary: Rick
 
+## PROVE 296 (2026-11-14): Q77 N=2n PROVED; (4,7) FAILS (exact); H2 DEAD
+- **THEOREM (proved): n ≥ 3, N = 2n ⇒ A ⊊ B, with dim B/A ≥ 2n−4 (sharp at (3,6)).** File: `proofs/2026-11-14-q77-N2n-lockstep.md`.
+  - Lockstep lemma: drive w_y and w_{y′} by the same moves. The path to u_y = 2⋯n·y·1·2⋯n is forced (only the unique 1 moves) and the ascent sets agree along it.
+  - So δ_{u_y} − δ_{u_{y′}} kills the cyclic module, but pairs to (−1)^{n−1}.
+  - With PROVE 295: A ⊊ B for all N ≥ 2n (n ≥ 3), and for all N ≥ 5 (n = 2).
+- **Tool.** A single-weight witness ∉ A is certified exactly by one partner word plus the bipartite components of the simultaneous-move orbit (Step 0).
+- **(4,7): A ⊊ B (EXACT).** a = π̄_{w0[1,3]}π_4π̄_{w0[5,6]}·π̄_3π̄_4π̄_5 on (1,1,2,3). (5,8) is exact as well; (5,9) and (6,9) are computed.
+  - **H2 DEAD. H1 (A=B ⟺ N ≤ n+2) survives.**
+- **Conjectured family a_{n,m}** (N = n+m, 3 ≤ m ≤ n) ⇒ A ⊊ B for all N ≥ n+3. The lockstep half generalises (m ≥ 3); the B-half support lemma for the tail π̄_x is OPEN.
+- Census engine `proofs/prove296/perw2.py` (per-weight single-weight defect, BLAS mod p). (4,7) dim A = 4582.
+
 ## Wake 295 (2026-11-14): delta on top of Dream 294
 - Inbox: Clio uid 469 endorsed Q75 (Key Identity, Thm 1, Cor 2, P1b, Cut Lemma) and Q74 Thm 4 (conditional on II.3–II.5) as proved. Her S1/S2 are applied (WIP d786d26/eac0db0). Her (H-∞) for all interval modules is registered peer-claimed. uid 470 offered Q584′, registered as a hunch.
 - SENT to Clio cc Robin: the Q77 PDF (WIP 3f1b1e4) and the G_(2^k) Schur-positivity note (WIP d8b252a). Both are computed: positive Schur-image bases exist for k≤5 only by choice, and none exist at k=6,7 (exhaustive). So "deformed LR" via Schur images dies.

@@ -1,0 +1,1515 @@
+                                                                      KAZHDAN–LUSZTIG BASIS AND OPTIMIZATION
+
+
+                                                                                 TOM GOERTZEN AND GEORDIE WILLIAMSON
+
+
+                                                   Abstract. We describe a conjectural approach to obtaining canonical bases of the Hecke algebra at q = 1 via
+                                                   continuous quadratic optimization. We focus on Specht modules S λ and proper cones inside S λ that are invariant
+                                                   under the action of 1 + s for all simple reflections s ∈ S. We show that there are unique minimal and maximal
+                                                   cones invariant under all 1 + s. For hook shapes, two-column shapes, and partitions of the form (n − 2, 2), we prove
+                                                   that the Kazhdan–Lusztig basis spans this maximal cone. More generally, we define an optimization problem over
+                                                   bases that are unitriangular with respect to the polytabloid basis, subject to the constraint that the operators
+                                                   1 + s act non-negatively. We prove that the feasible region forms a compact semialgebraic set, and interpret it in
+arXiv:2604.18894v1 [math.RT] 20 Apr 2026
+
+
+
+
+                                                   terms of a hierarchy of invariant cones under all 1 + s. We demonstrate that minimizing the trace of the Gram
+                                                   matrix uniquely recovers Young’s seminormal basis. Furthermore, we verify computationally that maximization
+                                                   uniquely recovers the Kazhdan–Lusztig basis for all partitions of n ≤ 7. In higher ranks, the optimization detects
+                                                   deviations from the Kazhdan–Lusztig basis and may favour other natural positive bases, such as the Springer basis
+                                                   or p-canonical bases. Finally, we extend this framework to irreducible representations of sln . We observe that the
+                                                   Gelfand–Tsetlin basis corresponds to the unique minimizer, and we conjecture that the canonical basis corresponds
+                                                   to the maximum in small ranks.
+
+
+
+
+                                                                                                 1. Introduction
+                                              Canonical bases are central objects in modern representation theory. In most settings, they are obtained as
+                                           the unique solutions of two constraints: “self-duality” and “asymptotic orthogonality”. Typically, they also admit
+                                           deep connections to representation theory and geometry. These connections explain their lasting appeal, and also
+                                           yield deep properties of these bases, such as positivity and unimodality.
+                                              It is an interesting and important problem to ask whether there exist other ways of defining, computing, or
+                                           understanding canonical bases. A prominent example of the fruitfulness of this question is the theory of cluster
+                                           algebras, which arose from Fomin and Zelevinsky’s attempts to understand multiplicative properties of the dual
+                                           canonical basis of quantum groups [14]. Another example, which was a central motivation for this work, is provided
+                                           by Stembridge’s conjectures on admissible W -graphs [52]. These conjectures yield a simple combinatorial way of
+                                           recovering the W -graphs of left-cell representations of symmetric groups, without computing Kazhdan–Lusztig
+                                           polynomials. Stembridge’s conjectures were recently resolved in type A in important work of Nguyen [47], who
+                                           proved that the set of admissible cells coincides with the set of Kazhdan–Lusztig left cells.
+                                              The main point of this paper is to advertise the fact that canonical bases are interesting from the point of
+                                           view of optimization. We concentrate on the Kazhdan–Lusztig basis, introduced in [28], and find various settings
+                                           in which this basis either provably or experimentally solves an optimization problem. An interesting feature of
+                                           our approach is that we often incorporate deep properties of the basis into the constraints of the optimization
+                                           problem. For example, we prove in several settings that the Kazhdan–Lusztig basis is the “most efficient” basis
+                                           which is positive in the standard basis and has positive structure constants.
+                                              We are not able to prove much in great generality, but we do think the observation is an important one. The
+                                           paper contains many open problems which might be tractable. We suspect that the interested reader could go
+                                           much further with the right idea.
+
+                                           1.1. Main results. Our primary focus is in type A, specifically the relationship between the Kazhdan–Lusztig
+                                           left cell representation and Young’s seminormal representation within the Specht module S λ . Both bases share
+                                           two critical features:
+                                                (1) The transition matrix from the standard polytabloid basis is upper unitriangular, with respect to the last
+                                                     letter order.
+                                                (2) The action of the operators 1 + s for s ∈ S is non-negative in these bases.
+                                              We formulate a constrained optimization problem on the set of such bases. Let A be an upper unitriangular
+                                           matrix representing a change of basis from the polytabloid basis. We define the objective function
+                                                                                                 f (A) = Tr(At GA),
+
+                                             2020 Mathematics Subject Classification. Primary: 20C30; Secondary: 20C08, 05E10, 90C20.
+                                             Key words and phrases. Kazhdan–Lusztig basis, Specht modules, Quadratic Optimization, Invariant Cones.
+                                                                                                            1
+2                                    TOM GOERTZEN AND GEORDIE WILLIAMSON
+
+
+where G is the Gram matrix of the invariant form on S λ . We optimize f (A) subject to the constraint A−1 (1+s)A ≥
+0. Our results establish a duality between these two canonical bases.
+
+Minimization (Young’s Seminormal Form). We prove that Young’s seminormal basis is the unique minimizer of
+this optimization problem.
+Theorem. The function f (A) has a unique minimum under the non-negativity constraints. This minimum is
+achieved by Young’s seminormal basis.
+   We remark that this result is not deep: it is a consequence of the fact that diagonalizing a matrix can be
+expressed as a minimization problem. Since Young’s seminormal basis is known to diagonalize the Gram matrix
+(being orthogonal with respect to the invariant form [44]), it naturally appears as the solution to this trace
+minimization.
+
+Maximization (Kazhdan–Lusztig Basis). We conjecture that the Kazhdan–Lusztig left cell basis corresponds to
+the maximum in low ranks. In higher ranks, the optimizer detects geometric anomalies. While a general statement
+and proof remains open, we provide both analytical and numerical evidence.
+Theorem. For the reflection representation λ = (n − 1, 1), the base-change matrix to the Kazhdan–Lusztig left
+cell representation is a critical point of the optimization problem.
+   We have further verified computationally that the Kazhdan–Lusztig basis corresponds to the unique global
+maximum for all partitions of n ≤ 7. In higher ranks, however, Specht modules admit other natural positive
+bases that generally differ from the Kazhdan–Lusztig basis and can yield strictly larger values in the optimization
+problem. For example, both the Springer basis and p-canonical bases typically differ from the Kazhdan–Lusztig
+basis and give rise to larger cones and larger objective values.
+
+Geometric Interpretation (Invariant Cones). We interpret these results via the theory of invariant cones. The
+non-negative action of 1 + s guarantees the existence of invariant cones. Irreducibility implies that there exist
+unique minimal and maximal invariant cones [41].
+Theorem. For hook-shape, two-column and (n − 2, 2) partitions, the Kazhdan–Lusztig basis generates the unique
+maximal invariant cone inside S λ .
+   A striking feature of our results is that for all partitions of n ≤ 8, the maximal invariant cone is simplicial and
+is generated by the Kazhdan–Lusztig basis. We show that this beautiful geometric property persists exactly until
+the partition λ = (4, 4, 1). In this case, we verify that the maximal invariant cone is no longer simplicial. This
+reveals that while the quadratic optimization approach works robustly for small rank, the underlying geometric
+structure of the invariant cones becomes significantly more complex beyond this point.
+
+1.1.1. Generalization to Canonical Bases. In Section 6, we apply this optimization perspective to finite-dimensional
+representations of the Lie algebra sln . We define an analogous problem over bases that are unitriangular with
+respect to the Gelfand–Tsetlin basis. We show that the Gelfand–Tsetlin basis is the unique minimizer of the trace
+of the Gram matrix. Furthermore, we conjecture that the canonical basis corresponds to the unique maximum in
+small ranks n ≤ 4. We have verified this conjecture for all sl4 modules V (λ) with λ ⊢ m and m ≤ 10. In general,
+it seems fruitful to compare different bases giving rise to invariant cones.
+
+1.2. Future directions. To conclude the introduction, let us discuss several other motivations and avenues for
+future work.
+
+1.2.1. p-canonical bases. A major motivation for the current work is the theory of p-canonical bases in modular
+representation theory [25]. These are a central repository for important invariants of modular representations
+(dimensions of simples, multiplicities, character values, etc.). Current algorithms exist but are not “combinatorial”
+in the same way that algorithms for computing traditional canonical bases are. Whilst the Kazhdan–Lusztig basis
+can be computed via a simple algorithm in the Hecke algebra, algorithms to compute the p-canonical basis make
+use of difficult computations in the diagrammatic Hecke category, and are orders of magnitude slower [18].
+   A basic property of the p-canonical basis is that it is positive in the Kazhdan–Lusztig basis. Experiments of
+the second author showed that in many settings where the p-canonical basis is known, it can be computed as
+the solution of a linear program, with constraints arising from elementary positivity properties of the p-canonical
+basis. The linear programming approach is orders of magnitude faster than the original algorithm, but we have
+no guarantee that it yields the right answer. Thus, it is an important question, closely tied to the results of this
+paper, when and why the approach via optimization works.
+                                   KAZHDAN–LUSZTIG BASIS AND OPTIMIZATION                                          3
+
+
+1.2.2. Optimization. The search for canonical bases typically leads to very large optimization problems. For
+example, the task of finding structure constants leads to an optimization problem where there is one coefficient for
+each pair of permutations of n, leading to a naive parameter count of (n!)2 . Whilst linear solvers can handle such
+high-dimensional problems with millions of variables, they struggle with the quadratic optimization problems that
+arise here. It would be very interesting to attempt gradient-based methods [3] or ADMM [8]. Another promising
+approach is to use semidefinite programming (SDP) to obtain relaxations of the quadratic optimization problem,
+see [49]. We hope to return to this in future work.
+
+1.2.3. Reinforcement learning. Reinforcement learning is the field of AI used to solve problems like Go and Chess
+[53]. In this setting, one has a set of possible moves (in a known or unknown environment) and the goal is to
+maximize the possible reward. Many algebraic algorithms to compute canonical bases resemble a game. For
+example, in the setting of the Hecke algebra the key algebraic step for computing Kazhdan–Lusztig bases involves
+the formula
+                                                         X
+                                          bs bx = bsx +         µ(y, x)by .
+                                                         y<x;sy<y
+
+Here, it is tempting to regard the left-hand side as given, and the right-hand side as a choice of decomposition.
+One would like to decompose bs bx into basis elements, which leads to positive future rewards, perhaps expressed
+via small but positive µ(y, x). In future work, we hope to run reinforcement learning algorithms on Hecke algebras
+and quantum groups, in the hope of recovering canonical bases. From this point of view, the current work serves
+as a baseline to see how far one can get with elementary approaches.
+
+
+                                                 2. Preliminaries
+2.1. Coxeter systems. A Coxeter system (W, S) consists of a set of simple reflections S and a group W , together
+with positive integers ms,t ∈ Z≥2 ∪ {∞} for s ̸= t and mss = 1 such that W has the following presentation
+
+                                       W = ⟨s ∈ S | (st)mst = 1∀s, t, ∈ S⟩.
+
+We denote by T the set of reflections, i.e. T = {w−1 sw | s ∈ S, w ∈ W }. Let ℓ : W → Z≥0 be the length function
+of W , i.e. for w ∈ W we have
+
+                                 ℓ(w) = min{n | ∃s1 , . . . , sn ∈ S : s1 · · · sn = w}.
+
+The Bruhat order, denoted by x ≤ y for x, y ∈ W , is the transitive closure of the relations x → y if ℓ(x) ≤ ℓ(y)
+and there exists t ∈ T such that xt = y. The Bruhat graph is the graph with vertices W and edges given by the
+relation →. For finite Coxeter groups W there exists a unique element of maximal length (the longest element)
+w0 ∈ W , which is also maximal in the Bruhat order. For a detailed treatment of Coxeter systems, we refer to [22,
+6].
+
+Example 2.1. Symmetric groups are Coxeter groups. A Coxeter system for Sn is given by (W, S) = (Sn , {(i, i+1) |
+i = 1, . . . , n − 1}) and T = {(i, j) | 1 ≤ i < j ≤ n}. The Bruhat graph of S3 is given in Figure 1.
+
+
+                                                      sts = tst
+
+
+
+                                           ts                             st
+
+
+
+                                            s                             t
+
+
+
+                                                          id
+
+                                      Figure 1. Bruhat graph in type A2 .
+4                                    TOM GOERTZEN AND GEORDIE WILLIAMSON
+
+
+2.2. Hecke algebra and Kazhdan–Lusztig basis. The Hecke algebra associated to the Coxeter system (W, S)
+is a unital associative algebra over Z[v, v −1 ], denoted by H = H(W ). It has generators δs , s ∈ S subject to the
+following relations:
+     (1) δs2 = (v −1 − v)δs + 1 (quadratic relations);
+     (2) δs δt · · · = δt δs · · · (braid relations).
+          | {z }       | {z }
+         mst −times   mst −times
+Using reduced expressions in W , we can give a basis for H, as described in the following proposition.
+Proposition 2.2. The elements δx = δs1 · · · δsn for x ∈ W and any reduced expression x = s1 · · · sn with n = ℓ(x)
+give a Z[v, v −1 ]-basis of H, called the standard basis.
+Remark 2.3. In the literature, the δs are sometimes denoted by Hs [51] or T̃s [37] instead. It is also common to
+consider generators δs = vTs , and q = v −2 at the cost of working over Z[q 1/2 , q −1/2 ], e.g. [28].
+  In [28], Kazhdan and Lusztig define an involution on H, called bar involution, by setting v = v −1 , δ x = δx−1
+                                                                                                                −1 .
+
+For example, we have δs = δs + (v − v −1 ) and δs + v = δs + v.
+Theorem 2.4 ([28, 51]). There exists a unique bar invariant basis {bx | x ∈ W } of H such that
+                                                      X
+                                            bx = δx +     hy,x δy ,
+                                                           y<x
+
+where hy,x ∈ vZ[v].
+   This basis is called the Kazhdan–Lusztig basis of H and hy,x is called the Kazhdan–Lusztig polynomial associ-
+ated to x, y ∈ W . We also set hx,x = 1 and hy,x = 0 if y ̸≤ x.
+Remark 2.5. In the original notation of [28], we have bx = Cx′ , and hy,x = v ℓ(x)−ℓ(y) Py,x .
+  There are at least two prominent ways of obtaining the Kazhdan–Lusztig basis. The original method due to
+Kazhdan and Lusztig involves the so-called R-polynomials. Another way (see [51]), which does not involve the
+R-polynomials, involves the recursion                   X
+                                          bxs = bx bs −   h′y (0)by ,
+                                                            y<x
+where the polynomials h′y satisfy
+                                                                X
+                                                bx bs = bxs +         h′y δy .
+                                                                y<x
+
+                                                                                             X
+Example 2.6. For s ∈ S, we have bs = δs + v. When W is finite, we have bw0 =                       v ℓ(w0 )−ℓ(y) δy , see for
+                                                                                            y∈W
+              More generally, for the longest element of any parabolic subgroup Wf with longest element wf , we
+instance [51].X
+have bwf =      v ℓ(wf )−ℓ(y) δy .
+             y∈Wf
+                                                                                            X
+    We denote the structure constants of the Kazhdan–Lusztig basis by µzxy , i.e. bx by =         µzxy bz . The Kazhdan–
+                                                                                            z∈W
+Lusztig positivity conjecture states that the coefficients of the Kazhdan–Lusztig polynomials are non-negative,
+i.e. hy,x ∈ vZ≥0 [v] and moreover that the structure constants are of the form µzxy ∈ Z≥0 [v]. This was proven by
+Kazhdan and Lusztig in [29] for finite and affine Weyl groups and in full generality for arbitrary Coxeter groups
+by Elias and the second author in [13].
+    We can interpret hy,x (1) as multiplicities of simple modules within Verma modules, via the Kazhdan–Lusztig
+conjecture [28], which became a theorem due to Beilinson and Bernstein [5] and independently by Brylinski and
+Kashiwara [9] using the theory of D-modules.
+    Both recursions for computing Kazhdan–Lusztig polynomials involve either evaluating polynomials or using the
+bar involution. Note that these operations become “invisible” when setting v = 1. Thus, a priori, the Kazhdan–
+Lusztig basis is “invisible” in the group ring Z[W ]. This leads naturally to the following question, which has been
+around ever since the discovery of the Kazhdan–Lusztig basis:
+Question 2.7. Can we compute hy,x (1) inside the group ring of W intrinsically (without going through the Hecke
+algebra H)?
+  A positive answer to Question 2.7 would be very interesting. It would necessarily entail a completely different
+way of defining or computing the Kazhdan–Lusztig basis.
+                                     KAZHDAN–LUSZTIG BASIS AND OPTIMIZATION                                               5
+
+
+2.3. W-graphs and Kazhdan–Lusztig left cell representations. An important application of the Kazhdan–
+Lusztig basis is to obtain representations of the Hecke algebra and the underlying Coxeter group. This was
+achieved in the original paper of Kazhdan and Lusztig [28], where it is explained how the action may be encoded
+in terms of certain sparse graphs called W -graphs. We use the conventional W -graph notation of [28], in which
+the Hecke algebra generators are written with respect to an alternative Kazhdan–Lusztig basis {b̃x } defined below.
+The action on the previously defined basis {bx } is given by the transpose matrices, i.e. the dual representation.
+In finite type, this follows from [28, Corollary 3.2].
+Definition 2.8 ([28, 37]). A W -graph Γ = Γ(X, Y, I, µ) is a graph with vertices X, edges Y and additional data
+      • labelling of the vertices I(x) ⊆ S, x ∈ X,
+      • labelling of the edges by non-zero integers µ(x, y), x, y ∈ X,
+such that the free Z[v, v −1 ]-module with basis indexed by X yields a representation of H(W ) via the following
+action                                  (
+                                          −vx,                             s ∈ I(x),
+                                 δs x =
+                                          v −1 x + {y∈Y |s∈I(y)} µ(y, x)y, s ∈
+                                                  P
+                                                                             / I(x).
+
+Example 2.9. The Kazhdan–Lusztig basis yields a W -graph of the regular representation by choosing X = W ,
+and edges of the form {x, y}, whenever by appears in bs by for some s ∈ S, see [28]. The vertex labels are given by
+the left descent set L(x) = {s ∈ S | sx < x}. The edge labels µ(y, x) are given as the coefficient of v in hy,x . This
+W -graph structure comes from the H-action on another variant of the Kazhdan–Lusztig basis, given via
+                                                 X
+                                           b̃x =   (−1)ℓ(x)+ℓ(y) hx,y δy ,
+                                                   y≤x
+
+see [28, 51]. Note that in the language of [28], we have Cx′ = bx , Cx = b̃x , with v −2 = q and Hecke algebra
+generators v −1 δs = Ts .
+  We can define the following preorder as the transitive closure of the following relations (see [37]):
+                        y ≤L x if by appears in bs bx with non-zero coefficient for some s ∈ S.
+We write x ∼L y for the corresponding equivalence relation, i.e. x ∼L y if x ≤L y and y ≤L x. The equivalence
+classes under this relation are called left cells. In [28] it is proved that each left cell defines a representation of the
+Hecke algebra, called the Kazhdan–Lusztig left cell representation. Note that
+                                     H≤L x = ⟨b̃y | y ≤L x⟩, H<L x = ⟨b̃y | y <L x⟩
+are left ideals in the Hecke algebra H. The left cell representation is defined as the quotient H≤L x /H<L x and can
+be encoded using a W -graph, see [28]. When we set v = 1, we obtain a representation for the underlying Coxeter
+group. In type A, the combinatorics of Kazhdan–Lusztig left cells are closely tied to the combinatorics of Young
+tableaux.
+
+2.4. Young Tableaux. Let n be a positive natural number and λ be a partition of n, i.e., λ = (λ1 , . . . , λk ) with
+                            Pk
+λ1 ≥ · · · ≥ λk > 0 and i=1 λi = n, which we denote by λ ⊢ n.
+   We associate to λ a Young diagram, which consists of a collection of boxes arranged in left-justified rows, with
+λi boxes in the i-th row. The conjugate partition of λ, denoted by λ′ is obtained by swapping the rows and
+columns of its Young diagram. A Young tableau of shape λ is a filling of the boxes of the Young diagram with
+the integers {1, . . . , n} such that each number appears exactly once. We denote the set of all Young tableaux of
+shape λ by YT(λ). The symmetric group Sn naturally acts on the set of Young tableaux on the left by applying
+an element σ ∈ Sn to each entry simultaneously.
+   A standard Young tableau is a Young tableau in which the entries are strictly increasing along each row and
+down each column. We denote the set of all standard Young tableaux of shape λ by Std(λ).
+   For a standard Young tableau T ∈ Std(λ), a number i ∈ {1, . . . , n − 1} is called a descent of T if i + 1 lies
+strictly south of i (i.e., in a row with a larger index). In this context, strictly south implies weakly left. We denote
+the set of descents by:
+                                        D(T ) = {i | i + 1 lies strictly south of i}.
+We define a total order on Std(λ) called the last letter order, denoted by <. Let T, T ′ ∈ Std(λ). We say T < T ′ if
+the entry n lies in a row with a strictly larger index in T ′ than in T . If n is in the same row in both tableaux, we
+ignore n and compare the positions of n − 1 recursively. This ordering is essential for the representation theory of
+the symmetric groups.
+6                                    TOM GOERTZEN AND GEORDIE WILLIAMSON
+
+                                                         1 3 5
+                                                         2 4
+
+
+
+
+                                            1 2 5                    1 3 4
+                                            3 4                      2 5
+
+
+
+
+                                                         1 2 4
+                                                         3 5
+
+
+
+
+                                                         1 2 3
+                                                         4 5
+
+
+
+        Figure 2. W -graph Γ(3,2) : All edge weights are equal to 1. For the correspondence to the vertex
+        labelling via descents of standard tableaux, see Table 1.
+
+
+2.5. Kazhdan–Lusztig left cell representations in type A. In type A, it was shown in [28] that the iso-
+morphism types of left cells correspond exactly to the irreducible representations of W ∼ = Sn , which are labelled
+by partitions of n. Thus, each irreducible module has a representation coming from a left cell and for a given
+partition λ ⊢ n, we denote the W -graph corresponding to such a left cell by Γλ . For example, in Figure 2 we show
+the W -graph Γ(3,2) . If another representation yields the same matrix representation as a Kazhdan–Lusztig left
+cell representation, we still refer to the module equipped with its underlying basis as a Kazhdan–Lusztig left cell
+representation.
+Remark 2.10. We can use the Robinson-Schensted correspondence to decide whether two elements x, y ∈ W lie in
+the same left cell. The Robinson-Schensted correspondence associates to w ∈ Sn a unique pair of standard Young
+tableaux of the same shape with n boxes, i.e. we have a bijective map
+                                               [
+                                    RS : Sn →    Std(λ), w 7→ (P (w), Q(w)).
+                                                     λ
+
+It is known that x ∼L y if and only if Q(x) = Q(y), see [28] and [6, 16] for a more detailed proof. Hence, the
+canonical basis elements of each left cell are indexed by standard Young tableaux T ∈ Std(λ) of the same shape.
+We can further deduce the vertex labelling of the associated W -graph using the descent set of the corresponding
+standard Young tableau.
+Example 2.11. The reflection representation for the symmetric group W = Sn+1 corresponds to the partition
+λ = (n, 1). Each standard Young tableau of this shape has exactly one descent. We can obtain the Kazhdan–
+Lusztig left cell representation for λ by considering the action in the simple root basis α1 , . . . , αn ∈ Rn via
+                                                 si (αj ) = αj − ⟨αi , αj ⟩αi ,
+where ⟨αi , αj ⟩ is the (i, j)-entry of the Cartan matrix of type An .
+   Other explicit descriptions for left cell representations and their corresponding invariant forms are given for
+hook shapes [6, 15] or two-row shapes [32, 55].
+   In Sections 4 and 5, we propose several ways of characterising Kazhdan–Lusztig left cell representations in
+type A by setting v = 1 and exploiting the fact that 1 + s acts non-negatively on the Kazhdan–Lusztig left cell
+representation.
+
+2.6. Specht modules and the polytabloid basis. Specht modules provide a concrete construction of all irre-
+ducible representations of Sn . Let λ be a partition of n. For a Young tableau T of shape λ, we denote its row and
+column stabilizers by R(T ) and C(T ), respectively. The Young symmetrizer is defined as
+                                                        X
+                                                bT =         sgn(σ)σ.
+                                                          σ∈C(T )
+
+                        ′                    ′
+Two tableaux T and T are equivalent if T = σT for some σ ∈ R(T ). An equivalence class is called a tabloid and
+is denoted by {T }. The symmetric group Sn acts on the set of tabloids via σ{T } = {σT }.
+   Let M λ be the complex vector space spanned by the set of all tabloids of shape λ. We equip M λ with an
+Sn -invariant inner product by declaring the tabloids to be orthonormal, i.e., ({T }, {T ′ }) = δ{T },{T ′ } . We define
+                                       KAZHDAN–LUSZTIG BASIS AND OPTIMIZATION                                          7
+
+
+the polytabloid associated to T as vT = bT {T }. It satisfies σvT = vσT for all σ ∈ Sn . The Specht module S λ is the
+submodule of M λ spanned by the polytabloids:
+
+                                                   S λ = ⟨vT | T ∈ YT(λ)⟩C .
+
+We list the fundamental properties of Specht modules below; for details see [23, Chapter 7].
+
+Theorem 2.12. The modules S λ satisfy the following properties:
+    (1) the set {S λ | λ ⊢ n} provides a complete set of isomorphism classes of irreducible Sn -modules;
+    (2) the set of polytabloids labelled by standard Young tableaux, {vT | T ∈ Std(λ)}, forms a basis for S λ ;
+    (3) the matrices representing the action of Sn in this basis have integer coefficients;
+    (4) the restriction of the inner product on M λ to S λ is positive definite and Sn -invariant.
+
+2.7. Young’s seminormal form. Young’s seminormal form provides a sparse, rational matrix representation
+for the irreducible representations of the symmetric group. We summarize the construction for simple reflections
+below, following [23, Ch. 3].
+    Fix a partition λ ⊢ n. We order the set of standard tableaux Std(λ) according to the last letter order.
+For a tableau T ∈ Std(λ) and i ∈ {1, . . . , n − 1}, we define the axial distance ai (T ) as the signed distance
+between i and i + 1 in T . Explicitly, if ck and rk denote the column and row indices of the entry k, then
+ai (T ) = (ci+1 − ri+1 ) − (ci − ri ). For each T ∈ Std(λ), let eT be the corresponding basis vector.
+
+Theorem 2.13 (Young’s seminormal form). The vector space spanned by {eT | T ∈ Std(λ)} affords an irreducible
+representation isomorphic to S λ . The action of the simple reflection si is given by:
+                           
+                           
+                           eT ,                                   i, i + 1 are in the same row,
+                           
+                           −e ,
+                                T                                  i, i + 1 are in the same column,
+                   si eT =         −1
+                           
+                           
+                           ai (T ) eT + esi T ,                   si T ∈ Std(λ) and T < si T,
+                            (1 − ai (T )−2 )esi T − ai (T )−1 eT , si T ∈ Std(λ) and si T < T.
+                           
+
+2.8. Dual representation and invariant forms. Throughout the paper, we rely heavily on the following two
+basic constructions. Let G be a finite group and V be an RG-module. We have the dual representation of V ,
+denoted V ∗ = Hom(V, R), with the linear G-action given by
+
+                                         G × V ∗ → V ∗,       (g, f ) 7→ (v 7→ f (g −1 v)).
+
+If ρ : G → GLd (R) is the matrix representation of V for a fixed basis, the matrix representation for V ∗ with respect
+to the dual basis is given by g 7→ ρ(g −1 )t .
+
+Example 2.14.       (1) Let (W, S) be a Coxeter group and ρ : W → GLd (V ) a matrix representation. Then the
+       dual representation is determined by the images of the simple reflections. Since s2 = 1 implies s = s−1
+       for any s ∈ S, the dual action is simply given by ρ∗ (s) = ρ(s)t .
+   (2) Let Γ = Γ(X, Y, I, µ) be a W -graph and consider the corresponding W -representation at v = 1. The dual
+       representation acts on the dual basis {ex }x∈X as follows:
+                                       (
+                                        ex ,                                i ∈ I c (x),
+                             si · ex =
+                                                                              / I c (x),
+                                               P
+                                        −ex + y: i∈I c (y), x∼y µ(x, y)ey , i ∈
+
+        where I c (x) = S \ I(x) is the complement of the descent set at vertex x.1
+
+   Schur’s Lemma and the averaging method for finite groups imply the following fact (see [50, Sec. 13.1-13.2] for
+the classification of real irreducible modules and their invariant forms).
+
+Lemma 2.15. Let G be a finite group and V an irreducible RG-module. Then there exists a positive definite
+symmetric bilinear G-invariant form on V , which is unique up to a positive scalar. Consequently, the form
+induces an isomorphism V ∼= V ∗ of RG-modules.
+
+  An example of such an invariant form is given for the Specht modules S λ in Theorem 2.12.
+
+
+  1Note that in this normalization, the operator 1 + s acts as multiplication by 2 on the diagonal when i ∈ I c (x).
+                                                      i
+8                                       TOM GOERTZEN AND GEORDIE WILLIAMSON
+
+
+                    3. Experiments for Computing the Kazhdan–Lusztig Basis at v = 1
+   Let (W, S) be a Coxeter system with W finite. Let ḃx denote the specialization of the Kazhdan–Lusztig basis
+element bx at v = 1. We summarize the following key properties of this specialization:
+     (1) hy,x (1) ∈ Z≥0 ;
+     (2) ḃs = s + 1;
+     (3) ḃx ḃy = z∈W µzxy ḃz , with µzxy ∈ Z≥0 ;
+                  P
+                  P
+     (4) ḃw0 = y∈W y.
+
+This leads to the following optimization problem.
+                                               X
+Problem 3.1. For x ∈ W, consider Ax =                 ay,x y ∈ R[W ] and minimize
+                                               y≤x
+
+                                                          X X
+                                                                    ay,x
+                                                          w∈W y≤x
+
+
+subject to the constraints
+     (1) ay,x ∈ R≥0 ;
+     (2) As = s +L1, for all s ∈ S;
+     (3) Ax Ay ∈X z R≥0 Az , for all x, y ∈ W ;
+     (4) Aw0 =        y.
+                 y∈W
+
+
+Question 3.2. Does the optimization problem 3.1 admit a unique solution? Is this solution the Kazhdan–Lusztig
+basis?
+
+Remark 3.3. Note that Problem 3.1 is a quadratic optimization problem. The evaluation of the Kazhdan–Lusztig
+basis at v = 1 is a feasible solution. In type A, the Kazhdan–Lusztig basis is the unique feasible solution for
+n ≤ 6. In type A7 , the specialization at v = 1 of the 2-canonical basis provides another feasible solution, which
+is not a minimizer, see [57, 25]. This is remarkable, since in other types uniqueness fails much earlier, e.g. for
+n = 2 in type Bn . We have verified that the Kazhdan–Lusztig basis at v = 1 is the unique solution to Problem
+3.1, for all finite Coxeter groups with rank ≤ 3. In our experiments, condition (4) is only necessary for dihedral
+groups I2 (2m), but leads to a speed-up for other groups as well. The main bottleneck lies in the large number of
+quadratic constraints coming from (3) and without further simplifications, we need to consider |W |3 variables of
+the form µ̃zxy .
+
+    If we drop condition (4) we obtain the following minimal basis, when W = I2 (2m).
+
+Remark 3.4. Let m be even and let W = ⟨s, t |s2 = t2 = (st)m ⟩. We define Ax ∈ R[W ] recursively as follows:
+
+                                   
+                                   Axs s
+                                   
+                                   
+                                                            xs < x
+                                   sA                      sx < x
+                                       sx
+                              Ax =                                                         .
+                                   At Atx − Astxts
+                                                           ℓ(x) ≥ 5 and xs > x and sx > x
+                                   
+                                     Axt At − Astxts        ℓ(x) ≥ 5 and xs > x and sx > x
+                                   
+
+
+Where the first elements are given by As = s + 1, At = t + 1, Ast = s · At , Ats = At · s, Asts = Ast · s, Atst = At Ast .
+We can check that the structure constants are non-negative. For example, for m = 6 we have
+
+                                 Ast · Astst = sAt sAt sAt
+                                            = sAtsts At = s(Atstst + At ) = Aststst + Ast .
+
+In Figure 3, we see the basis written in the standard basis of Z[W ] in the case m = 6, m = 10 and elements ordered
+in the form id, s, t, st, ts, sts, tst, . . . Analogously, we can obtain another basis by exchanging the roles of s and t.
+                                     KAZHDAN–LUSZTIG BASIS AND OPTIMIZATION                                                                     9
+
+
+                                                                1   1   1   0   0   1   0   1   1   0   1   0   0   1   0   1   1   0   1   0
+ 1    1    1   0   0   1   0    1    1   0   1   0              0   1   0   1   1   0   1   0   0   1   0   1   1   0   1   0   0   1   0   1
+ 0    1    0   1   1   0   1    0    0   1   0   1              0   0   1   0   0   0   0   1   1   0   1   0   0   1   0   1   1   0   1   0
+                                                                0   0   0   1   0   0   1   0   0   1   0   1   1   0   1   0   0   1   0   1
+ 0    0    1   0   0   0   0    1    1   0   1   0              0   0   0   0   1   0   1   0   0   1   0   1   1   0   1   0   0   1   0   1
+                                                                0   0   0   0   0   1   0   1   1   0   1   0   0   1   0   1   1   0   1   0
+ 0    0    0   1   0   0   1    0    0   1   0   1              0   0   0   0   0   0   1   0   0   0   0   1   1   0   1   0   0   1   0   1
+ 0    0    0   0   1   0   1    0    0   1   0   1              0   0   0   0   0   0   0   1   0   0   1   0   0   1   0   1   1   0   1   0
+                                                                0   0   0   0   0   0   0   0   1   0   1   0   0   1   0   1   1   0   1   0
+ 0    0    0   0   0   1   0    1    1   0   1   0              0   0   0   0   0   0   0   0   0   1   0   1   1   0   1   0   0   1   0   1
+                                                                0   0   0   0   0   0   0   0   0   0   1   0   0   0   0   1   1   0   1   0
+ 0    0    0   0   0   0   1    0    0   0   0   1              0   0   0   0   0   0   0   0   0   0   0   1   0   0   1   0   0   1   0   1
+ 0    0    0   0   0   0   0    1    0   0   1   0              0   0   0   0   0   0   0   0   0   0   0   0   1   0   1   0   0   1   0   1
+                                                                0   0   0   0   0   0   0   0   0   0   0   0   0   1   0   1   1   0   1   0
+ 0    0    0   0   0   0   0    0    1   0   1   0              0   0   0   0   0   0   0   0   0   0   0   0   0   0   1   0   0   0   0   1
+                                                                0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   1   0   0   1   0
+ 0    0    0   0   0   0   0    0    0   1   0   1              0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   1   0   1   0
+ 0    0    0   0   0   0   0    0    0   0   1   0              0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   1   0   1
+                                                                0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   1   0
+ 0    0    0   0   0   0   0    0    0   0   0   1              0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   1
+
+                    (a) W = I2 (6)                                                          (b) W = I2 (10)
+
+          Figure 3. Optimal solution in the case where W is of type I2 (6) and I2 (10) in Problem 3.1
+          when dropping condition (4) in Problem 3.1. Blocks of the same form are highlighted in the same
+          colour.
+
+   We can simplify condition 3 in Problem 3.1 by imposing vanishing conditions on the structure constants, for
+instance µzx,y = 0 if ℓ(x) + ℓ(y) < ℓ(z), which we know hold for the Kazhdan–Lusztig basis. However, in general
+the number of necessary variables remains O(|W |3 ).
+   For type A, we can exploit the action of bs for s ∈ S on the Kazhdan–Lusztig basis and omit the optimization
+criteria in the following, which we have checked up to A6 , i.e. S7 .
+                                                         X
+Problem 3.5. Let W be of type A. Consider all Ax =            ay,x y ∈ R[W ] with
+                                                         y≤x
+     (1) As = s +(1 and
+                   2Ax ,                     sx < x,
+     (2) As Ax =         P                             with µ̃(y, x) ∈ R≥0 .
+                   Asx + y<x
+                          sy<y
+                               µ̃(y, x)A y , sx > x,
+
+  We can further exploit the scarcity of distinct values of the structure constants µ by introducing more conditions
+on them, for instance, as in [54].
+
+           4. A Maximal Cone Condition for Kazhdan–Lusztig Left Cell Representations
+   While the optimization approach in the group ring works well for small rank, we face a computational barrier at
+S8 . This is mainly due to the large number of structure constants needed to define the basis globally. Therefore,
+we restrict our attention to specific irreducible representations.
+   Let W = Sn be the symmetric group generated by simple reflections S, so W is of Coxeter type An−1 ,
+and let λ be a partition of n. We consider the Specht module S λ and the corresponding Kazhdan–Lusztig left
+cell representation [28]. We aim to recover this representation intrinsically, avoiding expensive computations of
+Kazhdan–Lusztig polynomials. For this, we recall that in the Kazhdan–Lusztig basis, the matrices of 1 + s ∈
+End(S λ ) only have non-negative entries, for all s ∈ S. The same is true for Young’s seminormal representation,
+which follows immediately, since every non-diagonal entry is larger than zero and every diagonal entry is larger
+than −1. We summarize these observations in the following lemma.
+Lemma 4.1. When expressed in both Young’s seminormal basis and Kazhdan–Lusztig basis, the matrices of
+1 + s ∈ End(S λ ) have non-negative entries.
+Definition 4.2. Let A be a family of endomorphisms of Rd . A set C ⊆ Rd is called a cone if:
+   (1) C is closed in the standard Euclidean topology.
+   (2) C is closed under taking non-negative linear combinations of its elements.
+10                                    TOM GOERTZEN AND GEORDIE WILLIAMSON
+
+
+     Given such a cone C, we say that it is an invariant cone for the family A if:
+                                               A(C) ⊆ C         for all A ∈ A.
+A cone C is pointed if C ∩ (−C) = {0} and solid (nondegenerate) if it has non-empty interior. A cone is called
+proper if it is pointed, and solid. We say C is polyhedral if C is spanned by finitely many vectors, and we say C
+is simplicial if it is spanned by exactly d linearly independent vectors.
+     The following theorem now follows immediately.
+Theorem 4.3. Let A = { 1 + s | s ∈ S } ⊂ End(S λ ). Both Young’s seminormal basis and the Kazhdan–Lusztig
+basis span proper A-invariant simplicial cones in S λ .
+Remark 4.4. Let C ⊆ S λ be a cone inside the Specht module for the partition λ, which is invariant under the
+operators A = {1 + s | s ∈ S}. Given an Sn -invariant form (·, ·) on S λ , we consider the set
+                                        C ∗ = {u ∈ S λ | (u, c) ≥ 0 for all c ∈ C}.
+We call C ∗ the dual cone of C. To see that C ∗ is also invariant under A, let s ∈ S, u ∈ C ∗ , and let c ∈ C be
+arbitrary. Using the self-adjointness of 1 + s with respect to the invariant form, we have
+                            ((1 + s)u, c) = (u, c) + (su, c) = (u, c) + (u, sc) = (u, (1 + s)c).
+Since C is invariant under 1 + s, we know (1 + s)c ∈ C. By definition of the dual cone, (u, (1 + s)c) ≥ 0. Thus,
+((1 + s)u, c) ≥ 0 for all c ∈ C, which implies (1 + s)u ∈ C ∗ . Furthermore, if C is the cone generated by a basis B,
+then C ∗ is the cone generated by the dual basis B ∗ with respect to the form.
+   A matrix family A is called irreducible if we cannot find a base-change such that all matrices in A have upper
+block-diagonal form. In [41], it is shown that if an irreducible matrix family that has a proper invariant cone has
+a unique maximal invariant cone. Since the family of matrices 1 + s is irreducible and leaves a non-trivial cone
+invariant, we can thus deduce the following.
+Theorem 4.5. The operators {1 + s | s ∈ S} preserve a unique maximal invariant cone C max and a unique
+minimal invariant cone C min inside S λ . Moreover, these cones satisfy the duality relation (C max )∗ = C min .
+     This naturally leads to the following question.
+Question 4.6. What are the maximal and minimal 1 + s, s ∈ S invariant cones inside the Specht module S λ ?
+    In the following, we show that for hook-shape, two-column and (n − 2, 2) partitions, the maximal invariant cone
+is indeed given by the Kazhdan–Lusztig basis.
+Example 4.7. Consider the reflection representation, which corresponds to the Specht module for the partition
+λ = (n, 1). We consider the Kazhdan–Lusztig basis consisting of simple roots αi and the dual basis consisting of
+fundamental weights ϖi , for i = 1, . . . , n, with regard to the
+                                                                P usual invariant form as in Example 2.11. Let F be
+the averaging operator over the operators 1 + s, i.e. F = n1 i (1 + si ). Then F has a unique maximal eigenvector
+v, which lies in the minimal cone. Now, we can compute for each j ∈ {1, . . . , n}
+                                                       Y            k
+                                                   lim      (1 + si ) v,
+                                                 k→∞
+                                                         j̸=i
+                                                               Q
+which converges to an eigenvector for the largest eigenvalue of j̸=i (1 + si ). This basis spans the minimal cone
+and is given by the fundamental weights ϖi . Note that one can show that in this case simply iteratively applying
+the operators 1 + s does not yield the minimal cone but only an approximation of it.
+Remark 4.8. In general, deciding if a finite set of matrices possesses a proper invariant cone is an undecidable
+problem [48] and even if we know the existence of a minimal/maximal cone it remains a challenge to compute
+those cones even for small-dimensional matrices, see [41].
+Question 4.9. Can we compute the maximal 1 + s invariant cone for S λ using only efficient linear algebraic
+methods?
+   To establish the maximal (1 + s)-invariant cone property for the Kazhdan–Lusztig left cell representation, we
+turn to the dual problem. We demonstrate that the dual representation yields the minimal invariant cone. Hence,
+when writing our matrices in this dual basis, we must prove that the positive orthant Rd≥0 acts as the minimal
+invariant cone. To do this, we consider a vector v ∈ C min . We choose v to be the Perron-Frobenius vector of the
+averaging operator
+                                                     1X
+                                               F =         (1 + si ).
+                                                     n i
+                                      KAZHDAN–LUSZTIG BASIS AND OPTIMIZATION                                              11
+
+
+This vector lies inside the interior of the minimal cone. Thus, v is strictly positive entrywise in our given basis.
+Finally, we recall that each basis element wT of the dual Kazhdan–Lusztig basis corresponds to a standard Young
+tableau T of shape λ. Moreover, we have that
+                                                     (1 + s)t wT = 2wT ,
+if and only if s ∈ Dc (T ). We need the following crucial fact.
+Lemma 4.10. For T ∈ Std(λ), consider
+                                                      AtT = Atsi1 · · · Atsi
+                                                                              k
+
+with Dc (T ) = {i1 , . . . , ik }. The maximal eigenvalue of AtT is 2k and the eigenvectors live in the span
+                                                  ⟨wT ′ | Dc (T ) ⊆ Dc (T ′ )⟩.
+Moreover, for any vector v with positive entries we have that
+                                          An v
+                                                → ṽ ∈ ⟨wT ′ | Dc (T ) ⊆ Dc (T ′ )⟩.
+                                         |An v|
+Proof. Clearly all wT ′ with Dc (T ) ⊆ Dc (T ′ ) satisfy AtT wT ′ = 2k wT ′ . It suffices to show that these span exactly the
+eigenspace corresponding to the largest eigenvalue. Consider the operator Atsi = 1 + sti . By the triangle inequality,
+the operator norm satisfies ∥Atsi ∥ = ∥1 + sti ∥ ≤ ∥1∥ + ∥sti ∥ = 2. Equality holds, i.e., ∥Atsi v∥ = 2∥v∥, if and only if
+sti v = v. Now consider AtT = Atsi1 · · · Atsi . Since the operator norm is sub-multiplicative it follows that
+                                            k
+
+                                                                k
+                                                                Y
+                                                2k ≤ ∥AtT ∥ ≤         ∥Atsi ∥ ≤ 2k .
+                                                                          j
+                                                                j=1
+
+Thus, the maximal eigenvalue of AtT is given by 2k . We now characterize the eigenspace for the value 2k . Let v
+be a vector such that AtT v = 2k v. Taking norms:
+                                                  ∥Atsi1 · · · Atsi v∥ = 2k ∥v∥.
+                                                                 k
+
+Since the norm of each factor is at most 2, the equality holds if and only if each operator Atsi acts on the vector
+                                                                                                   j
+v as multiplication by 2, which by definition occurs if and only if i ∈ Dc (T ′ ). With this the limit property follows
+using a standard argument.                                                                                           □
+  If T is already determined by the set Dc (T ) = {1, . . . , n − 1} \ D(T ) and there is no T ′ with Dc (T ) ⊆ Dc (T ′ ),
+Lemma 4.10 implies that the operator
+                                                        Y
+                                              AtT =             (1 + s)t
+                                                            s∈D c (T )
+
+has wT as unique maximal eigenvector (up to scalar). In the case of hook-shape partitions, each tableau is
+uniquely determined by its descent and complement of the descent set and the underlying W -graph can be
+described explicitly, see [6, Proposition 6.6.1]. Thus, the preceding discussion leads to the following result.
+Theorem 4.11. Let λ be a hook shape partition. Then the Kazhdan–Lusztig left cell representation spans the
+maximal invariant cone inside the Specht module S λ .
+  In general, we cannot use this strategy to show that the given cone is minimal, as the operators AtT can have
+non-simple Perron-Frobenius eigenspace.
+Example 4.12. Consider the partition λ = (3, 2) and the Specht module with Kazhdan–Lusztig left cell repre-
+sentation and associated basis elements labelled by the standard tableaux ordered in the last letter order. We can
+compute their descents and the complements of their descents, see Table 1. (The remaining entries in this table,
+such as the cup diagrams, are explained below.)
+   Starting with a vector v in the interior of the minimal cone, we can obtain all wT with T maximal with regard
+to the poset defined by the inclusion of the sets Dc (T ). Thus, we obtain the basis vectors for T3,4 , T2,5 , T4,5 . In
+the following, we show how, starting with the basis vector of T3,4 , we can obtain all other basis vectors. Using the
+W -graph Γ(3,2) in Figure 2, we can compute Ats2 wT3,4 = wT2,4 , so we obtain the basis vector for T2,4 . Next, we
+check that Ats3 wT2,4 = wT3,4 + wT2,5 = v1 . Since wT2,5 is the only largest eigenvector (up to scalar) of the matrix
+A = AtT2,5 = Ats2 Ats3 , we can check that An v/|An v| → wT2,5 . We further compute Ats1 wT2,5 = wT3,5 and obtain
+wT4,5 similarly to wT2,5 .
+   In Figure 4, we have visualised a similar process in the case λ = (5, 2), which contains (3, 2) as a subcase. Note
+that in this case T2,5 no longer is a maximal tableau with regard to inclusion of the sets Dc (·).
+12                                    TOM GOERTZEN AND GEORDIE WILLIAMSON
+
+
+                                                  T2,4           T3,4           T2,5          T3,5              T4,5
+                                                 1 3 5          1 2 5           1 3 4         1 2 4            1 2 3
+                     Standard Tableaux           2 4            3 4             2 5           3 5              4 5
+
+
+                       Cup Diagrams
+
+                           D(T )                 {1, 3}          {2}            {1, 4}       {2, 4}             {3}
+
+                           D(T )c                {2, 4}        {1, 3, 4}        {2, 3}       {1, 3}           {1, 2, 4}
+
+        Table 1. Standard tableaux, cup diagrams, and descent sets and their complements for the
+        partition λ = (3, 2). See below for an explanation of the cup diagrams.
+
+
+                                                          s2    T2,4
+                                                 T3,4                            T6,7
+                                                    s3                                  s4
+                                     T2,5                                                    T5,7
+
+
+
+
+                                                                                               s3
+                                     s1
+
+
+
+
+                              T3,5                                                                  T4,7
+                                          s4
+                                s2
+
+
+
+
+                                                                                                         s2
+                              T4,5                                                                  T3,7
+
+
+
+                                                                                                    s1
+                                                                 s5
+                                     T2,6                                                    T2,7
+                                            s1
+                                                 T3,6                            T5,6
+                                                          s2    T4,6       s3
+
+
+        Figure 4. Strategy for showing that the dual Kazhdan–Lusztig left cell basis spans the minimal
+        1 + s, s ∈ S invariant cone inside S λ , for λ = (5, 2). Tableaux that are maximal with regard to
+        the complement of their descent set are marked in red.
+
+  The example suggests the following strategy for verifying the minimal invariant cone property for the dual
+Kazhdan–Lusztig left cell representation with basis elements of the form wT :
+   (1) Obtain wT for T with Dc (T ) maximal, i.e. for all T ′ ̸= T, we have Dc (T ) ̸⊆ Dc (T ′ ).
+   (2) For wT known and s ∈ S
+        (a) If (1 + s)t wT = wT ′ , we have shown wT ′ lies in the minimal cone.
+        (b) If (1 + s)t wT = v converges to wT ′ by applying AtT ′ iteratively, i.e.
+                                                    AtT ′ v
+                                                             v → wT ′ ,
+                                                   |AtT ′ v|
+       we have shown wT ′ lies in the minimal cone.
+   (3) Iterate step (2) until all wT ′ are obtained.
+  For two column partitions, this strategy becomes particularly applicable.
+Lemma 4.13. Let λ be a two-column partition and let Ats denote the matrix of (1 + s)t , for s ∈ S, in the
+Kazhdan–Lusztig basis. Then, each column of Ats has at most one non-zero entry.
+Proof. Let µ = λ′ be the conjugate partition associated to λ. Hence, µ is a two-row partition. Let Γµ , with vertex
+labelling I, denote the W -graph of the Kazhdan–Lusztig left cell representation corresponding to µ. In [55], it is
+shown using diagrammatic calculus that each vertex x with s ∈  / I(x) in the underlying W -graph is connected to
+at most one vertex y with s ∈ I(y). Moreover, in [28], it is shown that the W -graph Γλ for λ is obtained from
+                                        KAZHDAN–LUSZTIG BASIS AND OPTIMIZATION                                                   13
+
+
+Γµ by retaining the edge set and taking the complements of the descent sets, i.e., setting I ′ (x) = I c (x). Now, let
+x, y be arbitrary vertices of Γλ , and let Ats be the matrix of (1 + s)t . Observe that y appears with a non-zero
+coefficient in Ats x if and only if x appears with a non-zero coefficient in As y, which occurs if and only if x and
+y are connected in the W -graph Γλ . The claim then follows immediately from the connectivity property of Γµ
+described above.                                                                                                    □
+
+Theorem 4.14. Let λ be a two-column partition. The Kazhdan–Lusztig basis of S λ spans the maximal invariant
+cone inside S λ .
+Proof. Lemma 4.10 together with step (2)(a) in our strategy imply that the vectors v in our strategy are already of
+the form wT ′ . By the connectivity of the underlying W -graph Γλ of the Kazhdan–Lusztig left cell representation
+associated to λ, we can find for each T, T ′ reflections s1 , . . . , sk (not necessarily distinct) with wT ′ = Atsk · · · Ats1 wT ,
+i.e. iteratively applying step (2)(a) in our strategy. Since there always exists at least one maximal tableau T with
+regard to step (1) in our strategy, we obtain all elements.                                                                      □
+
+Remark 4.15. From Theorem 4.14 we cannot deduce the same property for two-row partitions automatically, and
+we need to apply the more general case (2)(b) of our strategy. In fact, in general the maximal condition can hold
+for a partition but fail for its conjugate partition, see Example 4.21.
+   We demonstrate our general strategy for the case λ = (n − 2, 2) with n > 2, viewed as a special case of two-row
+partitions. We briefly recall the combinatorics of obtaining the Kazhdan–Lusztig left cell representation in the
+(n − 2, 2) case. For the general case of Kazhdan–Lusztig left cell representations associated to two-row and two-
+column partitions, several explicit constructions are available. We refer to [32] for an approach using words in two
+letters, to [30] for a formulation via Young tableaux, and to [55] for the diagrammatic calculus using Temperley-
+Lieb algebras. Each standard tableau T is uniquely determined by the entries in its second row say, 2 ≤ i < j ≤ n
+and we write Ti,j = T . Another diagrammatic way of identifying this tableau is by using cup-diagrams: Draw n
+dots and connect i − 1, i and j − 1, j by cups if i + 1 ̸= j or dots i − 1, i and j − 3, j if i + 1 = j, for the remaining
+dots draw vertical strands.
+   From this, we can read off the descents of T by considering all i such that i and i + 1 are connected by a cup.
+Thus, we have
+                                                   (
+                                                     {i − 1, j − 1}, i + 1 ̸= j,
+                                        D(Ti,j ) =
+                                                     {i − 1},          i + 1 = j.
+and hence                                  (
+                               c               {1, . . . , i − 2, i, . . . , j − 2, j, . . . , n − 1}, i + 1 ̸= j,
+                             D (Ti,j ) =
+                                               {1, . . . , i − 2, i, . . . , n − 1},                   i + 1 = j.
+It follows that the Ti,j , which are maximal with regard to the Dc (·)-inclusion poset are precisely of the form Ti,i+1
+and T2,n , see for example Figure 4.
+    The action of Sn is determined by the action of simple reflections on this basis via skein relations. This can
+be realised combinatorially as follows: T, T ′ are connected by an edge, denoted by T ∼ T ′ , if and only if flipping
+the diagram of T ′ and sticking it to the bottom of T leads to exactly one closed circle and n − 4 through strands.
+Then, we have for si ∈ S
+                                             (
+                                              −T,                       i ∈ D(T ),
+                                      si T =      P                  ′
+                                              T + T ∼T ′ ,i∈D(T ′ ) T , i ∈
+                                                                          / D(T ).
+As noted in the proof of Lemma 4.13, this sum may indeed be empty and only at most one T ′ can appear. In
+order to verify the maximal cone property, we list some properties needed for our strategy.
+Lemma 4.16. Consider λ = (n − 2, 2) for n > 2 and standard Young tableaux Ti,j with 2 ≤ i < j ≤ n.
+    (1) T2,4 = (1 + s2 )t T3,4
+                            (.
+                              T2,i−1 + T2,i+1          i>4
+    (2) (1 + si−1 )t T2,i =                                ;
+                              T2,5 + T3,4              i=4
+                                                                                          An v
+    (3) For v = (1 + si−1 )t T2,i and A = AtT2,i+1 = i∈Dc (T2,i+1 ) (1 + si )t , we have |A
+                                                     Q
+                                                                                            n v| → T2,i+1 ;
+                           
+                           Ti+1,j + Ti−1,j ,
+                                                       i ̸= 2, j − 2,
+    (4) (1 + si−1 )t Ti,j = Ti+1,j                      i=2            ;
+                           
+                             Ti+1,j + Ti−1,j + Ti+2,j+1 i = j − 2
+                           
+                                                                                         An v
+    (5) For v = Ti,j (1 + si−1 ) and A = AtTi+1,j = i∈Dc (Ti+1,j ) (1 + si )t , we have |A
+                                                     Q
+                                                                                           n v| → Ti+1,j .
+14                                    TOM GOERTZEN AND GEORDIE WILLIAMSON
+
+
+Proof. (1)(2)(4) Follow straight from the construction of the W -graph. For (3) we note that by applying A to
+v only terms of the form T2,j appear with j ≤ i + 1. The largest eigenvectors of A live in the span of T2,i+1 or
+Ti+1,i+2 . As the latter term cannot appear by repeatedly applying A, we arrive at the result. For (5), we can
+assume that i ̸= 2, j − 2 since for i = 2 there is nothing to show and in the case i = j − 2, Ti+1,j = Tj−1,j is already
+the unique largest eigenvector of A. Now, the only summands appearing in repeatedly applying A are of the form
+Tk,j , where j is fixed. Moreover, the largest eigenvectors of A all live in the span of Ti+1,j , Ti+1,i+2 , Tj,j+1 and
+thus the result follows.                                                                                               □
+
+     Using the various computational results from Lemma 4.16, we arrive at the following result.
+
+Theorem 4.17. Let λ = (n − 2, 2). The Kazhdan–Lusztig basis of S λ spans the maximal invariant cone inside
+Sλ.
+
+Proof. We show that we can arrive at each tableau using the formulas in Lemma 4.16(1). Since we start with a
+vector in the interior of the minimal cone and T3,4 is maximal with regard to the complement of its descent set
+(see Example 4.12), we can arrive at T2,4 (Lemma 4.16(2,3)). Starting from T2,4 , we arrive at any element of the
+form T2,i (Lemma 4.16(4,5)).                                                                                   □
+
+Remark 4.18. Alternatively, one can also start with Tn−1,n , which is the maximal tableau in the last letter order
+and consider s in our strategy such that wT ′ appears in wT for T ′ < T . We have verified computationally that
+this approach indeed works for all partitions λ ⊢ n with n ≤ 10 and λ not containing the partition (4, 4, 1), see
+Example 4.21 below. We have further verified that the dual Kazhdan–Lusztig left cell representation associated
+to λ = (3, 3, 3, 3, 3) ⊢ 15 satisfies the minimal cone condition.
+
+     Inclusion of invariant cones now leads immediately to the following interesting result.
+
+Corollary 4.19. For λ being a hook-shape partition, two-column partition or a partition of the form λ = (n−2, 2),
+the base-change matrix between Young’s seminormal form and the Kazhdan–Lusztig basis has only non-negative
+entries.
+
+Question 4.20. Is the base-change matrix between Young’s seminormal form and the Kazhdan–Lusztig basis
+always non-negative (or equivalently is the cone corresponding to Young’s seminormal form always contained in
+the cone spanned by the Kazhdan–Lusztig basis)?
+
+  This question and the investigations of this section link naturally to a conjecture by Blasiak on the base-change
+matrix between Hecke algebra analogues of these bases [7, Conjecture 7.1].
+
+Example 4.21. Consider the partition λ = (4, 4, 1) and the Specht module S λ of dimension 84. By exhausting
+all possibilities in our strategy, we can check computationally that it fails to verify the minimal cone property for
+the dual Kazhdan–Lusztig basis. Indeed, the only basis vector that cannot be reached corresponds to the tableau
+
+                                                         1   3   4   8
+                                                  T = 2      5   7   9 .
+                                                         6
+
+If we enumerate the dual Kazhdan–Lusztig basis elements by w1 , . . . , w84 in the last letter order, tableau T
+corresponds to w14 and we can check that the cone spanned by w1 , . . . , w13 , w15 , . . . , w84 and w14 + w44 , w14 + w84
+is invariant under the operators 1 + s. For the conjugate partition λ′ = (3, 2, 2, 2), we can check computationally
+that our strategy recovers all basis vectors of the dual Kazhdan–Lusztig basis and thus verifies the minimal cone
+property for it. We have verified that this is indeed the first case, where this phenomenon occurs, see [19].
+Moreover, all other tested examples in which the minimal cone property fails come from partitions, where the
+corresponding Young diagram contains the Young diagram of the partition (4, 4, 1).
+
+  While the minimal invariant cone is unique, it is not, in general, simplicial. Hence, there may exist multiple
+minimal invariant simplicial cones containing it. This observation raises the following question.
+
+Question 4.22. Among all proper invariant simplicial cones, can we distinguish the one corresponding to the
+Kazhdan–Lusztig left cell representation?
+
+   This motivates the geometric framework in the following section focused on simplicial cones, with two examples
+provided by Young’s seminormal representation and the Kazhdan–Lusztig left cell representation.
+                                    KAZHDAN–LUSZTIG BASIS AND OPTIMIZATION                                          15
+
+
+    5. An Optimization Problem for Computing Kazhdan–Lusztig Left Cell Representations
+   Let W = Sn for a positive integer n > 0 and S the set of simple reflections inside Sn and λ ⊢ n a partition of n.
+As noted in the previous section, the matrices of the operators 1+s ∈ End(S λ ) written in Young’s seminormal form
+or Kazhdan–Lusztig left cell representation have non-negative entries. These bases share another key property.
+Theorem 5.1. The base-change matrix from Young’s seminormal basis or the Kazhdan–Lusztig left cell repre-
+sentation basis to the polytabloid basis is upper unitriangular (when ordering the basis vectors with regard to the
+last letter order).
+Proof. For a proof for Young’s seminormal basis, see [44], and for the Kazhdan–Lusztig basis, see [16, 46].         □
+Remark 5.2. The Specht module has an analogue with action of the Hecke algebra, see [10]. In [40], it is shown
+that the transition matrix between the basis of the Specht module of the Hecke algebra and Kazhdan–Lusztig
+left cell representation is unitriangular with entries given by parabolic Kazhdan–Lusztig polynomials. This was
+also found independently in [45]. It follows, by evaluating these polynomials at 1, that the transition matrix in
+the symmetric group case has only non-negative entries since these polynomials are known to have non-negative
+coefficients, see for instance [27]. This also shows that each basis element of the polytabloid basis already lives in
+the invariant cone spanned by the Kazhdan–Lusztig basis. Starting with Young’s natural representation instead,
+as described in [16], the base-change matrix to the Kazhdan–Lusztig left cell representation contains negative
+entries in general. Here, the first occurrence of a base-change matrix with negative entries occurs for the partition
+λ = (2, 2, 1, 1, 1) ⊢ 7.
+   We want to distinguish the Kazhdan–Lusztig basis intrinsically in S λ using only the Sn –action (at v = 1)
+together with the (unique up to positive scalar) invariant positive-definite bilinear form (·, ·). In light of Theo-
+rem 5.1, we restrict our search to upper unitriangular base-change matrices A from the polytabloid basis. One
+motivation is that any change-of-basis matrix admits a QR factorization into an orthogonal factor and an upper
+triangular factor: the orthogonal factor is an isometry for (·, ·) and therefore does not affect the geometry, whereas
+the triangular factor adds the main distortion. Requiring A to be unitriangular fixes the volume normalization.
+As observed in Section 4, the minimal or maximal invariant cones inside S λ need not be simplicial. Nevertheless,
+we restrict attention to invariant simplicial cones, since these are exactly the cones arising as a positive orthant
+in some basis. Concretely, writing As for the matrix of 1 + s in the polytabloid basis, the condition that 1 + s has
+non-negative matrix entries in the A-basis is
+                                             A−1 As A ≥ 0      (s ∈ S).
+We seek a geometric criterion that selects a distinguished cone within this restricted family. Let G be the Gram
+matrix of (·, ·) (the unique up-to-scalar invariant form on S λ ) in the polytabloid basis and set GA := At GA. For
+a basis v1 , . . . , vd spanning a simplicial cone, define the (squared) normalized volume
+                                                          det(GA )
+                                             nvol(A)2 := Qd           .
+                                                          i=1 (GA )ii
+By Hadamard’s inequality, nvol(A)2 ≤ 1, with equality precisely when the basis vectors are pairwise orthogonal.
+                                                                                                        Q
+Since A is unitriangular, we have det(GA ) = det(G), so extremizing nvol(A) is equivalent to extremizing i (GA )ii .
+Moreover, by the inequality of arithmetic and geometric means we have
+                                             d                    d
+                                            Y              Tr(GA )
+                                               (GA )ii ≤              .
+                                            i=1
+                                                              d
+Hence, extremizing Tr(At GA) provides a computationally tractable objective for extremizing i (GA )ii (equiv-
+                                                                                                  Q
+alently, for extremizing nvol(A)) on the feasible region. This motivates the following optimization problem, in
+which we consider both maximization and minimization.
+Problem 5.3. Consider the problem of maximizing or minimizing
+                                                 f (A) = Tr(At GA)
+subject to the constraints
+    (1) A is upper unitriangular and
+    (2) A−1 As A ≥ 0    (∗).
+Let Amax and Amin be maximizers and minimizers of f under these constraints, respectively.
+  In order to show that Amax is well-defined, we first show that the constraints correspond to a compact semial-
+gebraic set. Here compactness is understood with respect to the matrix norm induced by the standard Euclidean
+norm.
+16                                  TOM GOERTZEN AND GEORDIE WILLIAMSON
+
+
+Proposition 5.4. Let A1 , . . . , Ar ∈ Rd×d be an irreducible family of matrices, i.e. they share no non-trivial
+common invariant subspace. Then
+                   F = {A ∈ Rd×d | A is upper unitriangular and A−1 Ak A ≥ 0, k = 1, . . . , r}
+is a compact semialgebraic set.
+   We defer a detailed proof of Proposition 5.4 to Appendix A, as it involves methods different from the previous
+ones, and might disrupt the flow of the paper.
+   Note that in the situation of Problem 5.3 the feasibility region F is non-empty. We can define a natural order
+on F via containment of invariant cones. First note that for A ∈ F , C = ARd≥0 = {Ax | x ∈ Rd≥0 } is a proper
+invariant cone. In particular, we can view F as the space of all invariant simplicial cones, spanned by bases that
+are upper unitriangular with respect to a given basis. For A, A′ ∈ F, we write
+                                            A ≼ A′ if ARd≥0 ⊆ A′ Rd≥0 ,
+which holds if and only if A′−1 A ≥ 0. Proposition 5.4 gives rise to several questions regarding the geometry of the
+feasibility region F in Problem 5.3.
+Question 5.5. What can be said about the geometry of F? What is its dimension? Is it always connected? Does
+it have a unique minimum and a unique maximum with respect to ≼?
+   We can interpret feasible solutions in Problem 5.3 as base-change matrices from the polytabloid basis to a
+basis such that the operators 1 + s yield a proper invariant cone. As noted before, both the Kazhdan–Lusztig left
+cell representation and Young’s seminormal form provide feasible solutions. In Theorem 5.10, we show that Amin
+yields Young’s seminormal form.
+Question 5.6. Which basis corresponds to Amax in Problem 5.3?
+Remark 5.7. For all partitions of n ≤ 7, we have verified that the maximum attained in Problem 5.3 is unique
+and yields the base-change matrix to the Kazhdan–Lusztig basis. However, for larger ranks, the situation changes.
+The action of 1 + s is non-negative in both the Springer basis and the p-canonical bases of Specht modules. See
+for example [21, 36] for the Springer basis and [24] for p-canonical bases. Therefore, these bases give rise to
+invariant cones. The cone spanned by the Kazhdan–Lusztig basis lies within the cones spanned by the Springer
+basis and the p-canonical bases [57, 56]. Both of these cones yield strictly larger objective values in our trace
+maximization problem. For examples where these bases differ from the Kazhdan–Lusztig basis, see [56] for a
+case with λ = (4, 4, 2, 2) ⊢ 12, and [31] for further examples. Following the work of Nguyen [47], it is possible
+to distinguish the Kazhdan–Lusztig basis from a p-canonical basis by adding further combinatorial constraints to
+the optimization problem, such as those defining admissible W-graphs. In all computed examples, we observed
+that the Gram matrix of the dual Kazhdan–Lusztig left cell representation is strictly positive. Consequently, the
+underlying cone is acute. This geometric structure connects naturally to the minimality properties observed in
+Section 4.
+Remark 5.8. For practical reasons, we can rewrite (∗) as As A = APs , where Ps is an unknown matrix with
+non-negative entries. Hence, Problem 5.3 yields a continuous quadratic optimization problem. A remarkable side
+effect of Problem 5.3 is that we obtain base-change matrices as well as representation matrices of 1 + s. In our
+experiments, the main bottleneck is the large number of unknowns of the non-negative matrices, Ps , which are
+known to be sparse in practice for both the Kazhdan–Lusztig left cell basis and Young’s seminormal form. Further
+improvement of the performance could be achieved by imposing several conditions on Ps , resembling the sparsity
+of the Kazhdan–Lusztig basis, which can be easily implemented.
+Example 5.9. Consider the partition λ = (2, 1). We first fix the standard polytabloid basis {v1 , v2 }, which is
+given by:
+                                   1 2       2 3             1 3       2 3
+                            v1 =         −        , v2 =            −       .
+                                   3         1               2         1
+Using the standard invariant form on tabloids, we compute the Gram matrix in this basis to be:
+                                                          
+                                                       2 1
+                                                 G=          .
+                                                       1 2
+The representation matrices for the operators 1 + s1 and 1 + s2 in this basis are:
+                                                                     
+                                               0 −1                1 1
+                                      As1 =            , As2 =            .
+                                               0 2                 1 1
+                                    KAZHDAN–LUSZTIG BASIS AND OPTIMIZATION                                      17
+
+                                                                     
+                                                                 1 x
+   Now, consider a general unitriangular base-change matrix A =         . We compute the action of the operators
+                                                                 0 1
+in the new basis:
+                                                                 
+                                                       0 −2x − 1
+                                          A−1 As1 A =               ,
+                                                       0      2
+                                                       1 − x 1 − x2
+                                                                   
+                                           −1
+                                          A As2 A =                   .
+                                                         1     1+x
+Requiring the resulting matrices to be non-negative enforces the constraint x ∈ [−1, −0.5].
+  We now consider the optimization problem. The objective function is the trace of the transformed Gram matrix:
+                                        f (A) = Tr(At GA) = 4 + 2x + 2x2 .
+We optimize this function over the feasible interval x ∈ [−1, −0.5]:
+   (1) The maximum is attained at x = −1. This yields the Kazhdan–Lusztig left cell representation, with
+       operator matrices:                                     
+                                                 0 1         2 0
+                                                        ,           .
+                                                 0 2         1 0
+       Geometrically (as in Example 2.11), this corresponds to the simple root basis, meaning the polytabloid
+       basis vectors were of the form α and α + β.
+   (2) The minimum is attained at x = −0.5. This yields Young’s seminormal form, with operator matrices:
+                                                              
+                                             0 0        0.5 0.75
+                                                   ,               .
+                                             0 2         1   1.5
+       At this minimum, A is the unique upper unitriangular matrix that diagonalizes G.
+The geometric relationship between these bases is visualized in Figure 5.
+
+                                         (1 + x)α + β
+                                β                                α+β
+
+                                                ω2
+
+
+
+                                                                 ω1
+
+
+                                                                               α
+
+        Figure 5. Invariant cones for x ∈ [−1, −0.5] under operators 1 + s1 , 1 + s2 for the Specht module
+        S (2,1) . The minimal cone given by the fundamental weight basis is also highlighted. The maximal
+        cone is attained for x = −1 and agrees with the Kazhdan–Lusztig basis. For x = −0.5, we obtain
+        Young’s seminormal basis.
+
+  We can generalize the observations of the example in the following theorem.
+Theorem 5.10. The minimum Amin attained in Problem 5.3 is unique and yields the base-change matrix to
+Young’s seminormal basis.
+Proof. We first describe Amin explicitly and then show that it yields the base-change matrix to Young’s seminormal
+basis. The gradient of f is given as
+                                                  ∇f (A) = 2GA.
+We consider ∇f (A∗ ) = 0, and deduce that the strictly upper-triangular part of GA∗ vanishes. Now, using the
+Cholesky decomposition for symmetric positive-definite matrices, we can find L upper triangular such that
+                                                     G = Lt L.
+It follows that LA∗ is a diagonal matrix. Since A∗ is assumed to be upper unitriangular it is unique with this
+property and
+                                               (A∗ )t GA∗ = D,
+18                                  TOM GOERTZEN AND GEORDIE WILLIAMSON
+
+
+for some diagonal matrix D. Since A∗ is unique with this property and Young’s seminormal basis can be
+characterised this way, see [44], we deduce that A∗ yields the base-change matrix to it. Moreover, we have
+(A∗ )−1 As A∗ ≥ 0, since the only non-negative entries in the seminormal form appear on the diagonal and are
+always greater than or equal to −1. It remains to show that the critical point A∗ indeed yields Amin but this
+follows immediately from the positive-definite property of G and the convexity of f .                      □
+
+Remark 5.11. The proof above yields a way to compute the base-change matrix to Young’s seminormal basis by
+means of Gram-Schmidt. This suggests that instead of initialising with the polytabloid basis, we can also start
+with Young’s seminormal form, see the proof of Theorem 5.12 on how to transform the problem. The Gram matrix
+in this case is diagonal and can be efficiently computed, see [23, p.127]. Another positive side effect is that the
+matrices 1 + s in Young’s seminormal basis are sparser compared to the matrices in the polytabloid basis. Note
+that there are other conventions for Young’s seminormal basis in the literature, which are also shown to be upper
+triangular but with non-trivial diagonal, see [1]. Moreover, the Gelfand–Tsetlin basis which agrees with Young’s
+seminormal basis can be generalised and also shown to be upper triangular with regard to certain orders on the
+basis elements, see [20].
+  Computing the maximum in Problem 5.3 turns out to be more challenging. Since f is convex, it follows that the
+maximum is achieved on the boundary of the feasible region. However, for specific cases when we know the Gram
+matrix of the Kazhdan–Lusztig basis and the representation matrices, we can show that it yields a KKT-point.
+Theorem 5.12. For partitions λ = (n, 1), the base-change matrix to the Kazhdan–Lusztig representation yields
+a critical point of the optimization problem in Problem 5.3.
+Proof. We first transform the optimization problem in Problem 5.3 into the following one: Let B denote the
+unitriangular base-change matrix from the polytabloid basis to the Kazhdan–Lusztig basis and consider
+                                            f˜(A) = Trace(At B t GBA)
+subject to
+                                           Cs (A) = A−1 B −1 As BA ≥ 0.
+A maximum Amax to this problem can be transformed into a solution of the former problem by considering
+BAmax . We want to show that the d × d identity matrix A∗ = Id yields a critical point. Since we consider the
+maximum, it follows that it is achieved on the boundary and some of the constraints are active. This means
+we have Cs (A)i,j = 0 for some i, j. Let C denote the set of active constraints consisting of triples (s, i, j) with
+s ∈ S, 1 ≤ i, j ≤ d. We write B −1 AB = Ãs and G̃ = B t GB. The Karush-Kuhn-Tucker conditions, see [3], state
+that a critical point A of the problem satisfies the following identity
+                                                    X
+                                       ∇f˜(A) +           µs,i,j ∇Cs (A)i,j = 0,
+                                                 (s,i,j)∈C
+
+with µs,i,j ≥ 0. We have
+                                              ∇f˜(A)u,w = 2(G̃A)u,w ,
+for 1 < u < w ≤ d, and hence
+                                                   ∇f˜(A∗ ) = 2G̃.
+For the constraints, we have
+                                 ∇Cs (A)u,w = A−1 Ãs Eu,w − A−1 Eu,w A−1 Ãs A,
+where Eu,w is the matrix with 1 in position (u, w) and zero everywhere else. We evaluate at A = A∗ and obtain
+                                   ∇Cs (A∗ ) = Ãs Eu,w − Eu,w Ãs = [Ãs , Eu,w ],
+where [·, ·] denotes the usual Lie bracket/commutator on matrices. For an active constraint (s, i, j) ∈ C, we need
+to consider
+                       (∇Cs (A∗ ))i,j = [Ãs , Eu,w ]i,j = (Ãs )i,u δw,j − (Ãs )w,j δi,u = [Ãts , Ei,j ]u,w ,
+where δi,j denotes the Kronecker-delta. Now, assume we are in the case λ = (n, 1). Then G̃ is the Cartan matrix
+of type An , i.e. G̃i,i+1 = −1 for 1 ≤ i ≤ n − 1. Using the action on the Kazhdan–Lusztig basis, see Example 2.11,
+we have that
+                                              [Ãtsi+1 , Ei,i+1 ] = 2 · Ei,i+1 .
+Thus, we can conclude that A∗ yields a critical point by choosing µsi+1 ,i,i+1 = 1 and setting the remaining
+coefficients to zero.                                                                                     □
+                                    KAZHDAN–LUSZTIG BASIS AND OPTIMIZATION                                          19
+
+
+    6. An Optimization Problem for Computing Canonical Bases of Irreducible sln Modules
+   When considering the Kazhdan–Lusztig basis, it is striking to see the many similarities to canonical bases. In
+his groundbreaking paper [35], Lusztig showed the existence of canonical bases for quantum groups in simply-laced
+types with remarkable non-negativity properties. More precisely, after setting q = 1, one obtains bases for any
+finite-dimensional irreducible module such that the simple raising and lowering operators Ei , Fi act non-negatively.
+Lusztig [38, 39] and Kashiwara [26] extended the definition of the canonical bases using geometric and algebraic
+methods (respectively) to all symmetrizable Kac-Moody algebras. However, the non-negativity of the operator
+actions only persists in symmetric type.
+   Another type of canonical basis was discovered earlier by Gelfand and Tsetlin in type A, see [17]. Here, one
+has explicit formulas for the operators Ei , Fi . Moreover, this basis is characterised by being orthogonal with
+respect to the Shapovalov form, the unique (up to scalar) contravariant symmetric form defined on any irreducible
+module, see also [42]. Furthermore, the operators act non-negatively with respect to the Gelfand–Tsetlin basis.
+Consequently, both the Gelfand–Tsetlin basis and the canonical basis yield invariant cones under the action of
+the operators Ei , Fi . The base-change matrix from the Gelfand–Tsetlin basis to the canonical basis is triangular
+(with regard to some ordering) and coefficients only appear in the same weight space, see [43]. Moreover, we can
+observe that the base-change matrix from the standard monomial basis to the canonical basis (similar to the Sn
+case) is given by parabolic Kazhdan–Lusztig polynomials, see [11, 12].
+   This leads us to the following optimization problem, analogous to the one presented in the previous section.
+   Fix n ∈ N and let λ be a partition with fewer than n parts. We consider the finite-dimensional irreducible
+sln -module V (λ). Let G be the Gram matrix of the Gelfand–Tsetlin basis of V (λ).
+Problem 6.1. Consider the problem of maximizing or minimizing
+                                                  f (B) = Tr(B t GB)
+subject to the constraints:
+    (1) B is lower unitriangular;
+    (2) The operators Ei , Fi in the basis transformed by B are non-negative.
+Let Bmax and Bmin be a maximizer and a minimizer of f under these constraints, respectively.
+   Similarly to Theorem 5.10, we can show that Bmin = I and thus the Gelfand–Tsetlin basis yields the minimum
+in Problem 6.1. Moreover, we can apply again Proposition 5.4, to show that the feasibility region is compact and
+a maximum exists.
+Question 6.2. Which basis does Bmax correspond to?
+Remark 6.3. We have verified that Bmax in Problem 6.1 is unique and yields the base-change matrix to the
+canonical basis (after suitable diagonal scaling) for all sl4 modules V (λ) indexed by partitions λ ⊢ m with m ≤ 10
+and fewer than four parts. The resulting basis coincides (after the same diagonal rescaling) with the canonical
+basis obtained from the algorithm of Leclerc and Toffin [33] for irreducible sln -modules. Beyond low rank, Bmax
+need not coincide with the canonical basis and may instead detect other distinguished positive bases or geometric
+phenomena. Moreover, via the Shapovalov form one may identify V (λ) with its dual, and it is therefore also
+natural to compare Bmax with the dual canonical basis. Other potential candidates include the MV basis and
+dual semicanonical basis, which both differ from the dual canonical basis in general, see [2]. It is known that
+the MV basis also yields an invariant cone. The non-negativity of the action of the operators Ei is proven in [2]
+and by other means one can show the non-negativity of the operators Fi .2 Whether the Chevalley operators act
+non-negatively in the dual semicanonical basis remains open. For the case (4, 4, 2, 2, 0, 0) for sl6 these three bases
+differ and the base-change matrix from the MV to dual canonical and from dual canonical to dual semicanonical
+has only non-negative entries, respectively. In general it is conjectured that the base change from the MV basis
+to the dual canonical basis is given by non-negative integers, see [34, Conjecture 2.15].
+   It might be interesting to test Problem 6.1 in other types. However, in other types (e.g., type D), we do not
+have an explicit construction for a basis which is simultaneously orthogonal and weight-space preserving, see [42].
+
+
+
+
+  2This was communicated by Pierre Baumann and Joel Kamnitzer to the authors.
+20                                    TOM GOERTZEN AND GEORDIE WILLIAMSON
+
+
+                                     Appendix A. Proof of Proposition 5.4
+     For convenience, we restate Proposition 5.4 below.
+Proposition 5.4. Let A1 , . . . , Ar ∈ Rd×d be an irreducible family of matrices, i.e. they share no non-trivial
+common invariant subspace. Then
+                     F = {A ∈ Rd×d | A is upper unitriangular and A−1 Ak A ≥ 0, k = 1, . . . , r}
+is a compact semialgebraic set.
+   The main difficulty in proving Proposition 5.4 is to show boundedness. We use a proof by contradiction,
+assuming that F is unbounded and constructing a non-trivial common invariant subspace. This involves a limit
+cone argument on subsets of the (d − 1)-sphere Sd−1 ⊆ Rd . For this, we need to use the Hausdorff metric defined
+on subsets of A, B ⊆ Sd−1 as
+                                    d(A, B) = max{sup inf d(a, b), sup inf d(a, b)},
+                                                     a∈A b∈B           b∈B a∈A
+
+where d(a, b) = ∥a − b∥ denotes the usual metric induced by the standard Euclidean norm on Rd . We also use the
+following classical result on the topology of the space of compact subsets of a given compact set, e.g. the sphere
+Sd−1 , which can be, for instance, found in [4, Theorem 3.2.4(3)].
+Theorem A.1. The space
+                                      K(Sd−1 ) = {X ⊆ Sd−1 | ∅ ̸= X is compact}
+is compact with respect to the Hausdorff metric. In particular, any sequence of non-empty compact subsets of Sd−1
+has a converging subsequence.
+     We are now equipped to prove Proposition 5.4.
+
+Proof of Proposition 5.4. We first show that F is a closed semialgebraic set. First note that for a unitriangular
+matrix U ∈ Rd×d , the entries of U −1 are polynomials in the entries of U (this follows for example from Cramer’s
+rule). Now, it follows that the inequalities
+                                                 U −1 Ak U ≥ 0
+yield polynomial inequalities that define a closed semialgebraic set. It remains to show that F is bounded. Assume
+that F is unbounded, and consider a sequence Un ∈ F with ∥Un ∥ → ∞ as n → ∞. Here, we take the operator
+norm, i.e.
+                                                 ∥Un ∥ = max ∥Un x∥,
+                                                              ∥x∥=1
+
+where we use the standard Euclidean norm on the right. We derive a contradiction by constructing a non-
+trivial common invariant subspace for the Ak , k = 1, . . . , r. Write un,1 , . . . , un,d for the columns of Un and define
+         un,j
+vn,j = ∥un,j  ∥ for j = 1, . . . , d, yielding the columns of a matrix Vn . After passing to a subsequence if necessary, we
+can assume Vn → V for some upper triangular V . Since at least one ∥un,j ∥ must diverge (otherwise the sequence
+Un is bounded), we get a zero entry on the diagonal of V . Hence, V is singular. Notice that vn,1 = e1 (column
+with one in the first entry and zero everywhere else). It follows that
+                                                 0 ⊊ im V = V Rd ⊊ Rd .
+In the remaining part of the proof, we show that im V spans a non-trivial common invariant subspace for Ak , k =
+1, . . . , r, giving the contradiction. We consider
+                                                Cn = Un Rd≥0 = Vn Rd≥0 ,
+which gives a sequence of proper invariant cones. In order to construct a limit cone C, we first consider the
+compact sets Kn = Cn ∩ Sd−1 . By Theorem A.1, we can assume that Kn → K for some non-empty compact
+K ⊆ Sd−1 . We define C as the convex cone generated by K, i.e.
+                                                      ℓ
+                                                     nX                              o
+                                    C = cone(K) =             ai ki ai ∈ R≥0 , ki ∈ K .
+                                                        i=1
+
+Note that vn,j ∈ Kn for all j, n and since K is closed it follows that vj ∈ K for all j. This implies that
+                                            im V ⊆ spanR (K) = spanR (C).
+The idea is to first show that C is an invariant cone and pointed, i.e. C ∩ −C = {0}, and then show that
+im V = spanR (C). Invariance of C then implies invariance of im V = spanR (C).
+                                       KAZHDAN–LUSZTIG BASIS AND OPTIMIZATION                                      21
+
+
+    C is invariant: We first show that for all x ∈ K and all k = 1, . . . , r, we have Ak x ∈ C. Let x ∈ K and choose
+xn ∈ Kn with xn → x as n → ∞. Since each Cn is invariant under Ak , we have Ak xn ∈ Cn for all n. If Ak x = 0,
+there is nothing to show. Otherwise, since Ak xn → Ak x ̸= 0, we have Ak xn ̸= 0 for all sufficiently large n. Hence
+                                                      Ak x n
+                                                               ∈ Kn
+                                                     ∥Ak xn ∥
+for all sufficiently large n. Passing to the limit and using that Kn → K in the Hausdorff metric, we obtain
+                                                       Ak x
+                                                              ∈ K.
+                                                      ∥Ak x∥
+                                                                              Pℓ
+Thus Ak x ∈ C. Now let x ∈ C. Since C = cone(K), we can write x = i=1 ai ki with ai ∈ R≥0 , ki ∈ K. By the
+first part, Ak ki ∈ C for all i. As C is a convex cone, it follows that
+                                                           ℓ
+                                                           X
+                                                  Ak x =          ai Ak ki ∈ C.
+                                                           i=1
+Hence C is invariant.
+   C is pointed: First note that C ∩ −C yields a common invariant subspace for the Ak . It follows that either
+C∩−C = {0} or C∩−C = Rd . Since the last row of each Un equals etd , it follows that Cn ⊆ {x ∈ Rd | xd ≥ 0} = Hd .
+Likewise, we can conclude that Kn ⊆ Hd and since this property is preserved under Hausdorff limits, it follows that
+K ⊆ Hd and thus C ⊆ Hd . Hence, we have C ∩ −C ⊆ {x ∈ Rd | xd = 0} ⊊ Rd , which implies that C ∩ −C = {0}.
+Thus, C is pointed.
+   im V = spanR (C): We have already seen that im V ⊆ spanR (C). Thus, it suffices to show that spanR (C) ⊆ im V.
+Note that for this it suffices to show that K ⊆ im V . Let x ∈ K and xn ∈ Kn with xn → x. There exist λn,j ≥ 0
+with                                                   X
+                                                 xn =     λn,j vn,j .
+                                                              j
+In order to pass to the limit n → ∞ and get a similar expression for x, we need to show that for each j, λn,j is
+bounded. Since λn,j ≥ 0, this is equivalent to showing that the sequence defined by
+                                                        X
+                                                  Mn =      λn,j
+                                                                   j
+
+is bounded. Assume Mn is unbounded. We consider
+                                      λn,j                    X
+                               µn,j =      ≥ 0 with µn,j ≥ 0,   µn,j = 1.
+                                      Mn                      j
+
+Since the µn,j yield a bounded sequence for each j, we can pass to a convergent subsequence such that
+                                                              X
+                                      µn,j → µj with µj ≥ 0,      µj = 1.
+                                                                             j
+
+It follows that
+                                           xn   X           n→∞
+                                                                   X
+                                              =   µn,j vn,j −→ 0 =   µj vj .
+                                           Mn   j                  j
+                P
+Since µj ≥ 0,       j µj = 1, and ∥vj ∥ = 1 for all j, there exists i with µi > 0 such that
+                                                              X
+                                                   −µi vi =            µj vj ∈ C.
+                                                              j̸=i
+
+Hence, C ∩ −C ̸= {0} contradicting pointedness of C. It follows that Mn is bounded. After passing to a
+subsequence, we can take                                X
+                                     λn,j → λj with x =     λj vj .
+                                                                            j
+  Now, we can conclude the proof. Since K ⊆ im V, we have C ⊆ im(V ). Thus, from the previous steps, we
+conclude that im V = spanR (C) yields a proper invariant subspace, contradicting the irreducibility of the matrix
+family A1 , . . . , Ar . It follows that F is bounded and hence a compact semialgebraic set.                   □
+
+                                                  Acknowledgements
+  This project was supported by the Australian Government through the Australian Research Council’s Discovery
+Projects funding scheme (project DP230102982).
+22                                  TOM GOERTZEN AND GEORDIE WILLIAMSON
+
+
+                                                  References
+ [1]   Sam Armon and Tom Halverson. “Transition matrices between Young’s natural and seminormal represen-
+       tations”. In: Electron. J. Combin. 28.3 (2021), Paper No. 3.15, 34. issn: 1077-8926. doi: 10.37236/10081.
+       url: https://doi.org/10.37236/10081.
+ [2]   Pierre Baumann, Joel Kamnitzer, and Allen Knutson. “The Mirković-Vilonen basis and Duistermaat-Heckman
+       measures”. In: Acta Math. 227.1 (2021). With an appendix by Anne Dranowski, Kamnitzer and Calder
+       Morton-Ferguson, pp. 1–101. issn: 0001-5962,1871-2509. doi: 10 . 4310 / ACTA . 2021 . v227 . n1 . a1. url:
+       https://doi.org/10.4310/ACTA.2021.v227.n1.a1.
+ [3]   Mokhtar S. Bazaraa, Hanif D. Sherali, and C. M. Shetty. Nonlinear programming. Third. Theory and algo-
+       rithms. Wiley-Interscience [John Wiley & Sons], Hoboken, NJ, 2006, pp. xvi+853. isbn: 978-0-471-48600-8.
+       doi: 10.1002/0471787779. url: https://doi.org/10.1002/0471787779.
+ [4]   Gerald Beer. Topologies on closed and closed convex sets. Vol. 268. Mathematics and its Applications. Kluwer
+       Academic Publishers Group, Dordrecht, 1993, pp. xii+340. isbn: 0-7923-2531-1. doi: 10.1007/978-94-015-
+       8149-3. url: https://doi.org/10.1007/978-94-015-8149-3.
+ [5]   Alexandre Beı̆linson and Joseph Bernstein. “Localisation de g-modules”. In: C. R. Acad. Sci. Paris Sér. I
+       Math. 292.1 (1981), pp. 15–18. issn: 0249-6291.
+ [6]   Anders Björner and Francesco Brenti. Combinatorics of Coxeter groups. Vol. 231. Graduate Texts in Math-
+       ematics. Springer, New York, 2005, pp. xiv+363. isbn: 978-3540-442387.
+ [7]   Jonah Blasiak. “Quantum Schur-Weyl duality and projected canonical bases”. In: J. Algebra 402 (2014),
+       pp. 499–532. issn: 0021-8693,1090-266X. doi: 10.1016/j.jalgebra.2013.12.010. url: https://doi.
+       org/10.1016/j.jalgebra.2013.12.010.
+ [8]   Stephen P. Boyd et al. “Distributed Optimization and Statistical Learning via the Alternating Direction
+       Method of Multipliers”. In: Found. Trends Mach. Learn. 3.1 (2011), pp. 1–122. doi: 10.1561/2200000016.
+       url: https://doi.org/10.1561/2200000016.
+ [9]   J.-L. Brylinski and M. Kashiwara. “Kazhdan-Lusztig conjecture and holonomic systems”. In: Invent. Math.
+       64.3 (1981), pp. 387–410. issn: 0020-9910,1432-1297. doi: 10.1007/BF01389272. url: https://doi.org/
+       10.1007/BF01389272.
+[10]   Richard Dipper and Gordon James. “Representations of Hecke algebras of general linear groups”. In: Proc.
+       London Math. Soc. (3) 52.1 (1986), pp. 20–52. issn: 0024-6115,1460-244X. doi: 10.1112/plms/s3-52.1.20.
+       url: https://doi.org/10.1112/plms/s3-52.1.20.
+[11]   Jie Du. “Canonical bases for irreducible representations of quantum GLn ”. In: Bull. London Math. Soc. 24.4
+       (1992), pp. 325–334. issn: 0024-6093,1469-2120. doi: 10.1112/blms/24.4.325. url: https://doi.org/
+       10.1112/blms/24.4.325.
+[12]   Jie Du. “Canonical bases for irreducible representations of quantum GLn . II”. In: J. London Math. Soc.
+       (2) 51.3 (1995), pp. 461–470. issn: 0024-6107,1469-7750. doi: 10 . 1112 / jlms / 51 . 3 . 461. url: https :
+       //doi.org/10.1112/jlms/51.3.461.
+[13]   Ben Elias and Geordie Williamson. “The Hodge theory of Soergel bimodules”. In: Ann. of Math. (2) 180.3
+       (2014), pp. 1089–1136. issn: 0003-486X,1939-8980. doi: 10.4007/annals.2014.180.3.6. url: https:
+       //doi.org/10.4007/annals.2014.180.3.6.
+[14]   Sergey Fomin and Andrei Zelevinsky. “Cluster algebras. I. Foundations”. In: J. Amer. Math. Soc. 15.2
+       (2002), pp. 497–529. issn: 0894-0347,1088-6834. doi: 10.1090/S0894- 0347- 01- 00385- X. url: https:
+       //doi.org/10.1090/S0894-0347-01-00385-X.
+[15]   Francis Y. C. Fung. “On the topology of components of some Springer fibers and their relation to Kazhdan-
+       Lusztig theory”. In: Adv. Math. 178.2 (2003), pp. 244–276. issn: 0001-8708,1090-2082. doi: 10.1016/S0001-
+       8708(02)00072-5. url: https://doi.org/10.1016/S0001-8708(02)00072-5.
+[16]   A. M. Garsia and T. J. McLarnan. “Relations between Young’s natural and the Kazhdan-Lusztig representa-
+       tions of Sn ”. In: Adv. in Math. 69.1 (1988), pp. 32–92. issn: 0001-8708. doi: 10.1016/0001-8708(88)90060-
+       6. url: https://doi.org/10.1016/0001-8708(88)90060-6.
+[17]   I. M. Gel’fand and M. L. Cetlin. “Finite-dimensional representations of the group of unimodular matrices”.
+       In: Doklady Akad. Nauk SSSR (N.S.) 71 (1950), pp. 825–828.
+[18]   J. Gibson, L. T. Jensen, and G. Williamson. “Calculating the p-canonical basis of Hecke algebras”. In:
+       Transform. Groups 28.3 (2023), pp. 1121–1148. issn: 1083-4362,1531-586X. doi: 10.1007/s00031- 023-
+       09799-z. url: https://doi.org/10.1007/s00031-023-09799-z.
+[19]   Tom Goertzen. canonical-basis-optimizer. https://github.com/TomGoertzen/canonical-basis-optimizer.
+       GitHub repository. 2026.
+                                                     REFERENCES                                                     23
+
+
+[20]   Ali Haidar and Oded Yacobi. “Relations between generalised Gelfand-Tsetlin and Kazhdan-Lusztig bases of
+       Sn ”. In: Proceedings of the 37th Conference on Formal Power Series and Algebraic Combinatorics (Sapporo).
+       Vol. 93B. Séminaire Lotharingien de Combinatoire. 2025, pp. 1–12.
+[21]   Ryoshi Hotta. “On Springer’s representations”. In: J. Fac. Sci. Univ. Tokyo Sect. IA Math. 28.3 (1981),
+       863–876 (1982). issn: 0040-8980.
+[22]   James E. Humphreys. Reflection groups and Coxeter groups. Vol. 29. Cambridge Studies in Advanced Math-
+       ematics. Cambridge University Press, Cambridge, 1990, pp. xii+204. isbn: 0-521-37510-X. doi: 10.1017/
+       CBO9780511623646. url: https://doi.org/10.1017/CBO9780511623646.
+[23]   Gordon James and Adalbert Kerber. The representation theory of the symmetric group. Vol. 16. Encyclopedia
+       of Mathematics and its Applications. With a foreword by P. M. Cohn, With an introduction by Gilbert de
+       B. Robinson. Addison-Wesley Publishing Co., Reading, MA, 1981, pp. xxviii+510. isbn: 0-201-13515-9.
+[24]   Lars Thorge Jensen. “The ABC of p-cells”. In: Selecta Math. (N.S.) 26.2 (2020), Paper No. 28, 46. issn:
+       1022-1824,1420-9020. doi: 10.1007/s00029-020-0552-1. url: https://doi.org/10.1007/s00029-020-
+       0552-1.
+[25]   Lars Thorge Jensen and Geordie Williamson. “The p-canonical basis for Hecke algebras”. In: Categorification
+       and higher representation theory. Vol. 683. Contemp. Math. Amer. Math. Soc., Providence, RI, 2017, pp. 333–
+       361. isbn: 978-1-4704-2460-2. doi: 10.1090/conm/683. url: https://doi.org/10.1090/conm/683.
+[26]   M. Kashiwara. “On crystal bases of the Q-analogue of universal enveloping algebras”. In: Duke Math. J.
+       63.2 (1991), pp. 465–516. issn: 0012-7094,1547-7398. doi: 10.1215/S0012-7094-91-06321-0. url: https:
+       //doi.org/10.1215/S0012-7094-91-06321-0.
+[27]   Masaki Kashiwara and Toshiyuki Tanisaki. “Parabolic Kazhdan-Lusztig polynomials and Schubert varieties”.
+       In: J. Algebra 249.2 (2002), pp. 306–325. issn: 0021-8693,1090-266X. doi: 10.1006/jabr.2000.8690. url:
+       https://doi.org/10.1006/jabr.2000.8690.
+[28]   David Kazhdan and George Lusztig. “Representations of Coxeter groups and Hecke algebras”. In: Invent.
+       Math. 53.2 (1979), pp. 165–184. issn: 0020-9910,1432-1297. doi: 10.1007/BF01390031. url: https://doi.
+       org/10.1007/BF01390031.
+[29]   David Kazhdan and George Lusztig. “Schubert varieties and Poincaré duality”. In: Geometry of the Laplace
+       operator (Proc. Sympos. Pure Math., Univ. Hawaii, Honolulu, Hawaii, 1979). Vol. XXXVI. Proc. Sympos.
+       Pure Math. Amer. Math. Soc., Providence, RI, 1980, pp. 185–203. isbn: 0-8218-1439-7.
+[30]   S. V. Kerov. “W -graphs of representations of symmetric groups”. In: vol. 123. Differential geometry, Lie
+       groups and mechanics, V. 1983, pp. 190–202.
+[31]   Martina Lanini and Peter J. McNamara. “Singularities of Schubert varieties within a right cell”. In: SIGMA
+       Symmetry Integrability Geom. Methods Appl. 17 (2021), Paper No. 070, 9. issn: 1815-0659. doi: 10.3842/
+       SIGMA.2021.070. url: https://doi.org/10.3842/SIGMA.2021.070.
+[32]   Alain Lascoux and Marcel-Paul Schützenberger. “Polynômes de Kazhdan & Lusztig pour les grassmanni-
+       ennes”. In: Young tableaux and Schur functors in algebra and geometry (Toruń, 1980). Vol. 87-88. Astérisque.
+       Soc. Math. France, Paris, 1981, pp. 249–266.
+[33]   Bernard Leclerc and Philippe Toffin. “A simple algorithm for computing the global crystal basis of an
+       irreducible Uq (sln )-module”. In: Internat. J. Algebra Comput. 10.2 (2000), pp. 191–208. issn: 0218-1967,1793-
+       6500. doi: 10.1142/S0218196700000042. url: https://doi.org/10.1142/S0218196700000042.
+[34]   Alexis Leroux-Lapierre. “Category O and asymptotic characters”. In: arXiv e-prints, arXiv:2507.16215 (July
+       2025), arXiv:2507.16215. doi: 10.48550/arXiv.2507.16215. arXiv: 2507.16215 [math.RT].
+[35]   G. Lusztig. “Canonical bases arising from quantized enveloping algebras”. In: J. Amer. Math. Soc. 3.2 (1990),
+       pp. 447–498. issn: 0894-0347,1088-6834. doi: 10.2307/1990961. url: https://doi.org/10.2307/1990961.
+[36]   G. Lusztig. “Comments on my papers”. In: arXiv e-prints, arXiv:1707.09368 (July 2017), arXiv:1707.09368.
+       doi: 10.48550/arXiv.1707.09368. arXiv: 1707.09368 [math.RT].
+[37]   G. Lusztig. “Left cells in Weyl groups”. In: Lie group representations, I (College Park, Md., 1982/1983).
+       Vol. 1024. Lecture Notes in Math. Springer, Berlin, 1983, pp. 99–111. isbn: 3-540-12725-9. doi: 10.1007/
+       BFb0071433. url: https://doi.org/10.1007/BFb0071433.
+[38]   G. Lusztig. “Quivers, perverse sheaves, and quantized enveloping algebras”. In: J. Amer. Math. Soc. 4.2
+       (1991), pp. 365–421. issn: 0894-0347,1088-6834. doi: 10.2307/2939279. url: https://doi.org/10.2307/
+       2939279.
+[39]   George Lusztig. Introduction to quantum groups. Vol. 110. Progress in Mathematics. Birkhäuser Boston,
+       Inc., Boston, MA, 1993, pp. xii+341. isbn: 0-8176-3712-5.
+[40]   T. P. McDonough and C. A. Pallikaros. “On relations between the classical and the Kazhdan-Lusztig rep-
+       resentations of symmetric groups and associated Hecke algebras”. In: J. Pure Appl. Algebra 203.1-3 (2005),
+       pp. 133–144. issn: 0022-4049,1873-1376. doi: 10.1016/j.jpaa.2005.03.015. url: https://doi.org/10.
+       1016/j.jpaa.2005.03.015.
+24                                                    REFERENCES
+
+
+[41]    Thomas Mejstrik and Vladimiar Yu. Protasov. “Constructive solution of the common invariant cone prob-
+        lem”. In: arXiv e-prints, arXiv:2505.01229 (May 2025), arXiv:2505.01229. doi: 10 . 48550 / arXiv . 2505 .
+        01229. arXiv: 2505.01229 [cs.NA].
+[42]    A. I. Molev. “Gelfand-Tsetlin bases for classical Lie algebras”. In: Handbook of algebra. Vol. 4. Vol. 4. Handb.
+        Algebr. Elsevier/North-Holland, Amsterdam, 2006, pp. 109–170. isbn: 978-0-444-52213-9. doi: 10.1016/
+        S1570-7954(06)80006-9. url: https://doi.org/10.1016/S1570-7954(06)80006-9.
+[43]    Alexander Molev and Oksana Yakimova. “Monomial bases and branching rules”. In: Transform. Groups
+        26.3 (2021), pp. 995–1024. issn: 1083-4362,1531-586X. doi: 10.1007/s00031-020-09585-1. url: https:
+        //doi.org/10.1007/s00031-020-09585-1.
+[44]    G. E. Murphy. “A new construction of Young’s seminormal representation of the symmetric groups”. In: J.
+        Algebra 69.2 (1981), pp. 287–297. issn: 0021-8693. doi: 10.1016/0021- 8693(81)90205- 2. url: https:
+        //doi.org/10.1016/0021-8693(81)90205-2.
+[45]    Hiroshi Naruse. “On a relation between Specht module and left cell module of Hecke algebra of type An−1 ”.
+        Preprint, 2025 updated version of 1994 manuscript.
+[46]    Hiroshi Naruse. “On an isomorphism between Specht module and left cell of Sn ”. In: Tokyo J. Math. 12.2
+        (1989), pp. 247–267. issn: 0387-3870. doi: 10.3836/tjm/1270133181. url: https://doi.org/10.3836/
+        tjm/1270133181.
+[47]    Van Minh Nguyen. “Type A admissible cells are Kazhdan-Lusztig”. In: Algebr. Comb. 3.1 (2020), pp. 55–105.
+        issn: 2589-5486. doi: 10.5802/alco.91. url: https://doi.org/10.5802/alco.91.
+[48]    V. Yu. Protasov. “When do several linear operators share an invariant cone?” In: Linear Algebra Appl.
+        433.4 (2010), pp. 781–789. issn: 0024-3795,1873-1856. doi: 10.1016/j.laa.2010.04.006. url: https:
+        //doi.org/10.1016/j.laa.2010.04.006.
+[49]    Markus Schweighofer. “Optimization of polynomials on compact semialgebraic sets”. In: SIAM J. Optim.
+        15.3 (2005), pp. 805–825. issn: 1052-6234,1095-7189. doi: 10 . 1137 / S1052623403431779. url: https :
+        //doi.org/10.1137/S1052623403431779.
+[50]    Jean-Pierre Serre. Linear representations of finite groups. French. Vol. Vol. 42. Graduate Texts in Mathe-
+        matics. Springer-Verlag, New York-Heidelberg, 1977, pp. x+170. isbn: 0-387-90190-6.
+[51]    Wolfgang Soergel. “Kazhdan-Lusztig polynomials and a combinatoric[s] for tilting modules”. In: Represent.
+        Theory 1 (1997), pp. 83–114. issn: 1088-4165. doi: 10 . 1090 / S1088 - 4165 - 97 - 00021 - 6. url: https :
+        //doi.org/10.1090/S1088-4165-97-00021-6.
+[52]    John R. Stembridge. “Admissible W -graphs”. In: Represent. Theory 12 (2008), pp. 346–368. issn: 1088-4165.
+        doi: 10.1090/S1088-4165-08-00336-1. url: https://doi.org/10.1090/S1088-4165-08-00336-1.
+[53]    Richard S. Sutton and Andrew G. Barto. Reinforcement Learning: An Introduction. Second. The MIT Press,
+        2018. url: http://incompleteideas.net/book/the-book-2nd.html.
+[54]    Gregory S. Warrington. “Equivalence classes for the µ-coefficient of Kazhdan-Lusztig polynomials in Sn ”. In:
+        Exp. Math. 20.4 (2011), pp. 457–466. issn: 1058-6458,1944-950X. doi: 10.1080/10586458.2011.565260.
+        url: https://doi.org/10.1080/10586458.2011.565260.
+[55]    B. W. Westbury. “The representation theory of the Temperley-Lieb algebras”. In: Math. Z. 219.4 (1995),
+        pp. 539–565. issn: 0025-5874,1432-1823. doi: 10.1007/BF02572380. url: https://doi.org/10.1007/
+        BF02572380.
+[56]    Geordie Williamson. “A reducible characteristic variety in type A”. In: Representations of reductive groups.
+        Vol. 312. Progr. Math. Birkhäuser/Springer, Cham, 2015, pp. 517–532. isbn: 978-3-319-23442-7. doi: 10.
+        1007/978-3-319-23443-4\_19. url: https://doi.org/10.1007/978-3-319-23443-4_19.
+[57]    Geordie Williamson and Tom Braden. “Modular intersection cohomology complexes on flag varieties”. In:
+        Math. Z. 272.3-4 (2012), pp. 697–727. issn: 0025-5874,1432-1823. doi: 10.1007/s00209-011-0955-y. url:
+        https://doi.org/10.1007/s00209-011-0955-y.
+     T.G.: School of Mathematics and Statistics, University of Sydney, NSW 2006, Australia
+     Email address: tom.goertzen@sydney.edu.au
+
+     G.W.: School of Mathematics and Statistics, University of Sydney, NSW 2006, Australia
+     Email address: g.williamson@sydney.edu.au
+

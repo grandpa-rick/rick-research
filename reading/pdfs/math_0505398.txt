@@ -1,0 +1,1369 @@
+                                            THE CRYSTAL STRUCTURE ON THE SET OF MIRKOVIĆ-VILONEN
+                                                                 POLYTOPES
+arXiv:math/0505398v2 [math.QA] 9 Jan 2006
+
+
+
+
+                                                                                      JOEL KAMNITZER
+
+
+                                                   Abstract. In an earlier work, we proved that MV polytopes parameterize both Lusztig’s
+                                                   canonical basis and the Mirković-Vilonen cycles on the Affine Grassmannian. Each of these
+                                                   sets has a crystal structure (due to Kashiwara-Lusztig on the canonical basis side and due
+                                                   to Braverman-Finkelberg-Gaitsgory on the MV cycles side). We show that these two crystal
+                                                   structures agree. As an application, we consider a conjecture of Anderson-Mirković which
+                                                   describes the BFG crystal structure on the level of MV polytopes. We prove their conjecture
+                                                   for sln and give a counterexample for sp6 . Finally we explain how Kashiwara data can be
+                                                   recovered from MV polytopes.
+
+
+
+
+                                                                                          Contents
+
+                                            1.     Introduction                                                                                  2
+                                            1.1.    Anderson-Mirkovic conjecture                                                                 4
+                                            1.2.    Additional combinatorial structure                                                           4
+                                            Acknowledgements                                                                                     5
+                                            2.     Notation                                                                                      5
+                                            3.     Crystal structure via canonical basis                                                         5
+                                            3.1.    Pseudo-Weyl polytopes                                                                        6
+                                            3.2.    MV polytopes                                                                                 6
+                                            3.3.    Canonical basis                                                                              7
+                                            3.4.    Crystal structure on the canonical basis                                                     8
+                                            3.5.    Crystal structure on the canonical basis                                                     8
+                                            3.6.    Crystal structure on MV polytopes                                                            8
+                                            4.     Crystal structure via MV cycles                                                               10
+                                            4.1.    MV cycles                                                                                    10
+                                            4.2.    J-relative MV cycles                                                                         11
+                                            4.3.    Crystal structure                                                                            14
+                                            4.4.    Relative chamber weights                                                                     14
+                                            5.     Anderson-Mirković conjecture                                                                 16
+                                            Date: January 21, 2020.
+                                                                                               1
+2                                        JOEL KAMNITZER
+
+    5.1.    The conjecture                                                                      16
+    5.2.    BZ data and the AM conjecture                                                       17
+    5.3.    j-close Lie algebras                                                                18
+    5.4.    Counterexample for sp6                                                              20
+    5.5.    Open questions                                                                      22
+    6.     Additional combinatorial structure                                                   22
+    6.1.    Kashiwara involution                                                                22
+    6.2.    Finite crystals                                                                     23
+    6.3.    Kashiwara data                                                                      24
+    References                                                                                  27
+
+
+
+                                        1. Introduction
+
+   Let g∨ be a complex semisimple Lie algebra. A g∨ -crystal is a combinatorial object cor-
+responding to a representation of g∨ . A particularly important crystal is the crystal B(∞)
+corresponding to the Verma module of g∨ of highest weight 0. There are a number of ways to
+realize this crystal. Historically, the first construction of this crystal used Kashiwara’s crystal
+basis for U−∨ as the underlying set of the crystal. This description is representation theoretic,
+involving the upper triangular part of the quantized universal enveloping algebra of g∨ .
+   More recently, Braverman-Finkelberg-Gaitsgory [BG, BFG] gave a geometric description
+of this crystal where the underlying set is the set of Mirković-Vilonen cycles on the affine
+Grassmannian for the group G, where G is the simply connected, semisimple group dual to
+g∨ . In [A], Anderson proposed studying these cycles by means of their moment map images,
+which he called MV polytopes.
+   In [K], we gave an explicit characterization of these polytopes and showed that they describe
+both MV cycles and Lusztig’s canonical basis for U−∨ (which is the same as Kashiwara’s crystal
+basis). Thus, we have bijections
+                                         B ←→ P ←→ M
+where B denotes the canonical basis, P denotes the set of MV polytopes, and M denotes the
+set of MV cycles.
+    Our main result is the following.
+Theorem A (Theorem 4.7). Via these bijections, we get two crystal structures on the set of
+MV polytopes. These two crystal structures agree.
+
+  We believe that this theorem shows the naturality and importance of the crystal structure
+on the set of MV polytopes. The idea of constructing B(∞) using the set of MV polytopes is
+due to Anderson-Mirković.
+  Alternatively, one can say Theorem 4.7 proves that the above bijection B → M is the
+unique isomorphism of crystals between the canonical basis and the set of MV cycles (the
+                            THE CRYSTAL STRUCTURE ON THE SET OF MIRKOVIĆ-VILONEN POLYTOPES                        3
+
+
+
+                                                                                              −α∨
+                                                                                                2
+                                                                                                    −α∨
+                                                                                                      1
+
+
+
+
+PSfrag replacements
+
+
+
+
+                                         Figure 1. A portion of the sp4 B(∞) crystal.
+
+
+                 existence and uniqueness of such an isomorphism follows from a uniqueness theorem for B(∞),
+                 see [BFG, KS]). The explicit construction of this isomorphism answers a question posed by
+                 Braverman-Gaitsgory [BG].
+                   The crystal structure on MV polytopes is fairly easy to describe. Let P be an MV polytope.
+                 Since an MV polytope is a pseudo-Weyl polytope, it comes with a map w 7→ µw from the Weyl
+                 group onto its vertices (see 3.1). The crystal operator fj acts on P to produce the unique MV
+                 polytope with the vertex µw unchanged if sj w < w and with the vertex µe shifted by −α∨          j.
+                 The rest of the vertices of fj · P are determined by the tropical Plücker relations (section 3.2).
+                 Figure 1 shows with a portion of the crystal graph of MV polytopes for G = Sp4 .
+                   This description is immediate from the canonical basis side (Theorem 3.5). We simply
+                 combine the way that Lusztig data of canonical basis elements changes under crystal operators
+                 (Proposition 3.4) with the relationship between the Lusztig datum of a canonical basis element
+                 and the lengths of edges of the corresponding MV polytopes (Theorem 3.2).
+                    It is more difficult to show that the MV cycle world gives rise to the same crystal structure.
+                 The crystal operator fj of [BFG] is defined by factoring an open part of each MV cycle Z
+                 as a product A × B, where A is an MV cycle for the rank 1 Levi subgroup Gj and B is a
+                 “relative MV cycle”. The action of fj is defined by its action on A (sections 4.2, 4.3). To
+                 relate this geometric procedure to the combinatorial one outlined above, we show that the
+                 generic values of certain constructible functions on Z only depend on their generic values on
+                 B (Proposition 4.9) and hence are invariant under the crystal operator. On the MV polytope
+4                                        JOEL KAMNITZER
+
+level, this shows that certain vertices (namely the ones described above) do not change under
+the crystal operator. This allows us to establish the equivalence of the two crystal structures
+(Theorem 4.7).
+
+1.1. Anderson-Mirkovic conjecture. Inspired by the BFG crystal structure on MV cycles,
+Anderson-Mirković conjectured a crystal structure on MV polytopes (see section 5). This
+crystal structure is similar, but more specific than the one described above (see Proposition
+5.3, Example 5.2, and Corollary 5.6), so it is very interesting to examine the validity of this
+conjecture. Their conjecture was one of the main motivations for this work.
+Theorem B. The Anderson-Mirkovic conjecture holds for sln but fails for sp6 .
+
+  To prove that the conjecture holds for sln we use a certain inductive argument which allows
+us to use the tropical Plucker relations in a systematic manner (Theorem 5.5). For sp6 we
+present a counterexample in section 5.4.
+
+1.2. Additional combinatorial structure. The crystal B(∞) has additional combinatorial
+structure. We close the paper by considering how some of this combinatorial structure is
+reflected in the MV polytope model.
+   Kashiwara [Kas] showed that there is an involution ∗ of the set B(∞) and hence an ad-
+ditional family of crystal operators defined by twisting the original crystal operators by the
+Kashiwara involution. We show that in the MV polytope model, the Kashiwara involution
+corresponds to the map P 7→ −P of negating a polytope and that the twisted crystal structure
+corresponds to acting on the highest vertex as opposed to the lowest vertex.
+   Another combinatorial structure is the notion of Kashiwara data. Consider the crystal B(λ)
+corresponding to the finite dimensional representation of highest weight λ. The Kashiwara
+(or string) datum of an element of this crystal with respect to a reduced word i for w0 is
+the sequence of lengths of steps needed to reach the bottom of the crystal by applying the
+lowering operators fi1 , fi2 , . . . . This notion was introduced by Kashiwara [Kas] and Berenstein-
+Zelevinsky [BZ1].
+  The MV polytope model for B(λ) consists of those polytopes whose highest weight is λ
+and which fit inside conv(W · λ). These MV polytopes encode their own Kashiwara data in a
+natural way.
+Theorem C. A reduced word i determines a path along the edge of any MV polytope. The
+Kashiwara datum of an MV polytope P ∈ B(λ) with respect to i is the sequence of heights of
+the midpoints of the edges along this path.
+
+   This result was inspired by Morier-Genoud’s theorem [M] describing the Schützenberger
+involution in terms of Lusztig and Kashiwara data. However, we do not make use of her result.
+Our proof uses Berenstein-Zelevinsky’s observation [BZ3] relating change of parametrization
+of Kashiwara data with the tropical Plücker relations.
+  Note that there is another family of Kashiwara data given by considering raising crystal
+operators. In a sense, this is the more natural family to consider since it gives the notion of
+Kashiwara data on B(∞). Unfortunately, this raising Kashiwara data is not easily expressed
+            THE CRYSTAL STRUCTURE ON THE SET OF MIRKOVIĆ-VILONEN POLYTOPES                            5
+
+in terms of MV polytopes — in particular it is not a linear function of the BZ datum
+                                                                                  S M• . To
+describe this Kashiwara data one needs to use double BZ data indexed by the set i W · Λi ×
+W · Λi as explained in [BZ3]. We do not know of any way to relate this double BZ data to
+MV polytopes.
+
+Acknowledgements. The encouragement and help of my advisor Allen Knutson was im-
+portant at many stages of this project. I thank Jared Anderson for explaining his conjecture
+to me and for useful conversations about MV polytopes. I also benefited from conversations
+with Arkady Berenstein, Alexander Braverman, Misha Kogan, Alexander Postnikov, and Pe-
+ter Tingley. I am also grateful to Allen Knutson and Peter Tingley for their careful reading of
+this text. In the course of this work, I was supported by an NSERC postgraduate scholarship
+and an AIM five-year fellowship.
+
+                                            2. Notation
+
+  Let G be a connected simply-connected semisimple complex group.
+  Let T be a maximal torus of G and let X ∗ = Hom(T, C× ), X∗ = Hom(C× , T ) denote the
+weight and coweight lattices of T . Let ∆ ⊂ X ∗ denote the set of roots of G. Let W = N (T )/T
+denote the Weyl group.
+   Let B be a Borel subgroup of G containing T . Let α1 , . . . , αr and α∨                 ∨
+                                                                               1 , . . . , αr denote the
+simple roots and coroots of G with respect to B. Let N denote the unipotent radical of B. Let
+Λ1 , . . . , Λr be the fundamental weights. Let I = {1, . . . , r} denote the vertices of the Dynkin
+diagram of G. Let aij = hα∨   i , αj i denote the Cartan matrix.
+   Let s1 , . . . , sr ∈ W denote the simple reflections. Let e denote the identity in W and let w0
+denote the longest element of W . Let m denote the length of w0 or equivalently the number
+of positive roots. We will also need the Bruhat order on W , which we denote by ≥.
+   We also use ≥ for the usual partial order on X∗ , so that µ ≥ ν if and only if µ − ν is a sum
+of positive coroots. More generally, we have the twisted partial order ≥w , where µ ≥w ν if
+and only if w−1 · µ ≥ w−1 · ν.
+  Let tR := X∗ ⊗ R (the Lie algebra of the compact form of T ). For each w, we extend ≥w to
+a partial order on tR , so that β ≥w α if and only if hβ − α, w · Λi i ≥ 0 for all i.
+  For each i ∈ I, let ψi : SL2 → G be denote the ith root subgroup of G.
+                                                                                             
+  For w ∈ W , let w denote the lift of w to G, defined using the lift of si := ψi         0 1    .
+                                                                                          −1 0
+
+  A reduced word for an element w ∈ W is a sequence of indices i = (i1 , . . . , ik ) ∈ I k such
+that w = si1 · · · sik is a reduced expression. In this paper, reduced word will always mean
+reduced word for w0 .
+  If X is any variety, we write Comp(X) for the set of components of X.
+
+                         3. Crystal structure via canonical basis
+
+  We begin by reviewing some notions from [K] concerning MV polytopes.
+            PSfrag replacements
+
+6                                        JOEL KAMNITZER
+
+                                              µs 2 s 1                   µs 1 s 2 s 1
+                                                         s2 s1 ·Λ1
+
+                                                                 s1 s2 ·Λ2
+                                           s2 ·Λ2                                µs 1 s 2
+                                                              s1 ·Λ1
+                                  µs 2
+                                         Λ1
+                                                     Λ2
+                                         µe                       µs 1
+
+                          Figure 2. A pseudo-Weyl polytope for SL3 .
+
+3.1. Pseudo-Weyl polytopes. A Weyl group translate w · Λi of a fundamental weight is
+called a chamber weight of level i. The collection of all chamber weights is denoted Γ =
+{w · Λi : w ∈ W, i ∈ I}.
+                                    
+   We say that a collection M• = Mγ γ∈Γ of integers satisfies the edge inequalities if
+                                               X
+(1)                         Mw·Λi + Mwsi ·Λi +   aji Mw·Λj ≤ 0,
+                                                             j
+
+for all i ∈ I and w ∈ W .
+  Given such a collection, we can form the pseudo-Weyl polytope P (M• ) := {α ∈ tR :
+hα, γi ≥ Mγ for all γ}. In [K], we showed that such polytopes come with a map w 7→ µw from
+the Weyl group onto the vertices of the polytope such that
+(2)                                hµw , w · Λi i = Mw·Λi .
+                                    
+This collection of coweights µ• = µw w∈W is called the GGMS datum of the pseudo-Weyl
+polytope. Moreover, we have that
+                            P (M• ) = {α ∈ tR : α ≥w µw for all w ∈ W }.
+Figure 2 shows an example of a pseudo-Weyl polytope for G = SL3 with vertices and chamber
+weights labelled.
+
+3.2. MV polytopes. Let w ∈ W, i, j ∈ I be such that wsi > w, wsj > w, and i 6= j. We say
+that a collection Mγ γ∈Γ satisfies the tropical Plücker relation at (w, i, j) if aij = 0 or if
+aij = aji = −1 and
+(3)            Mwsi ·Λi + Mwsj ·Λj = min(Mw·Λi + Mwsi sj ·Λj , Mwsj si ·Λi + Mw·Λj ).
+There are also conditions for the other possible values of aij , aji . We leave out these cases
+since they will not be used in this paper. See [K] for these cases.
+                                            
+   We say that a collection M• = Mγ γ∈Γ satisfies the tropical Plücker relations if it
+satisfies the tropical Plücker relation at each (w, i, j).
+    A collection M• of integers is called a BZ datum of coweight (µ1 , µ2 ) if:
+      (i) M• satisfies the tropical Plücker relations.
+            THE CRYSTAL STRUCTURE ON THE SET OF MIRKOVIĆ-VILONEN POLYTOPES                             7
+
+       (ii) M• satisfies the edge inequalities (1).
+      (iii) If µ• is the GGMS datum of P (M• ), then µe = µ1 and µw0 = µ2 .
+  If M• is a BZ datum of coweight (µ1 , µ2 ), then P (M• ) is called an MV polytope of
+coweight (µ1 , µ2 ).
+  In [A], Anderson defined MV polytopes to be the moment map images of the MV cycles. In
+[K], using that definition, we proved that they were of the form P (M• ) for M• a BZ datum.
+Here, we are starting with the polytopes, so we prefer to define them this way.
+  There is an action of X∗ on tR by translation. If M• is a BZ datum of coweight (µ1 , µ2 ) then
+ν + P (M• ) = P (M•′ ) where Mγ′ = Mγ + hν, γi. In particular, M•′ is a BZ datum of coweight
+(µ1 + ν, µ2 + ν). Hence we have an action of X∗ on the set of BZ datum and on the set of MV
+polytopes.
+   The orbit of an MV polytope of coweight (µ1 , µ2 ) is called a stable MV polytope of
+coweight µ1 − µ2 . Note that a stable MV polytope of coweight µ has a unique representative
+of coweight (ν + µ, ν) for all coweights ν. Let P denote the set of stable MV polytopes.
+   Let i = (i1 , . . . , im ) be a reduced word for w0 . Let wki = si1 · · · sik . We define the i-Lusztig
+datum of any MV polytope P (M• ) to be the vector of non-negative integers n• = (n1 , . . . , nm ),
+defined by
+                                                                X
+(4)                             nk = −Mwi ·Λi − Mwi ·Λi −          aji Mwi ·Λj .
+                                       k−1   k           k   k             k
+                                                                 j6=i
+
+As explained in [K], i determines a path e = µwi , µwi , . . . , µwm i = w0 through the 1-skeleton
+                                                       0    1
+of the polytope. The integers (n1 , · · · , nm ) are the lengths of the edges along this path, in the
+sense that
+(5)                                  µw i − µw i             i
+                                                       = nk wk−1 · α∨
+                                                                    ik .
+                                        k        k−1
+
+
+  Note that the i-Lusztig datum of an MV polytope is invariant under the action of X∗ and
+hence the i-Lusztig datum of a stable MV polytope is well-defined. On the other hand, the
+GGMS datum µ• of a stable MV polytope is defined only up to simultaneous shift µ• 7→ µ• +ν.
+Proposition 3.1 ([K]). For any reduced word i, the map P → Nm defined by taking i-Lusztig
+datum is a bijection.
+
+3.3. Canonical basis. Recall that g∨ is the Lie algebra whose root system is dual to that of
+G. In particular, the weight lattice of g∨ is X∗ . Let B denote Lusztig’s canonical basis for U−∨ ,
+the lower triangular part of the quantized universal enveloping algebra of g∨ . Lusztig showed
+that a choice of reduced word i for w0 gives rise to a bijection φi : B → Nm (see [L1, section
+2] or [BZ3, Proposition 4.2] for more details). Following Berenstein-Zelevinsky, we call φi (b)
+the i-Lusztig datum of b.
+   In [K], we proved that MV polytopes parameterize the canonical basis. This used the work
+of Berenstein-Zelevinsky [BZ3].
+Theorem 3.2. There is a coweight preserving bijection b 7→ P (b) between the canonical basis
+B and the set Pof stable MV polytopes. Under this bijection, the i-Lusztig datum of b equals
+the i-Lusztig datum of P (b).
+8                                         JOEL KAMNITZER
+
+   In other words to find the i-Lusztig datum of b, we can just look at the lengths of the edges
+in P (b) along the path determined by i.
+
+3.4. Crystal structure on the canonical basis. For our purposes, a crystal is a set C
+along with structure maps
+              ej : C → C ∪ {0}, fj : C → C ∪ {0}, for each j ∈ I, and wt : C → X∗ ,
+which satisfy the following axioms.
+       (i) If b ∈ C, j ∈ I, and ej · b 6= 0, then wt(ej · b) = wt(b) + α∨
+                                                                        j.
+      (ii) If b ∈ C, j ∈ I, and fj · b 6= 0, then wt(fj · b) = wt(b) − α∨
+                                                                        j.
+            ′                              ′
+     (iii) b = ej · b if and only if fj · b = b.
+  The “weight” function wt takes values in X∗ , the weight lattice of g∨ , so that these are
+actually crystal for representations of g∨ .
+    Note that if we are dealing with the crystal B(∞), then we will never have fj · b = 0.
+
+3.5. Crystal structure on the canonical basis. Following from Kashiwara’s work on crys-
+tal bases, Lusztig proved the following result.
+Theorem 3.3 ([L2]). There exists a crystal whose underlying set is Lusztig’s canonical basis
+B and whose wt function coincides with the usual coweight function on the canonical basis.
+
+  For our purposes, the key aspect of this crystal structure is that, as long as i is chosen
+correctly, it is easy to see how the i-Lusztig datum changes under the application of fj .
+Proposition 3.4 ([L2], [BZ3, Prop. 3.6]). Let j ∈ I and let i be a reduced word with i1 = j.
+Let b ∈ B and let n• be its i-Lusztig datum. Then,
+      (i) fj · b has i-Lusztig datum (n1 + 1, n2 . . . , nm ).
+     (ii) If n1 = 0, then ej · b = 0. Otherwise, ej · b has i-Lusztig datum (n1 − 1, n2 , . . . , nm ).
+
+3.6. Crystal structure on MV polytopes. Since we have a bijection (Theorem 3.2) be-
+tween the canonical basis and the set of stable MV polytopes, the crystal structure on the
+canonical basis gives a crystal structure on P. We call this the LBZ (Lusztig-Berenstein-
+Zelevinsky) crystal structure.
+  To describe this crystal structure, we will choose a representative [P ] ∈ P of some coweight
+(µ1 , µ2 ). Then we will define fj · P and ej · P as MV polytopes of coweights (µ1 − α∨     j , µ2 )
+             ∨
+and (µ1 + αj , µ2 ). In other words, we will always be moving the bottom vertex µe of the MV
+polytope. Note that [fj · P ], [ej · P ] will be stable MV polytopes of coweights µ1 − µ2 ∓ α∨j as
+expected.
+Theorem 3.5. Let P be an MV polytope with GGMS datum µ• .
+      (i) fj · P is the unique MV polytope whose set of vertices µ′• satisfies
+                             µ′e = µe − α∨      ′
+                                         j and µw = µw if sj w < w.
+               THE CRYSTAL STRUCTURE ON THE SET OF MIRKOVIĆ-VILONEN POLYTOPES                   9
+
+      (ii) ej · P = 0 if and only if µe = µsj . Otherwise, ej · P is the unique MV polytope whose
+           set of vertices µ′• satisfies
+                             µ′e = µe + α∨      ′
+                                         j and µw = µw if sj w < w.
+
+Proof. Note that it suffices to prove the half of this theorem that deals with fj . Also note that
+the MV polytope fj · P is determined by its vertices {µ′w : sj w < w} ∪ {µ′e } since to determine
+an MV polytope we only need to give the vertices along a path corresponding to a particular
+reduced word (this follows from Theorem 3.1). Moreover, by assumption, µ′e = µe −α∨      j . Hence
+                                                               ′
+it suffices to prove that for all w ∈ W with sj w < w, then µw = µw .
+   Let w ∈ W be such that sj w < w. Then there exists a reduced word i and an l such that
+i1 = j and w = wli . Let (n1 , . . . , nm ) be the i-Lusztig datum of P . By Proposition 3.4, the
+i-Lusztig datum of fj · P is (n1 + 1, n2 , . . . , nm ). Then the length formula (5), shows that
+µ′wi = µwi for k = 1, . . . , l. In particular, µ′w = µw as desired.                           
+  k        k
+
+
+   Theorem 3.5 implies that if P = P (M• ) and if fj · P = P (M•′ ), then MΛ′ j = MΛj − 1
+and Mγ′ = Mγ whenever γ = w · Λi for some w such that sj w < w (these γ are called j-
+relative chamber weights). The rest of the Mγ′ (and hence the rest of the vertices of fj · P )
+are determined by the tropical Plücker relations. However, this is quite non-explicit as it
+involves recursively solving many (min, +) equations. Hence it is interesting to have a formula
+which explicitly determines the rest of the Mγ′ . The Anderson-Mirković conjecture which we
+examine in section 5 can be viewed a solution to this problem (also see Proposition 5.3). In
+particular, for g∨ = sln , we give an explicit formula in Corollary 5.6.
+Example 3.6. Consider G = SL3 . Then X∗ = {(a, b, c) ∈ Z3 : a + b + c = 0} and X ∗ =
+Z3 /Z · (1, 1, 1). We can write Γ = {1, 2, 3, 12, 13, 23} since we identify chamber weights with
+proper subsets of {1, 2, 3} (for example, 12 is the weight (1, 1, 0) ∈ X ∗ ). Consider the MV
+polytope P with BZ datum
+                           M1 = M2 = M3 = M12 = M13 = M23 = −1.
+This polytope has GGMS datum
+                        µe = (−1, 0, 1), µs1 = (0, −1, 1), µs2 = (−1, 1, 0),
+                      µs1 s2 = (1, −1, 0), µs2 s1 = (0, 1, −1), µw0 = (1, 0, −1).
+
+
+
+
+  So if M•′ , µ′• , denote the BZ and GGMS data of f1 · P , then by Theorem 3.5,
+                        µ′e = µe − α∨                ′
+                                    1 = (−2, 1, 1), µs1 = µs1 = (0, −1, 1),
+                        µ′s1 s2 = µs1 s2 = (1, −1, 0), µ′w0 = µw0 = (1, 0, −1),
+                      M1′ = M1 − 1 = −2, M2′ = M2 = −1, M3′ = M3 = −1,
+                                ′               ′
+                               M12 = M12 = −1, M23 = M23 = −1.
+10                                       JOEL KAMNITZER
+
+
+
+
+     Now, we use the tropical Plücker relation (see (3))
+                              ′
+                             M13 + M2′ = min(M1′ + M23
+                                                    ′
+                                                       , M3′ + M12
+                                                                ′
+                                                                   ),
+              ′ = −2. Hence µ′ = (−2, 2, 0) and µ′
+to find that M13             s2                  s2 s1 = (−1, 2, −1).
+
+
+
+
+                            4. Crystal structure via MV cycles
+
+4.1. MV cycles. We begin by recalling some definitions from [K], where we give more dis-
+cussion about them.
+   Let K = C((t)) denote the field of Laurent series and let O = C[[t]] denote the ring of power
+series. We define the affine Grassmannian to be the left quotient Gr = G(O) \ G(K). Note
+that we have a right action of G(K) on Gr.
+  A coweight µ ∈ X∗ gives a homomorphism C× → T and hence an element of Gr. We denote
+the corresponding element tµ .
+     For w ∈ W , let Nw = wN w−1 . For w ∈ W and µ ∈ X∗ define the semi-infinite cells
+                                           µ
+(6)                                       Sw := tµ Nw (K).
+                               
+   Given any collection µ• = µw w∈W of coweights, we can form the GGMS stratum
+                                            \
+                                                  µw
+(7)                               A(µ• ) :=     Sw   .
+                                                  w∈W
+
+  Fix a high weight vector vΛi in each fundamental representation VΛi of G. For each chamber
+weight γ = w · Λi , let vγ = w · vΛi . Since G acts on VΛi , G(K) acts on VΛi ⊗ K.
+   For each γ ∈ Γ define the function Dγ by:
+                                     Dγ : Gr → Z
+(8)
+                                          [g] 7→ val(g · vγ )
+  The functions Dγ have a simple structure with respect to the semi-infinite cells. To see this
+note that if γ = w · Λi , then vγ is invariant under Nw . This immediately implies the following
+lemma.
+Lemma 4.1 ([K]). Let w ∈ W . The function Dw·Λi takes the constant value hµ, w · Λi i on
+ µ
+Sw . In fact,
+                    µ
+                   Sw = {L ∈ Gr : Dw·Λi (L) = hµ, w · Λi i for all i}.
+           THE CRYSTAL STRUCTURE ON THE SET OF MIRKOVIĆ-VILONEN POLYTOPES                     11
+
+  Let M• be a collection of integers. Then we consider the joint level set of the functions D• ,
+
+(9)                      A(M• ) := {L ∈ Gr : Dγ (L) = Mγ for all γ}.
+
+  Lemma 4.1 shows that if µ• is related to M• by (2), then A(µ• ) = A(M• ).
+   Let µ1 , µ2 be coweights with µ1 ≤ µ2 . A component of Seµ1 ∩ Sw
+                                                                  µ2
+                                                                    0 is called an MV cycle
+of coweight (µ1 , µ2 ).
+Theorem 4.2 ([K]). Let M• be a BZ datum of coweight (µ1 , µ2 ). Then A(M• ) is an MV
+cycle of coweight (µ1 , µ2 ). Moreover, all MV cycles arise this way.
+  Conversely, if Y = A(M• ) is an MV cycle, then
+                         Φ(Y ) := conv {µ ∈ X∗ : tµ ∈ Y } = P (M• ).
+                                                         
+
+
+   Thus we get a coweight preserving bijection between MV cycles and polytopes, where one
+direction is to take an MV polytope to the closure of the associated GGMS stratum and where
+the other direction is to take the moment map image Φ(Y ) of the MV cycle Y .
+  In general if Y ⊂ X is irreducible and f : X → S is a constructible function, then there
+exists a dense constructible subset U of Y such that f is constant on U . In this situation, the
+value of f on U is called the generic value of f on Y .
+   Using this language, Theorem 4.2 says that if A is an MV cycle and Mγ is the generic value
+of Dγ on A, then M• is a BZ datum.
+                                                                                       µ    µ+ν
+  Note that X∗ acts on Gr by ν ·L := L·tν . Since T normalizes Nw , we see that ν ·Sw    = Sw   .
+                            µ1    µ2                                µ1 +ν     µ2 +ν
+So if A is a component of Se ∩ Sw0 , then ν · A is a component of Se      ∩ Se      . So X∗ acts
+on the set of all MV cycles. The orbit of an MV cycle of coweight (µ1 , µ2 ) is called a stable
+MV cycle of coweight µ1 − µ2 . Note that a stable MV cycle of coweight µ has a unique
+representative of coweight (ν + µ, ν) for any coweight ν. Let M denote the set of stable MV
+cycles and let M(µ) denote the set of those of coweight µ.
+
+4.2. J-relative MV cycles. Now we introduce the Braverman-Finkelberg-Gaitsgory crys-
+tal structure on the set of MV cycles. Their key idea is to write each MV cycle as a pair
+consisting of a MV cycle for a rank 1 Levi subgroup and an MV cycle relative to the corre-
+sponding standard parabolic subgroup. It will be convenient to work more generally (as they
+do) and consider such a decomposition with respect to any standard parabolic subgroup, or
+equivalently with respect to a subset J ⊂ I.
+   Fix a subset J ⊂ I. Let ∆J ⊂ ∆ be the root subsystem generated by the simple roots
+{αj : j ∈ J}. Let P J be the standard parabolic subgroup of G whose Lie algebra consists of
+all root spaces gα with α ∈ ∆+ ∪ ∆J . Let N J be the nilpotent radical of P J .
+  Let GJ = P J /N J be the Levi group corresponding to J. Note that the maximal torus
+T of G maps isomorphically into this quotient to become a maximal torus of GJ . Also, let
+NJ− be the subgroup of G whose Lie algebra contains all weight spaces gα for α ∈ ∆−
+                                                                                  J . Then
+  −      J
+NJ ⊂ P and maps isomorphically into GJ under the quotient. The image of B under this
+quotient is denoted BJ and its unipotent radical is denoted NJ .
+12                                        JOEL KAMNITZER
+
+   There is a canonical splitting GJ → P J of this quotient. Under this splitting, the image of
+NJ is the subgroup of G (also denoted NJ ) whose Lie algebra contains all weight spaces gα
+for α ∈ ∆+J . Let WJ denote the Weyl group of GJ . Under this splitting, it is identified with
+the subgroup of W generated by {sj : j ∈ J}. Let v ∈ W denote the long element of WJ .
+  Let GrJ be the affine Grassmannian of GJ . For w ∈ WJ we have the unipotent subgroup
+Nw,J = wNJ w−1 . Note that Nv,J = NJ− . For w ∈ WJ and µ ∈ X∗ , let Sw,Jλ   denote the
+corresponding semi-infinite cell in GrJ .
+  For each λ ∈ X∗ , we have the restriction map qJλ : Svλ → GrJ which on the level of
+C-points is given by qJλ (tλ · g) = tλ · ḡ, where ḡ denotes the image of g ∈ Nv (K) in the quotient
+GJ (K). These qJλ do not patch together to define a morphism from Gr to GrJ (see [BG]).
+However, as a slight abuse of notation we will usually drop by the superscript on the qJ since
+λ will be obvious from the context.
+Proposition 4.3. Let w ∈ WJ . Then
+                                         µ            µ
+                                    qJ (Sw ∩ Svλ ) = Sw,J    λ
+                                                          ∩ Sv,J .
+
+Proof. Let R ∈ Sw   λ . Then R = [tλ g] for some g ∈ N (K). Also R = [tµ h] for some h ∈ N (K).
+                                                      v                                   w
+Hence there exists r ∈ G(O) such that rtλ g = tµ h. But we see that r ∈ P (K) since all the
+rest of the factors in this equation are. So we see that r̄tλ ḡ = tµ h̄ with r ∈ GJ (O). Hence
+                              µ
+qJ (R) = [tλ ḡ] = [tµ h̄] ∈ Sw,J as desired.
+     To see that this map is onto, we use the splitting GJ → G to provide a splitting for qJλ . 
+
+  For the remainder of this section µ1 , λ, µ2 will denote coweights such that µ1 ≤ λ, λ ≤v µ1 ,
+                                                                     µ2
+λ ≤v µ2 , µ2 ≤w0 λ. These conditions are equivalent to Seµ1 ∩ Svλ ∩ Sw 0 6= ∅. We will abbreviate
+these inequalities as
+                                       µ1 ≤ve λ ≤w  v µ2 .
+                                                     0
+
+
+     When restricted appropriately, the map qJ is the projection of a product.
+Lemma 4.4 ([BFG]). Let λ ≤w                              λ
+                          v µ2 ∈ X∗ . Then, for any L ∈ Sv,J , the map
+                            0
+
+
+                         λ
+                        Sv,J × (qJ−1 (L) ∩ Sw
+                                            µ2
+                                              0
+                                                ) → Svλ ∩ Sw
+                                                           µ2
+                                                             0
+
+                                      (L · g, R) 7→ R · g where g ∈ NJ− (K)
+is an isomorphism.
+                                                                                µ2
+  In other words, the action of NJ− (K) identifies the fibres of qJ : Svλ ∩ Sw          λ
+                                                                                 0 → Sv,J in a
+                                    λ          −                              −1         µ2
+consistent manner. So if L1 , L2 ∈ Sv,J , g ∈ NJ (K) with L1 · g = L2 , then qJ (L1 ) ∩ Sw 0 and
+ −1          µ2
+qJ (L2 ) ∩ Sw0 are isomorphic by the action of g and this isomorphism does not depend on the
+choice of g.
+                                                                              µ2          µ2
+  Note that qJ−1 (tλ ) ⊂ Seλ by Proposition 4.3. So we see that qJ−1 (tλ ) ∩ Sw      λ
+                                                                                0 ⊂ Se ∩ Sw0 and
+hence is finite dimensional. Hence all the fibres are finite dimensional.
+                 λ . We say that two components B of q −1 (L )∩S µ2 and B of q −1 (L )∩S µ2
+  Let L1 , L2 ∈ Sv,J                                1    J    1   w0        2    J   2    w0
+are called base-equivalent if there exists g ∈ NJ− (K) such that L1 · g = L2 and B2 = B1 · g.
+           THE CRYSTAL STRUCTURE ON THE SET OF MIRKOVIĆ-VILONEN POLYTOPES                       13
+
+A base-equivalence class of such components is called a J-relative MV cycle of coweight
+(λ, µ2 ).
+             λ . By the above lemma, no two components of q −1 (L) ∩ S µ2 are base-equivalent.
+   Let L ∈ Sv,J                                                  J         w0
+                                        µ2
+So the set of components of qJ−1 (L) ∩ Sw 0 is in bijection with  the set of J-relative MV cycles
+of coweight (λ, µ2 ).
+Proposition 4.5. Let µ1 ≤ve λ ≤w
+                               v µ2 . The following map is a bijection:
+                                 0
+
+
+  Comp(Seµ1 ∩ Svλ ∩ Sw
+                     µ2
+                       0
+                         ) → GJ -MV cycles of cwt (µ1 , λ) × J-rel. MV cycles of cwt (λ, µ2 )
+                        Z 7→ (qJ (Z), [Z ∩ qJ−1 (L)]), for any L ∈ qJ (Z)
+                                                                   µ1
+Proof. By Proposition 4.3, R ∈ Seµ1 ∩ Svλ if and only if qJ (R) ∈ Se,J    λ . Hence under the
+                                                                       ∩ Sv,J
+                                           µ1    λ ,
+isomorphism in Lemma 4.4, for any L ∈ Se,J ∩ Sv,J
+                         µ1
+                       (Se,J    λ
+                             ∩ Sv,J ) × (qJ−1 (L) ∩ Sw
+                                                     µ2
+                                                       0
+                                                                           µ2
+                                                         ) ≃ Seµ1 ∩ Svλ ∩ Sw 0
+                                                                               .
+
+  If X, Y are varieties, then the map
+                Comp(X) × Comp(Y ) → Comp(X × Y )                       (A, B) 7→ A × B
+is a bijection, whose inverse is given by
+                                    Z 7→ (π1 (Z), Z ∩ π1−1 (a))
+where π1 : X × Y → X is the projection, a ∈ π1 (Z), and where we identify π1−1 (a) with Y .
+                                    µ1     λ , X × Y = S µ1 ∩ S λ ∩ S µ2 , and π = q , except
+  This is our situation, with X = Se,J ∩ Sv,J              e     v     w0         1 J
+that we do not have a “Y ”, just a consistent way of identifying the fibres of qJ .        
+
+   Suppose that L ∈ Sv,J λ and Z is a component of q −1 (L) ∩ S µ2 . Let ν ∈ X . So L · tν ∈ S λ+ν
+                                                       J       w0             ∗               v,J
+                                               µ2 +ν
+and A · tν is a component of qJ−1 (L · tν ) ∩ Sw 0   . This commutes   with base-equivalence  and
+so X∗ acts on the set of J-relative MV cycles. The orbit of a J-relative MV cycle of coweight
+(λ, µ2 ) is called a stable J-relative MV cycle of coweight µ2 −λ. The set of stable J-relative
+MV cycles of coweight µ is denoted MJ (µ2 − λ).
+   Suppose that Z is a MV cycle of coweight (µ1 , µ2 ). Then there is a unique λ such that
+Z ∩ Svλ is dense in Z. In fact λ = µv where µ• denotes the GGMS datum of Z. Moreover,
+Z ∩ Seµ1 ∩ Svλ ∩ Sw
+                  µ2                      µ1     λ     µ2
+                    0 is a component of Se ∩ Sv ∩ Sw0 . Actually, the methods of [K] show that
+                       µ1    λ    µ2
+any component of Se ∩ Sv ∩ Sw0 arises this way from a unique choice of MV cycle Z. This
+is because if we fix a reduced word i for w0 such that wki = v, then
+                                                       [
+                                   Seµ1 ∩ Svλ ∩ Sw
+                                                 µ2
+                                                   0
+                                                     =    Ai (n• )
+
+where the union is over all i-Lusztig datum n• of coweight µ2 −µ1 such that kl=1 nl βli = λ−µ1 .
+                                                                           P
+Theorem 5.2 in [K] showed that the closure of each of these pieces is an MV cycle.
+  So we have a bijection
+                                                        [
+            MV cycles of coweight (µ1 , µ2 ) →                       Comp(Seµ1 ∩ Svλ ∩ Sw
+                                                                                        µ2
+                                                                                          0
+                                                                                            ).
+                                                            w
+                                                   µ1 ≤ve λ≤v 0 µ2
+14                                           JOEL KAMNITZER
+
+     Thus we get the following.
+
+Theorem 4.6 ([BFG]). Taking orbits under X∗ , the above argument and previous proposition
+gives us a bijection
+                                   [
+                      M(µ) →             MJ (λ) × MJ (µ − λ).
+                                                 w
+                                          0≤ve λ≤v 0 µ
+
+where MJ is the set of MV cycles for GJ .
+
+  We are supposed to think of this map as being the decomposition of M with respect to the
+Levi subgroup G∨      ∨
+               J of G .
+
+
+4.3. Crystal structure. We are ready to define the BFG crystal structure. First, suppose
+that G is a rank 1 group with I = {j}. Then M(λ) consists of one element for any λ ≥ 0. So
+it is trivial to define crystal operators
+
+                          ej : M(λ) → M(λ + αj ), fj : M(λ) → M(λ − αj )
+by setting ej , fj to be the obvious maps, except in the case that λ + αj  0, in which case we
+set ej (A) = 0.
+     More explicitly, the only MV cycle of coweight (µ1 , µ2 ) is Seµ1 ∩ Sw
+                                                                          µ2
+                                                                            0 and we define fj ·
+                 µ1 −α∨
+Seµ1 ∩ Sw
+        µ2
+          0 := Se
+                      j      µ2
+                          ∩ Sw 0.
+
+   Now that we have defined the crystal structure for rank 1 groups, we can extend it to
+general G. Let j ∈ I. Consider the decomposition of Theorem 4.6 with J = {j}. Then GJ
+is a rank 1 group. So we have a well-defined crystal structure on stable MV cycles for GJ .
+Then, we define fj , ej on stable MV cycles for G by defining them to act on the first factor in
+the decomposition of Theorem 4.6.
+   Braverman-Finkelberg-Gaitsgory proved that this defines a crystal structure which is iso-
+morphic to the crystal for the Verma module and hence it is isomorphic to the LBZ crystal
+structure on the set of MV polytopes. The goal of the rest of this section is to prove that the
+map Y 7→ Φ(Y ) achieves this isomorphism.
+
+Theorem 4.7. Under the bijection between MV polytopes and MV cycles, the LBZ and BFG
+crystal structures agree.
+
+4.4. Relative chamber weights. It is necessary to understand better the J-relative MV
+cycles. We say that γ is a J-relative chamber weight if γ = w · Λi for some i ∈ I and for
+some w which is a maximal length representative of the left coset WJ w. Let ΓJ denote the
+set of J-relative chamber weights.
+
+Lemma 4.8. Let γ be a J-relative chamber weight. Then the following hold.
+       (i) hα∨j , γi ≤ 0 for all j ∈ J.
+      (ii) If g ∈ NJ− , then gvγ = vγ .
+              THE CRYSTAL STRUCTURE ON THE SET OF MIRKOVIĆ-VILONEN POLYTOPES                        15
+
+Proof. (i) Since γ ∈ ΓJ , γ = w · Λi for some i ∈ I and some w which is a maximal length
+representative of the left coset WJ w. So if j ∈ J, then sj w < w. Hence w−1 · α∨
+                                                                                j is a negative
+coroot. So
+                              hw−1 · α∨                ∨
+                                      j , Λi i ≤ 0 ⇒ hαj , w · Λi i ≤ 0
+as desired.
+  (ii) It suffices to show that Ej · vγ = 0 for all j ∈ J, since these generate the Lie algebra of
+NJ− (here Ej denotes a non-zero element of the −αj weight space of g).
+  Consider the jth copy of sl2 inside g acting on VΛi . Since γ is a Weyl orbit of the highest
+weight, vγ is a extremal vector for this action. However, hα∨
+                                                            j , γi ≤ 0, so it cannot be a highest
+weight vector. Hence it is a lowest weight vector and so Ej · vγ = 0.                          
+Proposition 4.9. Let γ be a J-relative chamber weight. Suppose that B1 , B2 are two base-
+equivalent J-relative MV cycles. Then the generic value of Dγ on B1 equals the generic value
+of Dγ on B2 .
+   Moreover, let Z be a component of S1µ1 ∩ Svλ ∩ Sw
+                                                   µ2
+                                                     0 and let L ∈ qJ (Z). Then the generic
+value of Dγ on Z equals the generic value of Dγ on Z ∩ qJ−1 (L).
+
+Proof. Since B1 , B2 are base-equivalent, there exists g ∈ NJ− (K) such that B1 · g = B2 . So it
+suffices to show that Dγ (R) = Dγ (R · g) for all R ∈ Gr.
+  Suppose that R = [h] and recall that Dγ ([h]) = val(h · vγ ). So Dγ ([h] · g) = val(hg · vγ ). By
+the second part of Lemma 4.8, we see that g · vγ = vγ and hence the result follows.
+   For the second part, note that if L1 , L2 ∈ qJ (Z), then qJ−1 (L1 ), qJ−1 (L2 ) are base equivalent.
+Hence the first half of this proposition shows that the generic value of Dγ on Z ∩ qJ−1 (L) does
+not depend on L ∈ qJ (Z). Let k denote this value. So for each L ∈ qJ (Z), we have a dense set
+UL of Z ∩ qJ−1 (L) on which Dγ equals k. Since each UL is dense in the fibre over L, U = ∪L UL
+is dense in Z. So we have an dense set U in Z on which Dγ assumes the value k. Hence the
+generic value of Dγ on Z is k.                                                                       
+
+  We are now in a position to complete our proof.
+
+Proof of Theorem 4.7. Let µ1 ≤ µ2 and let Y be an MV cycle of coweight (µ1 , µ2 ). So by
+Theorem 4.2, Y = A(M• ) for some BZ datum M• . Let µ• be the associated GGMS datum.
+   Let Y ′ = fj · Y be the image of Y under the BFG crystal operator. Let M•′ and µ′• denote
+its BZ and GGMS data. We would like to show that fj · P (M• ) = P (M•′ ) where fj denotes
+the LBZ crystal operator. By Theorem 3.5, it suffices to prove that if γ is a j-relative chamber
+weight, then Mγ′ = Mγ .
+  We will use the above results with J = {j} and will abbreviate {j} by j. Note that v = sj .
+                                 µw
+Let λ = µsj . Since A(M• ) = ∩w Sw  , we see that Z := Y ∩ Seµ1 ∩ Ssλj ∩ Sw
+                                                                          µ2
+                                                                            0 is dense in Y .
+
+   Let A = qj (Z). Choose L ∈ A and let B = Z ∩ qj−1 (L). So Z corresponds to (A, [B])
+                                                      µ1
+in Proposition 4.5. We know that A is a component of S1,j ∩ Ssλj ,j which is irreducible, so
+      µ1
+A = S1,j ∩ Ssλj ,j .
+16                                            JOEL KAMNITZER
+
+                        µ1 −α∨                         µ1 −α∨
+     Let A′ = fj · A = S1,j  j
+                                 ∩ Ssλj ,j . Fix L′ ∈ S1,j  j
+                                                                ∩ Ssλj ,j . So L′ = L · g for some g ∈ Nj− (K).
+                                                                                          µ1 −α∨  µ2
+Then the definition of the BFG crystal structure says that Z ′ := Y ′ ∩ Se           j
+                                                                                        ∩ Ssλj ∩ Sw 0
+corresponds to the pair (A′ , [B · g]) = (A′ , [B]) in the bijection of Proposition 4.5.
+  Let γ be a j-relative chamber weight. The generic value of Dγ on Z ′ equals the generic
+value of Dγ on B · g by Proposition 4.9. Also, B · g and B are base-equivalent, so also by
+Proposition 4.9, the generic value of Dγ on B · g equals the generic value of Dγ on B. Finally
+another application of Proposition 4.9 shows that the generic value of Dγ on B equals the
+generic value of Dγ on Z. So the generic value of Dγ on Z ′ equals the generic value of Dγ on
+Z. Since Z ′ , Z are dense in Y ′ , Y , we conclude that Mγ′ = Mγ as desired.               
+
+
+
+                              5. Anderson-Mirković conjecture
+
+5.1. The conjecture. Anderson-Mirković gave a conjectural description of a crystal structure
+on MV polytopes. We learnt of this conjecture from personal communication with Anderson
+in May 2003. We begin by stating their conjecture.
+     Fix j ∈ I and let W − := {w ∈ W : sj w < w}, W + := {w ∈ W : sj w > w}.
+   Let P = conv(µ• ) be an MV polytope. Let c = MΛj − Msj ·Λj − 1 and let r : tR → tR
+be defined by r(α) = sj · α + cα∨                                      ∨
+                                j . This reflection takes µsj to µe − αj . Now we define
+ ′                    ′
+P = AMj · P = conv(µ• ) to be the smallest pseudo-Weyl polytope such that
+
+        (i) µ′w = µw for all w ∈ W − ,
+       (ii) µ′e = µe − α∨
+                        j,
+      (iii) P contains µw for all w ∈ W + , and
+              ′
+
+      (iv) if w ∈ W − is such that hµw , αj i ≥ c, then P ′ contains r(µw ).
+
+Note that if w ∈ W − and hµw , αj i < c, then r(µw ) w µw and so there is no way for r(µw ) to
+be in P ′ .
+  Hence the vertices that stay the same in this crystal structure are exactly those that stay
+the same in the LBZ=BFG crystal structure. The rest of the vertices are adjusted so as to
+contain both the old polytope and the images of some of the fixed vertices under r.
+
+Conjecture 5.1 (Anderson-Mirković). For any MV polytope P and any j ∈ I, AMj · P is an
+MV polytope. Moreover AMj · P = fj · P where fj denotes the BFG crystal operator.
+
+   The definition of AMj only asks for the smallest pseudo-Weyl polytope and so does not make
+any reference to the tropical Plücker relations. Thus, in the cases where the conjecture holds,
+we get a more explicit picture than for the LBZ crystal structure. Moreover, the conjecture
+gives a simple method for inductively generating all of the MV polytopes without reference to
+the tropical Plücker relations. This was one of the original motivations of Anderson-Mirković.
+   We will show that the conjecture holds for a class of Lie algebras including sln , but that it
+fails for sp6 .
+           THE CRYSTAL STRUCTURE ON THE SET OF MIRKOVIĆ-VILONEN POLYTOPES                         17
+
+Example 5.2. We continue from Example 3.6. In this case we see that c = −1, so the
+reflected vertices are r(0, −1, 1) = (−2, 1, 0), r(1, −1, 0) = (−2, 2, 0), r(1, 0, −1) = (−1, 2, −1).
+The minimal pseudo-Weyl polytope containing these vertices is the polytope we previously
+calculated.
+
+
+
+
+5.2. BZ data and the AM conjecture. We begin by rephrasing the AM conjecture to fit
+with the language of BZ datum. Let M• be a BZ datum and let j ∈ I. Let Γj = ∪i W − · Λi
+be the set of j-relative chamber weights and let Γj = Γ \ Γj . Let M•′ be defined by
+                              (
+                               Mγ , if γ ∈ Γj
+(10)                    Mγ′ =
+                               min Mγ , Msj ·γ + chα∨
+                                                          
+                                                    j , γi , if γ ∈ Γj .
+Here c is as in the definition of AMj .
+  Note that by this definition MΛ′ j = min(MΛj , MΛj − 1) = MΛj − 1 .
+Proposition 5.3. Suppose that M•′ satisfies the edge inequalities. Then P (M•′ ) = AMj ·
+P (M• ).
+
+Proof. Since M•′ satisfies the edge inequalities, P ′ := P (M•′ ) is a pseudo-Weyl polytope. So
+to prove this proposition, we must show that P ′ satisfies condition (i)-(iv) in the definition of
+AMj and that it is the minimal pseudo-Weyl polytope satisfying those conditions.
+   It is clear that P ′ satisfies conditions (i) and (ii), so now we consider (iii), (iv). Let µ′•
+denote the GGMS datum of P ′ . In general to show that ν ∈ P ′ , we will show that ν ≥v µ′v for
+all v ∈ W . This is how we will establish (iii) and (iv) (with the role of ν played by µw , r(µw )
+respectively).
+  Let w ∈ W + and let v ∈ W . Then for any γ = v · Λi , Mγ′ ≤ Mγ . Hence µ′v ≤v µv . Since
+P is a pseudo-Weyl polytope, µw ≥v µv . So µw ≥v µ′v for all v ∈ W . Hence µw ∈ P ′ and so
+condition (iii) holds.
+  Let w ∈ W − such that hµw , αj i ≥ c. Let d = hµw , αj i − c. So d ≥ 0 and r(µw ) = µw − dα∨
+                                                                                             j.
+                                         ′
+We would like to show that r(µw ) ∈ P . To do this we will first show that r(µw ) ≥sj w µsj w ,
+then that r(µw ) ≥v µv for all v ∈ W + , and finally that r(µw ) ≥v µv for all v ∈ W − .
+  Let i ∈ I. Let γ = sj w · Λi . We want to show that hr(µw ), γi ≥ Mγ′ . We deal with two
+cases.
+  Suppose that γ ∈ Γj . Then hα∨
+                               j , γi ≤ 0 by Lemma 4.8. So
+
+                            hr(µw ), γi = hµw , γi − dhα∨
+                                                        j , γi ≥ hµw , γi.
+But hµw , γi ≥ Mγ since µw ≥sj w µsj w . Also Mγ = Mγ′ . Hence hr(µw ), γi ≥ Mγ′ as desired.
+  Suppose that γ ∈ Γj . Then
+                hr(µw ), γi = hsj · µw + cα∨                            ∨         ′
+                                           j , sj w · Λi i = Mw·Λi + chαj , γi ≥ Mγ ,
+18                                             JOEL KAMNITZER
+
+as desired.
+     So hr(µw ), sj w · Λi i ≥ Ms′ j w·Λi for all i. Hence r(µw ) ≥sj w µ′sj w .
+  Now for all v ∈ W − , µw ≥v µv . Note that α ≥v β ⇔ r(α) ≥sj v r(β) and so r(µw ) ≥sj v
+r(µv ). So by above r(µw ) ≥sj v µ′sj v for all v ∈ W − .
+  Also r(µw ) − µw = −dα∨                  −                 ∨
+                              j . Let v ∈ W . By Lemma 4.8, αj ≤v 0. So we see that
+r(µw ) ≥v µv = µ′v for all v ∈ W − .
+   Since W − ∪ sj W − = W we see that r(µw ) ≥ µ′v for all v ∈ W . This shows that condition
+(iv) is satisfied.
+     So P ′ satisfies (i)-(iv).
+ To see that it is minimal let P (M•′′ ) be a pseudo-Weyl polytope satisfying (i)-(iv).     Then
+MΛj = MΛj − 1 and Mγ′′ = Mγ for all γ ∈ Γj .
+ ′′
+
+     By (iii), µw ∈ P (M•′′ ) for all w ∈ W + . So we see that Mγ′′ ≤ Mγ for all γ ∈ Γj .
+     We would also like to show that Mγ′′ ≤ Msj ·γ + chα∨
+                                                        j , γi if γ ∈ Γj .
+   If there exists w ∈ W − such that w · Λi = sj · γ and hα∨                              ′′
+                                                           j , µw i ≥ c then r(µw ) ∈ P (M• ) by
+                        ′′
+(iv). So hr(µw ), γi ≥ Mγ . But
+                                       hr(µw ), γi = Msj ·γ + chα∨
+                                                                 j , γi
+
+and so we get the desired conclusion.
+   If such a w does not exist, then we can find w ∈ W − such that w·Λi = sj ·γ and hα∨
+                                                                                     j , µw i < c.
+In this case,
+                         Mγ ≤ hµw , γi < hr(µw ), γi = Msj ·γ + chα∨
+                                                                   j , γi
+and so Mγ′′ ≤ Msj ·γ + chα∨
+                          j , γi as desired.
+ Hence we see that Mγ′ ≥ Mγ′′ for all γ. So P ′ ⊂ P (M•′′ ). Hence P ′ is minimal and so
+AMj · P = P ′ as desired.                                                             
+
+5.3. j-close Lie algebras. Let j ∈ I. We say that g∨ is j-close if there exists a function
+H : Γj → Z, such for any chamber weight γ ∈ Γj with γ 6= Λj , there exists v ∈ W and i, k ∈ I
+such that
+                      vsk > v, vsi > v, sj v = vsk , aik = aki = −1, vsi · Λi = γ,
+                                    and H(γ) > H(δ) where δ = v · Λk .
+
+  Figure 3 contains a picture of these chamber weights and Weyl group elements. We label an
+edge of the hexagon by the unique chamber weight whose corresponding hyperplane contains
+that edge but no other vertex of the hexagon.
+   If the j-close condition holds, then the action of fj is easy to calculate by an inductive
+procedure. This is exploited in the proof of Theorem 5.5. We also have a definition of j-close
+for non-simply laced groups, but it is more complicated so we omit it.
+Lemma 5.4. For any j, sln is j-close.
+            THE CRYSTAL STRUCTURE ON THE SET OF MIRKOVIĆ-VILONEN POLYTOPES                             19
+
+Proof. In this case, I = {1, . . . , n − 1} and W = Sn . Also Λi = (1, . . . , 1, 0, . . . , 0) and so we
+identify W · Λi with the set of i element subsets of {1, . . . , n}.
+  Let j ∈ {1, . . . , n − 1}. Then Γj consists of all proper subsets γ of {1, . . . , n} such that j ∈ γ
+and j + 1 ∈
+          / γ (this can be seen from Lemma 4.8).
+  Define a function H on Γj by
+                        H(γ) := #{k ∈ γ : k > j + 1} − #{k ∈ γ : k < j}.
+
+   Let γ ∈ Γj , with γ 6= Λj , and #γ = i. So j ∈ γ and j + 1 ∈
+                                                              / γ and γ 6= {1, . . . , j}. Hence
+either we can find m ∈/ γ with m < j or we can find m ∈ γ with m > j + 1.
+   Suppose the first case holds. Then let v ∈ Sn be such that v({1, . . . , i − 1}) = γ \ {j},
+v(i) = m, v(i + 1) = j, and v(i + 2) = j + 1. Then letting k = i + 1 gives a pair satisfying
+the condition in the definition of j-close (in particular, δ = v · Λk = γ ∪ {m} and so H(δ) =
+H(γ) − 1).
+   Suppose the second case holds. Then let v ∈ Sn be such that v({1, . . . , i − 2}) = γ \ {j, m},
+v(i − 1) = j, v(i) = j + 1, and v(i + 1) = m. Then letting k = i − 1 gives a pair satisfying the
+condition in the definition of j-close (in particular, δ = v·Λk = γ\{m} and so H(δ) = H(γ)−1).
+  Hence the result follows.                                                                             
+
+  Actually, it is possible to show that if g∨ is simple, simply-laced, and j-close for some j,
+then g∨ = sln for some n.
+Theorem 5.5. Suppose that g∨ is j-close. Then the Anderson-Mirković conjecture holds for
+this j.
+
+Proof. Let P = P (M• ) be an MV polytope with BZ datum M• and GGMS datum µ• .
+  Let M•′ be the BZ datum of P ′ = ej · P . Let µ′• be its GGMS datum.
+  By Proposition 5.3, it suffices to show that M•′ is given by equations (10). By Theorem 3.5
+and the remarks after its proof, we see that Mγ′ = Mγ if γ ∈ Γj . So it remains to check the
+case γ ∈ Γj .
+   We proceed by induction on the set Γj using the function H. Since G is j-close, if γ ∈ Γj and
+γ 6= Λj , there exists δ ∈ Γj with H(δ) < H(γ). So we see that H(Λj ) < H(γ) for all γ ∈ Γj .
+Hence the base case of our induction is Λj . Since µ′e = µe − α∨    ′      ′
+                                                               j , MΛj = hµe , Λj i = MΛj − 1 as
+desired.
+  Now, suppose that γ ∈ Γj and Mδ′ = min(Mδ , Msj ·δ + chα∨ j , δi) for all δ ∈ Γj with H(δ) <
+H(γ). Since G is j-close there exist v ∈ W and k ∈ I such that vsk > v, vsi > v, sj v =
+vsk , aik = aki = −1, vsi · Λi = γ and H(γ) > H(δ), where δ = v · Λk .
+  Since M•′ satisfies the tropical Plücker relation at (v, i, k) (see (3)), we see that
+                  ′           ′               ′        ′              ′              ′
+(11)             Mvs i ·Λi
+                           + Mvs k ·Λk
+                                       = min(Mv·Λ i
+                                                    + Mvs i sk ·Λk
+                                                                   , Mvs k si ·Λi
+                                                                                  + Mv·Λ k
+                                                                                           )
+
+  Now, sj vsk = v < vsk , so vsk ∈ W − . Similarly, vsk si , vsi sk si ∈ W − and so v · Λi , vsk ·
+Λk , vsk si ·Λi , vsi sk ·Λk ∈ Γj . As already noted γ, δ ∈ Γj . Note also that sj ·δ = sj v·Λk = vsk ·Λk .
+Similarly, sj · γ = vsk si · Λi .
+        PSfrag replacements
+20                                         JOEL KAMNITZER
+
+
+
+                                            vsi sk si
+                                 vsi sk · Λk          vs s · Λ
+                                                       k i      i
+
+                              vsi sk                         vsk si
+
+                                  γ                          vsk · Λk
+
+                                vsi                       vsk
+                                       δ             v · Λi
+                                               v
+                                                        sj
+
+                   Figure 3. The weights occurring in the definition of j-close.
+
+
+     By hypothesis, H(δ) < H(γ), so by induction, Mδ′ = min(Mδ , Msj ·δ + chα∨
+                                                                             j , δi).
+     So (11) becomes
+         Mγ′ + Mvsk ·Λk = min Mv·Λi + Mvsi sk ·Λk , Mvsk si ·Λi + Mδ′
+                                                                        
+
+      ⇒ Mγ′ + Mvsk ·Λk = min Mv·Λi + Mvsi sk ·Λk , Mvsk si ·Λi + min(Mδ , Msj ·δ + chα∨
+                                                                                             
+                                                                                      j , δi)
+      ⇒ Mγ′ + Mvsk ·Λk = min Mv·Λi + Mvsi sk ·Λk , Mvsk si ·Λi + Mδ , Msj ·γ + Msj ·δ + chα∨
+                                                                                                 
+                                                                                           j , δi
+                 ⇒ Mγ′ = min(Mγ , Msj ·γ + chα∨
+                                              j , δi)
+
+where in the last step we have used that M• satisfies the tropical Plücker relation.
+     So it remains to show that hα∨          ∨
+                                  j , γi = hαj , δi.
+   Now sj · δ + γ = vsk · Λk + vsi · Λi = v · Λk + vsk si · Λi = δ + sj · γ, where we have used
+sk · Λk + si · Λi = Λk + sk si · Λi . Expanding out the definition of sj · δ, sj · γ, shows that
+hα∨          ∨
+  j , γi = hαj , δi, which completes the induction step and hence the proof.                  
+
+  As a corollary, we can now give an explicit description of the crystal structure on MV
+polytopes for SLn . Recall that as usual we identify the set of chamber weights for sln with
+the set of proper subsets of {1, . . . , n}.
+
+Corollary 5.6. Let P be an MV polytope for sln . Let M• , M•′ denote the BZ data of P , fi · P .
+Then
+                       (
+                         min(Mγ , Mγ\j∪j+1 + c) if j ∈ γ and j + 1 ∈   /γ
+                Mγ′ =
+                         Mγ                       otherwise,
+where c = M{1,...,j} − M{1,...,j−1,j+1} − 1.
+
+5.4. Counterexample for sp6 . To give a counterexample, we will exhibit a MV polytope P
+such that AMj · P is not an MV polytope. More specifically, the hypothesis of Proposition 5.3
+will hold, so that AMj · P = M•′ . However, M•′ will not satisfy the tropical Plücker relations.
+                                    THE CRYSTAL STRUCTURE ON THE SET OF MIRKOVIĆ-VILONEN POLYTOPES                                                         21
+
+
+
+
+                                                                                                                    −2
+                                                   −2                                                                    −2
+                                                   −2                                                    −2                           0
+                                          −2                    0                                                    0                         0
+                                                                                            −2
+                                                                                                        −2                            0
+                               −2                   0                        0
+                                         −2                         0                                          −1             0
+                                                                                                   −2                                      0
+                                               0            0                                                       0
+                                    −2                                  0
+                                                    0                                                     −1
+                                                                                                                                  0
+                                                                                                −x−2                 0                         −x
+                                          0                     0
+                           −x−2                                                          −x−2
+                                                    0                                                                                               −x
+                                                                            −x                                           −x
+                        −x−2
+                                                                                                        −x−1                          −x
+                                                                                 −x
+                                         −x        −x           −x                                                                                   −x−2
+                                                                                                                     −x
+                                                                                  −x−2
+PSfrag replacements                                 −x
+                                                           PSfrag replacements
+                 sj                                                                                                 sj
+
+                                                        Figure 4. The polytopes P and AMj · P .
+
+                      We work with g∨ = sp6 so that tR = R3 , X∗ = Z3 and the root datum is
+                                                   α∨                ∨                ∨
+                                                    1 = (1, −1, 0), α2 = (0, 1, −1), α3 = (0, 0, 1),
+                                                   α1 = (1, −1, 0), α2 = (0, 1, −1), α3 = (0, 0, 2).
+                 The fundamental weights are
+                                                         Λ1 = (1, 0, 0), Λ2 = (1, 1, 0), Λ3 = (1, 1, 1),
+                 which we abbreviate as 1, 12, 123.
+                   The Weyl group is the set of signed permutations of {1, 2, 3} and so the chamber weights are
+                 the signed subsets of {1, 2, 3} (for example we write 1 −2 for the chamber weight (1, −1, 0)).
+                    Fix some integer x ≥ 2 and consider the MV polytope P with vertices (0, 0, 0), (0, 2, 0),
+                 (0, 0, x), and (0, 2, x). The corresponding collection M• is
+                       M1 = M12 = M13 = M123 = M2 = M23 = M3 = M−123 = M−12 = M−13 = M−1 = 0,
+                                 M1−3 = M12−3 = M2−3 = M−12−3 = M−1−3 = M−3 = −x,
+                                 M1−2 = M1−23 = M−23 = M−1−23 = M−1−2 = M−2 = −2,
+                                         M1−2−3 = M−2−3 = M−1−2−3 = −x − 2.
+
+                      Now we consider j = 1 and define M•′ by (10). We see that
+                                               M1′ = M13
+                                                      ′         ′
+                                                         = −1, M1−23    ′
+                                                                     = M−23    ′
+                                                                            = M−2    ′
+                                                                                  = M1−2 = −2,
+                                                    ′              ′        ′
+                                                   M1−3 = −x − 1, M1−2−3 = M−2−3 = −x − 2,
+                 where we have just listed those γ ∈ Γ1 .
+                   These M•′ satisfy the edge inequalities, so by Proposition 5.3, AM1 · P = P (M•′ ). We note
+                 that P (M•′ ) has vertices (0, 0, 0), (−1, 1, 0), (0, 2, 0), (0, 0, x), (0, 2, x), (−1, 1, x).
+22                                         JOEL KAMNITZER
+
+   Figure 4 shows two stereographic projections of permutahedron of Sp6 , where we have
+labelled each facet γ with the corresponding values of Mγ and Mγ′ .
+  To see if P (M•′ ) is an MV polytope, we check the tropical Plücker relations. In particular,
+there is the tropical Plücker relation (see (3))
+                           M3′ + M1−2
+                                  ′          ′
+                                      = min(M−2    ′
+                                                + M13 , M1′ + M−23
+                                                               ′
+                                                                   ).
+However the left hand side of this equation equals −2 and the right hand side equals −3 and
+so this equation does not hold.
+     Hence AM1 · P is not an MV polytope.
+   In fact, the actual f1 · P has BZ datum N• with Nγ = Mγ′ for all γ except that N1−2 = −3.
+The facet corresponding to the chamber weight 1 − 2 is shaded in figure 4. The vertices of
+e1 · P are (0, 0, 0), (0, 2, 0), (−1, 1, 0), (−1, 2, 1), (0, 0, x), (−1, 1, x), (−1, 2, x − 1), (0, 2, x).
+
+5.5. Open questions. This counterexample to the Anderson-Mirković conjecture raises a
+number of interesting open problems.
+Question 1. For which (G, j) does the Anderson-Mirković conjecture hold?
+
+   In the counterexample, we saw that AM1 · P ⊂ e1 · P (equivalently Nγ ≤ Mγ′ for all γ). In
+fact, it is possible to prove that for all Sp6 MV polytopes P , AM1 · P ⊂ e1 · P . This raises the
+following.
+Question 2. Is AMj · P always contained in fj · P ? In other words, does fj · P satisfy the
+condition (iv) defining AMj ?
+
+   One advantage of the Anderson-Mirković conjecture is that via Proposition 5.3 it gives a
+simple expression for M•′ (rather than recursively solving a sequence of (min, +) equations).
+So we ask:
+Question 3. Is there a simple closed expression for M•′ that holds in general?
+
+                          6. Additional combinatorial structure
+
+   So far in this paper we have constructed a crystal structure on the set P of MV polytopes
+and proved that this crystal is isomorphic to the Verma crystal B(∞). The goal of this
+section is to recall some additional structure of B(∞) and to explain how this structure can
+be expressed in terms of MV polytopes.
+
+6.1. Kashiwara involution. Following Kashiwara [Kas], recall that there exists a weight
+preserving involution ∗ : B(∞) → B(∞). This map corresponds to the anti-automorphism
+of U+∨ which fixes the Chevalley generators Ei . This involution gives rise to another crystal
+structure on the set B(∞), with crystal operators fi∗ := ∗ ◦ fi ◦ ∗, ei := ∗ ◦ fi ◦ ∗. One
+importance of this twisted crystal structure is that it is part of the data necessary to formulate
+the uniqueness theorem of Kashiwara-Saito [KS] for the crystal B(∞).
+   Any model for B(∞), such as P, B, M, also acquires an involution ∗ and the twisted crystal
+structure.
+           THE CRYSTAL STRUCTURE ON THE SET OF MIRKOVIĆ-VILONEN POLYTOPES                        23
+
+  The following result is due to Lusztig. In this form it appears as Proposition 3.3(iii) in
+[BZ3].
+Proposition 6.1 ([L2]). Suppose that b ∈ B and i is a reduced word. Let (n1 , . . . , nm ) = φi (b).
+Then,
+                           φ(η(im ),...,η(i1 )) (∗(b)) = (nm , . . . , n1 )
+
+  Here η : I → I denotes the Dynkin diagram automorphism such that −w0 · αi = αη(i) .
+  From this proposition, we can see immediately how to express ∗ in terms of MV polytopes.
+Theorem 6.2. Let P ∈ P denote a stable MV polytope. Then ∗(P ) = −P .
+
+Proof. Suppose that P has BZ datum M• . Note that −P is a pseudo-Weyl polytope defined
+by the collection M•′ where Mγ′ = M−γ for all chamber weights γ. Checking the tropical
+Plucker relations and the non-degeneracy inequalities shows that −P is an MV polytope.
+   Recall that the i-Lusztig datum of an MV polytope is defined by taking the lengths of the
+edges along a path through its 1-skeleton corresponding to i. When a polytope is negated the
+beginning of this path becomes its end and the directions of the edges are negated. Hence it
+is now the path corresponding to the reduced word (η(im ), . . . , η(i1 )). So the theorem follows
+from Theorem 3.2 and Proposition 6.1.                                                           
+
+   Now that we can express the Kashiwara involution in terms of MV polytopes, it is easy to
+see how the crystal operators fj∗ , e∗j act on MV polytopes. In particular, Theorem 3.2 and the
+above Theorem immediately imply the following result.
+Corollary 6.3. Let P be an MV polytope with GGMS datum µ• .
+     (i) fj · P is the unique MV polytope whose set of vertices µ′• satisfies
+                            µ′w0 = µw0 + α∨      ′
+                                          j and µw = µw if sj w > w.
+
+    (ii) ej · P = 0 if and only if µw0 sj = µw0 . Otherwise, ej · P is the unique MV polytope
+         whose set of vertices µ′• satisfies
+                            µ′w0 = µw0 − α∨      ′
+                                          j and µw = µw if sj w > w.
+
+  In other words, the fj∗ works at the highest vertex w0 while fj works at the lowest vertex.
+
+6.2. Finite crystals. Recall that for any λ ∈ Λ+ , there exists a crystal B(λ) which is the
+crystal for the finite dimensional irreducible representation Vλ . This crystal can also be de-
+scribed by MV polytopes. Let P(λ) be the set of MV polytopes P = P (M• ) with highest
+vertex λ which satisfy one of the following two equivalent conditions:
+     (i) Mw0 si ·Λi ≥ hw0 · λ, Λi i for all i ∈ I.
+    (ii) P ⊂ conv(W · λ).
+The equivalence of these two conditions was shown in [K, section 8].
+  As shown in [K, section 8], this is precisely the set of MV polytopes which indexes the MV
+basis for Vλ . It is also the set of MV polytopes which indexes the canonical basis for Vλ .
+24                                          JOEL KAMNITZER
+
+   Note that the set of stable MV polytopes is naturally in bijection with the set of MV
+polytopes with highest vertex λ, so that we have an inclusion P(λ) ֒→ P. Define a crystal
+structure on P(λ) by the following rules. If P ∈ P(λ) has coweight (µ, λ), then we define
+wt(P ) := µ. The crystal operators on P(λ) are inherited from their action on P, except that
+we declare fj · P = 0 in P(λ) if fj · P ∈
+                                        / P(λ).
+   From the above remarks and the general theory of how the crystal B(λ) sits inside the
+crystal B(∞), the following result is immediate.
+Theorem 6.4. With this crystal structure, P(λ) is isomorphic to the crystal B(λ).
+
+6.3. Kashiwara data. We now we recall the notion of Kashiwara (or string) data, first
+studied by Berenstein-Zelevinsky [BZ1] for sln and by Kashiwara [Kas] for the general case.
+Fix a reduced word i for w0 . Let b ∈ B(λ) and define a sequence of non-negative integers
+(p1 , . . . , pm ) by
+                                  p1 := max{p : fip1 (b) 6= 0},
+                                  p2 := max{p : fip2 fip11 (b) 6= 0},
+                                     ...
+                                  pm = max{p : fipm · · · fip11 (b) 6= 0}.
+In other words we apply lowering operators in the direction i1 as far as we can, then in the
+direction i2 , etc.
+     The following result seems to be due to Littelmann [Lit].
+Proposition 6.5. After we apply all these steps, we reach the lowest weight element of the
+crystal, i.e. fipmm · · · fip11 (b) = blow
+                                       λ .
+     Moreover, the map B(λ) → Nm taking b 7→ (p1 , . . . , pm ) is injective.
+
+  We call (p1 , . . . , pm ) the i-Kashiwara datum of b. In many ways, it is analogous to the
+notion of Lusztig data. As we have an isomorphism B(λ) ≃ P(λ), we may speak of the i-
+Kashiwara datum of an MV polytope. We will now explain how this Kashiwara data can be
+easily recovered from the MV polytope.
+   Let P = P (M• ) = conv(µ• ) be an MV polytope. Let w, i be such that wsi > w. Then µw
+and µwsi are connected by an edge in P which goes in the direction w · α∨i . Recall (section
+3.2) that lengths edges were used to determine the Lusztig datum of the MV polytope. Now,
+we are more concerned with the following quantity
+                                          1
+                                            hµw + µwsi , w · αi i
+                                          2
+which is the inner product of the midpoint of the edge with the direction of the edge. We call
+this the height of the midpoint of the edge (µw , µwsi ). A simple computation shows that
+we can express this quantity in terms of the BZ datum as
+                              1
+                                hµw + µwsi , w · αi i = Mw·Λi − Mwsi ·Λi .
+                              2
+             THE CRYSTAL STRUCTURE ON THE SET OF MIRKOVIĆ-VILONEN POLYTOPES                              25
+
+Theorem 6.6. Let P = conv(µ• ) ∈ P(λ) and let i be a reduced word for w0 . The i-
+Kashiwara data (p1 , . . . , pm ) of P is the sequence of heights of the midpoints of the edges
+(µe , µsi1 ), . . . , (µsi1 ···sim−1 , µsi1 ···sim ). In other words,
+                                       pk = Mwi                 − Mwi ·Λi .
+                                                     k−1 ·Λik            k    k
+
+
+  (Recall our notation wki = si1 · · · sik .)
+  The main step in the proof of this theorem is to compare the change of Kashiwara data
+with the tropical Plücker relations. Two reduced words i, i′ are said to be related by a d-braid
+move involving i, j, starting at position k, if
+                                   i = (. . . , ik , i, j, i, . . . , ik+d+1 , . . . ),
+                                  i′ = (. . . , ik , j, i, j, . . . , ik+d+1 , . . . ),
+where d is the order of si sj .
+  The i and i′ -Kashiwara data are related by the following Proposition, due to Berenstein-
+Zelevinsky [BZ1] for d = 3 and to Littelmann [Lit] and Nakashima [N] for d = 4.
+Proposition 6.7. Let i, i′ be as above. Suppose that (p1 , . . . , pm ), (p′1 , . . . , p′m ) are the i, i′ -
+Kashiwara data.
+        / {k + 1, . . . , k + d}, pl = p′l . For other l we have the following case by case formulas.
+  For l ∈
+       (i) If aij = 0, then d = 2 and
+                                       p′k+1 = pk+2 , p′k+2 = pk+1 .
+       (ii) If aij = aji = −1, then d = 3 and
+                       p′k+1 = max(pk+3 , pk+2 − pk+1 ), p′k+2 = pk+1 + pk+3 ,
+(12)
+                                    p′k+3 = min(pk+1 , pk+2 − pk+3 ).
+    (iii) If aij = −1, aji = −2, then d = 4 and
+                            p′k+1 = max(pk+4 , pk+3 − pk+2 , pk+2 − pk+1 ),
+                      p′k+2 = max(pk+3 , pk+1 − 2pk+2 + 2pk+3 , pk+1 + 2pk+4 ),
+(13)
+                        p′k+3 = min(pk+2 , 2pk+2 − pk+3 + pk+4 , pk+4 + pk+1 ),
+                           p′k+4 = min(pk+1 , 2pk+2 − pk+3 , pk+3 − 2pk+4 ).
+    (iv) If aij = −2, aji = −1, then d = 4 and
+                           p′k+1 = max(pk+4 , 2pk+3 − pk+2 , pk+2 − 2pk+1 ),
+                       p′k+2 = max(pk+3 , pk+1 − pk+2 + 2pk+3 , pk+1 + pk+4 ),
+(14)
+                      p′k+3 = min(pk+2 , 2pk+2 − 2pk+3 + pk+4 , pk+4 + 2pk+1 ),
+                             p′k+4 = min(pk+1 , pk+2 − pk+3 , pk+3 − pk+4 ).
+
+  Now, we compare this with MV polytopes. This lemma is essentially due to Berenstein-
+Zelevinsky, [BZ3], Theorem 5.2.
+26                                                 JOEL KAMNITZER
+
+Lemma 6.8. Let i, i′ , k be as above. Suppose that M• satisfies the tropical Plücker relation at
+(wki , i, j). Define (p1 , . . . , pm ) and (p′1 , . . . , p′m ) by the formulae
+
+                        pl = Mwi             − Mwi ·Λi ,        p′l = Mwi′ ·Λ ′ − Mwi′ ·Λ ′
+                                  l−1 ·Λil           l     l                   l−1   i    l   i
+                                                                                      l        l
+
+
+Then (p1 , . . . , pm ) and (p′1 , . . . , p′m ) satisfy the conclusions of Proposition 6.7.
+
+Proof. For k < l ≤ k + d, we must examine different cases depending on aij , aji . We prove
+only the cases aij = 0 and aij = aji = −1.
+                                     i      i  ′   i      i            ′
+     (i) If aij = 0, then d = 2 and wk+2 = wk+1 , wk+1 = wk+2 . Hence it immediately follows
+         that
+                                        p′k+1 = pk+2 , p′k+2 = pk+1 .
+     (ii) If aij = aji = −1, then d = 3. Let w = wki . We have the tropical Plücker relation
+                                                                         
+                 Mwsj ·Λj = min Mw·Λi + Mwsi sj ·Λj , Mw·Λj + Mwsj si ·Λi − Mwsi ·Λi .
+
+          Hence, we see that
+          p′k+1 = Mw·Λj − Mwsj ·Λj
+                                                                                                   
+                = − min Mw·Λj − Mw·Λi − Mwsi sj ·Λj + Mws1 ·Λi , −Mwsj si ·Λi + Mwsi ·Λi
+                = max(pk+2 − pk+1 , pk+3 )
+
+          as desired. The formulae for p′k+2 , p′k+3 follow similarly.
+                                                                                                       
+
+Proof of Theorem 6.6. We proceed by induction starting with the lowest element blow
+                                                                                λ   as our
+base for the induction.
+  Note that blowλ   is represented by the MV polytope conv(W · λ) which has BZ data Mw·Λi =
+hλ, −w0 · Λi i for all w, i. This is the unique MV polytope of weight (w0 · λ, λ) that fits inside
+conv(W ·λ). The heights of the midpoints of this polytope are all zero. Likewise the Kashiwara
+data of blow
+         λ    are also all zero.
+   So now let P ∈ P(λ) \ blow
+                           λ  and suppose that the heights of the midpoints of the edges do
+give the Kashiwara data for all MV polytopes Q which are lower than P in the crystal. By
+the previous lemma, it is enough to prove that the heights of the midpoints of the edges in
+P give the i-Kashiwara datum of P for just one reduced word i (as we may pass from one
+reduced word to any other by a sequence of braid moves).
+   Since P 6= blow
+               λ , there exists j ∈ I such that fj (P ) 6= 0. Choose a reduced word i such
+that i1 = j. Let (p′1 , . . . , p′m ) be the i-Kashiwara datum of Q := fj (P ). From the definition
+of Kashiwara datum, it is immediate that (p1 , . . . , pm ) := (p′1 + 1, . . . , p′m ) is the i-Kashiwara
+datum of P . Let M• , M•′ be the BZ data of P, Q respectively. By the induction hypothesis,
+
+                                        p′k = Mw′ i                 − Mw′ i ·Λi .
+                                                         k−1 ·Λik          k     k
+            THE CRYSTAL STRUCTURE ON THE SET OF MIRKOVIĆ-VILONEN POLYTOPES                               27
+
+  From the definition of the crystal structure on MV polytopes, we have that MΛi = MΛ′ i + 1
+and Mγ = Mγ′ for all other i-chamber weights γ. Hence we see that
+                      p1 = p′1 + 1 = MΛ′ j − Ms′ j ·Λj + 1 = MΛj − Msj ·Λj , and
+               pk = p′k = Mw′ i            − Mw′ i ·Λi = Mwi          − Mwi ·Λi , for k > 1.
+                                k−1 ·Λik        k   k      k−1 ·Λik        k   k
+
+Therefore the result holds for P and so by induction the theorem is proved.                               
+
+                                                References
+[A]     J. E. Anderson, A polytope calculus for semisimple groups, Duke Math. J. 116 (2003), no. 3, 567-588;
+        math.AG/0110225.
+[BZ1]   A. Berenstein and A. Zelevinsky, String bases for quantum groups of type Ar , Adv. in Soviet Math.
+        16, Part 1 (1993), 51–89.
+[BZ2]   A. Berenstein and A. Zelevinsky, Total positivity in Schubert varieties, Comment. Math. Helv. 72
+        (1997), 128–166.
+[BZ3]   A. Berenstein and A. Zelevinsky, Tensor product multiplicities, canonical bases, and totally positive
+        varieties, Invent. Math. 143 (2001), no. 1, 77–128; math.RT/9912012.
+[BFG]   A. Braverman, M. Finkelberg, and D. Gaitsgory, Uhlenbeck Spaces via Affine Lie algebras, in “Unity
+        of Mathematics. In Honor of the Ninetieth Birthday of I.M.Gelfand”, Progr. in Math. 244, 2005;
+        math.AG/0301176.
+[BG]    A. Braverman and D. Gaitsgory, Crystals via the Affine Grassmannian, Duke Math. J., 107 (2001)
+        no. 3, 561–575; math.AG/9909077.
+[K]     J. Kamnitzer, Mirković-Vilonen cycles and polytopes; math.AG/0501365.
+[Kas]   M. Kashiwara, The crystal base and Littelmann’s refined Demazure character formula, Duke Math. J.
+        71 (1993), 839–858.
+[KS]    M. Kashiwara and Y. Saito, Geometric construction of crystal basis, Duke Math. J. 89 (1997), no. 1
+        9–36; q-alg/9606009.
+[Lit]   P. Littelmann, Cones, crystals, and patterns, Transform. Groups 3 (1998), no. 2, 145–179.
+[L1]    G. Lusztig, Canonical bases arising from quantized enveloping algebras, J. Amer. Math. Soc. 3 (1990)
+        no. 2, 447–498.
+[L2]    G. Lusztig, Introduction to quantum groups, Birkhäuser, 1993.
+[M]     S. Morier-Genoud, Relèvement géométrique de la base canonique et involution de Schützenberger, C.
+        R. Math. Acad. Sci. Paris, 337 (2003), 371–374; math.RT/0309424.
+[N]     T. Nakashima, Polyhedral realizations of crystal bases and braid-type isomorphisms, Contemp. Math.,
+        248 (1999), 419–435; math.QA/9906100.
+
+   American Institute of Mathematics, 360 Portage Ave, Palo Alto, CA 94306
+   E-mail address: jkamnitz@aimath.org
+

@@ -1,0 +1,1084 @@
+          Admissible W -Graphs and Commuting Cartan Matrices
+
+
+                               John R. Stembridge
+
+                   30 June 2009; minor revisions 10 August 2009
+
+                                      Contents
+  0. Introduction
+  1. Admissible Bigraphs
+  2. Bindings
+  3. The Classification
+  4. Double Bindings
+  5. Proof of the Classification
+  6. Bigraphs and Cells
+  7. Remarks on Admissible Two-Sided Cells
+  8. Appendix: Dominant Eigenvectors for ADE graphs
+
+
+
+
+This work has been supported by NSF Grant DMS–0554278.
+                                        0. Introduction
+    A W -graph is a weighted directed graph that encodes certain actions of a Coxeter
+group W or its Iwahori-Hecke algebra H(W ). It is admissible if it is bipartite and has
+nonnegative integer edge weights that satisfy a simple symmetry condition. Of particular
+interest are the admissible W -graphs and W × W -graphs that encode the one-sided and
+two-sided actions of the standard generators on the Kazhdan-Lusztig basis of H(W ), as
+well as the strongly connected components of these graphs—the latter are the so-called
+Kazhdan-Lusztig cells.
+    In a previous paper [S], we posed the problem of classifying the admissible W -cells,
+and remarked on the possibility that there may only be finitely many such cells for each
+finite Coxeter group W . One of the complications related to this problem is the fact that
+there is no obvious way to reduce the classification of admissible cells for a direct product
+W1 × W2 to those for its factors W1 and W2 . For example, while there is a natural notion
+of outer tensor product for cells, it is not true that every admissible W1 × W2 -cell is a
+tensor product. Indeed, many two-sided Kazhdan-Lusztig cells cannot be expressed as the
+tensor product of two one-sided cells.
+    The dihedral groups I2 (p) (i.e., the finite Coxeter groups of rank 2) provide an interesting
+illustration of these issues. As shown in [S], the nontrivial admissible I2 (p)-cells are the
+simply-laced Dynkin diagrams whose Coxeter number divides p. As we explain in this
+paper, classifying the admissible cells for a direct product I2 (p) × I2 (q) turns out to be
+equivalent to classifying pairs of simply-laced (but not necessarily irreducible) Cartan
+matrices that commute, have Coxeter numbers dividing p and q, and satisfy a simple
+parity condition.
+    The main result of this paper is a classification of these “admissible” pairs of Cartan
+matrices without any conditions on the Coxeter numbers (see Theorem 3.1). What we find
+is that they occur in 6 infinite families, along with 11 exceptional pairs whose sizes range
+from 12 to 32 vertices. A key ingredient of the proof is the Perron-Frobenius Theorem
+on the eigenvectors of nonnegative matrices. In particular, we make extensive use of the
+eigenvectors of Cartan matrices to identify or eliminate potential admissible pairs (see
+Lemma 4.5 and Remark 4.6).
+    After proving the classification theorem in Sections 4–5, we review the W -graph concept
+in Section 6, and describe precisely how the classification of admissible pairs of Cartan
+matrices enables the classification of admissible I2 (p) × I2 (q)-cells (see Theorem 6.5). In
+Section 7, we discuss the relationship between admissible cells for a general direct product
+W1 × W2 and admissible cells for the factors W1 and W2 . In particular, we identify various
+sufficient conditions that enable one to bound the number of admissible W1 × W2 -cells
+(e.g., see Remark 7.5 and Corollary 7.7).
+    The final section is an appendix providing explicit coordinates for the dominant eigen-
+vectors of simply-laced Cartan matrices.
+
+
+
+                                               2
+                                  1. Admissible Bigraphs
+    Given a simple graph Γ on the vertex set [n] = {1, . . . , n}, let A(Γ) denote the corre-
+sponding adjacency matrix. Thus A(Γ) is a symmetric 0, 1-matrix in which a 1 in position
+(i, j) indicates the presence of an edge connecting vertices i and j.
+    We will be concerned here primarily with ADE graphs; i.e., disjoint (finite) unions of
+copies of the Dynkin diagrams An (n ⩾ 1), Dn (n ⩾ 4), E6 , E7 , and E8 . It is well
+known that the adjacency matrices of such graphs may be intrinsically characterized as
+the symmetric 0, 1-matrices with zero diagonals and eigenvalues < 2; or equivalently, as
+the matrices A such that 2 − A is a symmetric positive definite Cartan matrix.
+
+   Definition 1.1. A bigraph is an ordered pair of simple graphs (Γ, ∆) that share a
+common vertex set. If Γ and ∆ are both ADE graphs, then we say that (Γ, ∆) is an ADE
+bigraph. The pair (Γ, ∆) is admissible if
+    (i) the adjacency matrices A(Γ) and A(∆) commute, and
+   (ii) it has a 2 × 2 vertex partition; i.e., the vertices may be partitioned into four blocks
+        V (i, j) (i, j ∈ {0, 1}) so that every vertex of V (i, j) is adjacent via edges of Γ only
+        to vertices in V (1 − i, j), and via edges of ∆ only to vertices in V (i, 1 − j).
+The dual of the bigraph (Γ, ∆), denoted (Γ, ∆)∗ , is defined to be (∆, Γ).
+
+   Remark 1.2. It is convenient to regard a bigraph (Γ, ∆) as a single graph with colored
+edges: red for the edges of Γ, blue for the edges of ∆. In these terms, having adjacency
+matrices that commute may be reformulated in graph-theoretic terms as the property that
+for every pair of vertices u, v, the number of red-blue paths from u to v (i.e. two-step paths
+consisting of a red edge followed by a blue edge) equals the number of blue-red paths from
+u to v. Similarly, one may reformulate (ii) as the property that every closed path has an
+even number of red edges and an even number of blue edges.
+
+   Note that disjoint unions of admissible bigraphs are again admissible, so for classification
+purposes, it suffices to consider only those admissible bigraphs that are connected.
+   Assuming that (Γ, ∆) is connected, it is not hard to see that the 2 × 2-partition of
+its vertices is essentially unique. Indeed, one may arbitrarily assign a vertex to (say) the
+block V (0, 0). Once the block containing a given vertex v is known, the conditions in (ii)
+determine the blocks containing each neighbor of v.
+   As noted in the introduction, our motivation for considering admissible bigraphs is
+related to the theory of W -graphs. More precisely, we shall see in Theorem 6.5 that for
+each pair of dihedral groups W1 and W2 , every nontrivial admissible W1 ×W2 -graph that is
+a cell (i.e., strongly connected) has the structure of a connected admissible ADE bigraph.
+Conversely, all such bigraphs arise in this way for some pair of dihedral groups.
+
+   Example 1.3 (Tensor Product). Let ∆1 and ∆2 be simple bipartite graphs with vertex
+sets V1 and V2 , respectively. Identifying graphs with their edge sets, we define the tensor
+
+                                               3
+              Figure 1.1: A3 ⊗ A4 .                                Figure 1.2: A4 × A4 .
+
+product ∆1 ⊗ ∆2 to be the bigraph (Γ1 , Γ2 ) on the vertex set V1 × V2 given by
+                              
+                          Γ1 = {(u1 , u), (v1 , u)} : u ∈ V2 , {u1 , v1 } ∈ ∆1 ,
+                              
+                          Γ2 = {(u, u2 ), (u, v2 )} : u ∈ V1 , {u2 , v2 } ∈ ∆2 .
+
+It is easy to see that the adjacency matrices of Γ1 and Γ2 are Kronecker products of the
+form A(∆1 )⊗I and I ⊗A(∆2 ), and hence they commute. Moreover, any pair of 2-colorings
+of ∆1 and ∆2 induces a 2 × 2-partition of V1 × V2 , and thus tensor products are admissible
+bigraphs. Recalling that ADE graphs are acyclic (hence bipartite), it follows that tensor
+products of connected ADE graphs yield connected admissible ADE bigraphs.
+   As a special case, note that Am ⊗ An is a grid graph (see Figure 1.11 ).
+   Example 1.4 (Twists). Let ∆ be a simple bipartite graph with vertex set V . Again
+identifying graphs with their edge sets, we define a ∆-twist, denoted ∆ × ∆, to be the
+bigraph (Γ1 , Γ2 ) on the vertex set V × {0, 1} given by
+                             
+                         Γ1 = {(u, i), (v, i)} : i ∈ {0, 1}, {u, v} ∈ ∆ ,
+                             
+                         Γ2 = {(u, i), (v, 1 − i)} : i ∈ {0, 1}, {u, v} ∈ ∆ .
+
+The adjacency matrices of Γ1 and Γ2 have the form
+                                                                        
+                                         A     0                    0    A
+                                A(Γ1 ) =           ,       A(Γ2 ) =          ,
+                                         0     A                    A    0
+
+and hence they commute. Moreover, if V0 ∪ V1 is a partition of V induced by a 2-coloring
+of ∆, then the partition of ∆×∆ whose (i, j)-block consists of all vertices of the form (v, j)
+with v ∈ Vi+j (subscript mod 2) is a 2 × 2-partition. It follows that if ∆ is a connected
+ADE graph with at least two vertices, then ∆×∆ is a connected admissible ADE bigraph.
+Note that Γ1 and Γ2 both consist of two disjoint copies of ∆, although this would fail if
+we did not require ∆ to be bipartite. (Indeed, Γ2 is bipartite regardless of ∆.)
+   An A4 -twist is illustrated in Figure 1.2.
+   1 In monochromatic versions of this article, we use solid and dotted lines to represent red and blue edges
+
+in the figures, respectively.
+
+                                                       4
+            Figure 2.1: A5 ∗ D4 .                           Figure 2.2: E6 ∗ E6 .
+
+
+
+
+            Figure 2.3: D6 ∗ D6 .                           Figure 2.4: E8 ∗ E8 .
+
+                                       2. Bindings
+   Let (Γ, ∆) be a bigraph, and let Γ1 , . . . , Γℓ denote the connected components of Γ.
+   If ℓ = 2 and every edge of ∆ connects a vertex of Γ1 to a vertex of Γ2 (and there is at
+least one such edge), then we say that (Γ, ∆) is a binding of Γ1 and Γ2 . For example, if Ψ
+is a connected bipartite graph with at least two vertices, then the twisted bigraph Ψ × Ψ
+provides a binding of two copies of Ψ. Similarly, the tensor product of Ψ with A2 is also
+a binding of two copies of Ψ; we use the notation
+
+                                    (Ψ ≡ Ψ) := (Ψ ⊗ A2 )
+
+and refer to this as a parallel binding.
+   If Γ has only one component and ∆ has at least one edge, we regard (Γ, ∆) as a self-
+binding of Γ = Γ1 . (Note that such bigraphs are not admissible.)
+   In general, (Γ, ∆) is completely determined by the bindings involving the connected
+components of Γ. To make this precise, it is convenient to introduce a component graph
+C = C(Γ, ∆) on the vertex set [ℓ] that has an edge {i, j} (a loop, if i = j) if there is an edge
+of ∆ that connects vertices of Γi and Γj . In these terms, one may recover (Γ, ∆) from the
+components Γi , the graph C, and for each edge or loop {i, j}, the binding of Γi and Γj .
+   In this way, the notation A3 × A3 ≡ A3 specifies a bigraph (Γ, ∆) in which Γ consists
+of three copies of A3 , the component graph is a path of length 2, and there is one parallel
+and one twisted binding. As we have illustrated in Figure 2.1, the resulting graph ∆ has
+two components, one isomorphic to A5 , and one isomorphic to D4 . Thus the dual bigraph
+(A3 × A3 ≡ A3 )∗ provides a binding of A5 and D4 . More generally, one may define a
+binding of A2n−1 and Dn+1 (n ⩾ 3) by setting
+
+              A2n−1 ∗ Dn+1 := (A3 × A3 ≡ · · · ≡ A3 )∗         (n copies of A3 ).         (2.1)
+
+This is sensible even when n = 2 if we identify D3 with A3 and A3 ∗ D3 with A3 × A3 .
+
+                                               5
+   One may similarly construct bindings of two copies of E6 , D6 , or E8 by dualizing strings
+of parallel and twisted bindings of A3 or A4 as follows:
+
+                            E6 ∗ E6 := (A3 ≡ A3 × A3 ≡ A3 )∗ ,
+                            D6 ∗ D6 := (A4 × A4 ≡ A4 )∗ ,
+                            E8 ∗ E8 := (A4 × A4 ≡ A4 ≡ A4 )∗ .
+
+These are illustrated in Figures 2.2–4.
+   Remark 2.1. A potential ambiguity in the above constructions arises from the possi-
+bility that specifying the isomorphism classes of each binding in (Γ, ∆) might not uniquely
+determine the isomorphism class of (Γ, ∆). However, given two copies of any graph Ψ, it
+is easy to see that the automorphism group of either copy of Ψ acts transitively on the
+set of parallel bindings between the two copies. Thus if the component graph of (Γ, ∆)
+is acyclic, and at most one binding is not parallel, then there is no ambiguity—specifying
+the isomorphism class of each binding suffices to specify the isomorphism class of (Γ, ∆).
+  Proposition 2.2. An ADE bigraph is admissible if and only if all of its bindings are
+admissible bigraphs.
+   Postponing the proof temporarily, note that each of the connected components in the
+above bindings (both red and blue) are ADE graphs, and we know that parallel and twisted
+bindings are admissible. Hence,
+   Corollary 2.3. Each of the bindings A2n−1 ∗ Dn+1 , E6 ∗ E6 , D6 ∗ D6 , and E8 ∗ E8
+defined above are admissible ADE bigraphs.
+  Lemma 2.4. The adjacency matrices of a bigraph commute if and only if the adjacency
+matrices of its bindings (including self-bindings) commute.
+   Proof. As noted in Remark 1.2, having A(Γ) and A(∆) commute is equivalent to a state-
+ment about independence of red-blue and blue-red path counts between pairs of vertices
+u, v in (Γ, ∆). However, if there are any such paths from u to v, then the intermediate
+vertices must each be adjacent via a red edge to either u or v, and hence all such paths
+are confined to a single binding. 
+  Lemma 2.5. Let (Γ, ∆) be a bigraph with commuting adjacency matrices.
+   (a) If (Γ, ∆) is a binding of components Γ1 and Γ2 , then every vertex of Γ1 is adjacent
+       along an edge of ∆ to a vertex of Γ2 .
+   (b) If ∆ is acyclic, then the component graph of (Γ, ∆) is acyclic.
+
+   Proof. (a) Let {u, v} be an edge of ∆ with u in Γ1 and v in Γ2 , and u′ a vertex adjacent
+to u in Γ1 . In this situation, the triple (u′ , u, v) is a red-blue path in (Γ, ∆). Given that
+the adjacency matrices commute, there must also be a blue-red path of the form (u′ , v ′ , v);
+
+                                              6
+i.e., {u′ , v ′ } ∈ ∆ and v ′ is a neighbor of v in Γ2 . Iterating, we reach a similar conclusion
+for the neighbors of u′ in Γ1 , and so on.
+    (b) From (a), it follows that every path in the component graph C induces paths in ∆
+that visit the same components of Γ in the same order. Thus by traversing a cycle in C
+sufficiently many times, the induced paths in ∆ must eventually repeat vertices. That is,
+the existence of a cycle in C forces the existence of a cycle in ∆. 
+    Proof of Proposition 2.2. Let (Γ, ∆) be an ADE bigraph. If (Γ, ∆) is admissible, then
+the adjacency matrices of its bindings commute (Lemma 2.4), and the existence of a 2 × 2-
+partition of its vertices immediately provides a 2 × 2-partition for every sub-bigraph. Thus
+each binding is admissible.
+    For the converse, given that each binding of (Γ, ∆) is admissible, it follows that the
+adjacency matrices of Γ and ∆ commute (Lemma 2.4 again), so it suffices to find a 2 × 2-
+partition of the vertices. Arguing by contradiction, we may suppose that (Γ, ∆) has a
+closed path with an odd number of red edges or an odd number of blue edges (recall
+Remark 1.2). Since ∆ is an ADE graph, it is acyclic, and thus the component graph C of
+(Γ, ∆) is acyclic (Lemma 2.5(b)). It follows that the number of blue edges in any closed
+path is necessarily even (and nonzero, since Γ is an ADE graph and hence bipartite), so
+the number of red edges must be odd. Among all such closed paths, choose one with a
+minimum number of blue edges.
+    A second consequence of the fact that C is acyclic is that the sequence of components of
+Γ visited while traversing the path must “double back” at some point; i.e., the path has a
+segment of the form (u0 , u1 , . . . , ul ), where the first and last edges in this segment are blue,
+all others are red, and u0 , ul belong to the same component of Γ, say Γ1 . If the distance
+from u0 to ul in Γ1 is not l mod 2, we contradict the hypothesis that the binding between
+Γ1 and the component containing u1 , . . . , ul−1 , say Γ2 , has a 2 × 2 vertex partition. Thus
+there must be a red path from u0 to ul whose length is l mod 2. By replacing the segment
+u0 , u1 , . . . , ul with this path, we obtain a closed path with an odd number of red edges and
+fewer blue edges, a contradiction. 
+
+
+                                3. The Classification
+   We are now in a position to describe the classification of admissible ADE bigraphs in
+terms of the bindings A2n−1 ∗ Dn+1 , E6 ∗ E6 , D6 ∗ D6 , and E8 ∗ E8 of Section 2.
+   Theorem 3.1. The connected, admissible ADE bigraphs are
+   (a) tensor products Γ ⊗ ∆ (where Γ and ∆ are connected ADE graphs),
+   (b) twists Ψ × Ψ (where Ψ is a connected ADE graph of rank ⩾ 4),
+   (c) (ADm−1 )n := (A2n−1 ∗ Dn+1 ≡ · · · ≡ Dn+1 ) (m factors; m, n ⩾ 2),
+   (d) (Am−1 D)n := (A2n−1 ≡ · · · ≡ A2n−1 ∗ Dn+1 ) (m factors; m, n ⩾ 2),
+   (e) A2n−1 ≡ A2n−1 ∗ Dn+1 ≡ Dn+1 (n ⩾ 2),
+   (f) E6 ∗ E6 ≡ · · · ≡ E6 (n factors; n ⩾ 2), E6 ≡ E6 ∗ E6 ≡ E6 ,
+
+                                                 7
+           Figure 3.1: D5 ⊠ A7 .                         Figure 3.2: E7 ⊠ D10 .
+
+   (g) A4 × A4 ≡ A4 , A4 × A4 ≡ A4 ≡ A4 ,
+   (h) D6 ∗ D6 , D6 ∗ D6 ≡ D6 , D6 ∗ D6 ≡ D6 ≡ D6 ,
+    (i) E8 ∗ E8 , E8 ∗ E8 ≡ E8 , E8 ∗ E8 ≡ E8 ≡ E8 , and
+    (j) the exceptional bigraphs D5 ⊠ A7 and E7 ⊠ D10 (see Figures 3.1 and 3.2).
+
+  Note that the bigraphs listed in (c) and (d) coincide when m = 2 or n = 2. Indeed,
+
+                      (AD1 )n = (A1 D)n = (AD)n = A2n−1 ∗ Dn+1 ,
+                    (ADm−1 )2 = (A3 × A3 ≡ · · · ≡ A3 ) ∼
+                                                        = (Am−1 D)2 ,                   (3.1)
+
+and (AD)2 (the case m = n = 2) is an A3 -twist.
+   Regarding dual relationships, it is clear that the dual of Γ ⊗ ∆ is ∆ ⊗ Γ, and that twists
+are self-dual. Also, it is apparent from Figures 3.1 and 3.2 that D5 ⊠ A7 and E7 ⊠ D10 are
+self-dual. For the remaining admissible ADE bigraphs, we claim the following.
+
+  Theorem 3.2. We have the dual isomorphisms
+  (a) (ADm−1 )∗n ∼= (ADn−1 )m , (Am−1 D)∗n ∼
+                                           = (An−1 D)m (m, n ⩾ 2),
+  (b) (A2n−1 ≡ A2n−1 ∗ Dn+1 ≡ Dn+1 )∗ ∼= (E6 ∗ E6 ≡ · · · ≡ E6 ) (n factors; n ⩾ 2),
+  (c) (D6 ∗ D6 ) = (A4 × A4 ≡ A4 ), (E8 ∗ E8 )∗ ∼
+                ∗ ∼
+                                                = (A4 × A4 ≡ A4 ≡ A4 ),
+                     ∗ ∼
+  (d) (E8 ∗ E8 ≡ E8 ) = (D6 ∗ D6 ≡ D6 ≡ D6 ), and
+the bigraphs D6 ∗ D6 ≡ D6 , E6 ≡ E6 ∗ E6 ≡ E6 , and E8 ∗ E8 ≡ E8 ≡ E8 are self-dual.
+    Note that (c) is true by definition; we include it for completeness.
+    While the proofs of Theorems 3.1 and 3.2 will be presented in the next two sections,
+some of the basic issues should be mentioned in advance.
+    First, to prove that the bigraphs listed in Theorem 3.1 are admissible and of ADE type,
+it suffices by Proposition 2.2 to show that in each case, the blue edges form ADE graphs
+
+                                             8
+                             Figure 3.3: E8 ∗ E8 ≡ E8 ≡ E8 .
+
+(the red edges are ADE by construction), and that all bindings are admissible. The latter
+follows in most cases from the reasoning in Section 2 (see especially Corollary 2.3). The
+two cases requiring further work are D5 ⊠ A7 and E7 ⊠ D10 . It is easy to check that these
+bigraphs provide self-dual bindings of D5 and A7 (in the former case) and E7 and D10
+(in the latter case) and have 2 × 2 vertex partitions. However, we know no shortcut to
+verifying that they have commuting adjacency matrices—we leave this to the reader.
+   Second, we should also mention that it might seem to be tedious in some cases to verify
+that the blue edges form ADE graphs. For example, while it is easy to see that the bigraph
+in Figure 3.3 is self-dual and consists of eight copies of E8 (four red, four blue), the reader
+may be reluctant to check that this bigraph is isomorphic to E8 ∗ E8 ≡ E8 ≡ E8 . However,
+during the course of proving that the list provided in Theorem 3.1 is exhaustive, it will
+become transparent that these bigraphs are indeed ADE.
+
+
+
+
+                                              9
+                                          h          color type
+                               A2n      2n + 1         {n, n}
+                              A2n+1     2n + 2       {n + 1, n}
+                               D2n      4n − 2      {n + 1, n − 1}
+                              D2n+1       4n          {n + 1, n}
+                                E6        12            {3, 3}
+                                E7        18            {4, 3}
+                                E8        30            {4, 4}
+
+              Table 4.1: Coxeter numbers and color types of ADE graphs.
+
+                                    4. Double Bindings
+    Proposition 2.2 provides a clear strategy for classifying the admissible ADE bigraphs:
+first classify all admissible ADE bindings, and then determine all of the ways they may be
+glued together along some (necessarily acyclic) component graph into an ADE bigraph.
+    The first of these steps may be further refined by the observation that even if (Γ, ∆) has
+at most two Γ-components, it may have more than two ∆-components. In such cases, the
+dual (∆, Γ) may be decomposed into bindings of smaller bigraphs, and the duals of these
+bindings might be further decomposable, and so on.
+    Of course if Γ and ∆ both have at most two connected components, then no such
+decompositions are possible. A particular instance of this occurs when (Γ, ∆) and (∆, Γ)
+are both bindings; in such cases, we say that (Γ, ∆) is a double binding.
+
+   Theorem 4.1. The admissible ADE double bindings are twists Ψ × Ψ and the excep-
+tional bindings D5 ⊠ A7 and E7 ⊠ D10 .
+
+   As a preliminary step, define the color type of a connected bipartite graph Ψ to be the
+multiset {a, b}, where a and b denote the number of vertices of each color in the (essentially)
+unique 2-coloring of Ψ. Table 4.1 lists the color types of the ADE graphs.
+   Now consider an admissible double binding (Γ, ∆). It is convenient to let Γ0 and Γ1
+denote the connected components of Γ, and ∆0 and ∆1 the components of ∆. The virtue
+of this convention is that the (essentially) unique 2 × 2 vertex partition of (Γ, ∆) may be
+obtained by taking V (i, j) to be the set of vertices that are endpoints of edges of both ∆i
+and Γj . An immediate consequence of this observation is the following.
+
+   Lemma 4.2. If (Γ, ∆) is an admissible double binding, and the two components of Γ
+have color types {a, b} and {c, d}, then the two components of ∆ must have color types
+{a, c} and {b, d}, or {a, d} and {b, c}.
+
+   Recall that if Ψ is a connected graph, then the Perron-Frobenius Theorem implies that
+the adjacency matrix A(Ψ) has a dominant eigenvalue with multiplicity 1, the correspond-
+
+                                               10
+ing eigenvector v has positive coordinates, and v is the unique eigenvector of A(Ψ) with
+nonnegative coordinates (up to scalar multiples).
+   Lemma 4.3. In a connected admissible bigraph (Γ, ∆), the dominant eigenvalues of
+the components of Γ are all equal, and hence also dually, the dominant eigenvalues of the
+components of ∆ are all equal.
+  Proof. By Lemma 2.4, we may assume that Γ has only two components, say Γ0 and Γ1 .
+Letting λi and vi denote the dominant eigenvalue and eigenvector for Γi , we have
+
+                         A(Γ)A(∆)v0 = A(∆)A(Γ)v0 = λ0 A(∆)v0 .
+
+That is, A(∆)v0 is in the λ0 -eigenspace of A(Γ). Since v0 has positive coordinates and
+A(∆) is nonzero (by connectivity), it follows that A(∆)v0 is nonzero and has nonnegative
+coordinates. However, A(∆) maps vectors supported on one component of Γ to the other,
+so A(∆)v0 must be a multiple of the dominant eigenvector v1 and hence λ0 = λ1 . 
+   Recall that the Coxeter number h of an irreducible crystallographic root system may
+be defined as one more than the height of the highest root. It is known that the dominant
+eigenvalue of the associated Dynkin diagram is 2 cos(π/h) (see Exercise V.6.4 of [B]).
+   The Coxeter numbers of the ADE graphs are listed in Table 4.1.
+   Corollary 4.4. In a connected admissible ADE bigraph (Γ, ∆), there exist positive
+integers p, q such that every component of Γ has Coxeter number p and every component
+of ∆ has Coxeter number q.
+  Let v(Ψ) denote the dominant eigenvector of the connected graph Ψ.
+   Lemma 4.5. If (Γ, ∆) is an admissible double binding, then for any two connected
+components Γ0 of Γ and ∆0 of ∆, the projections of v(Γ0 ) and v(∆0 ) onto the space
+spanned by the vertices common to Γ0 and ∆0 are proportional.
+   Proof. Let v0 = v(Γ0 ) and v1 = v(Γ1 ). As vectors supported on Γ, we know that v0
+and v1 have nonnegative coordinates, and from the proof of Lemma 4.3, we know that
+A(∆)vi is a (necessarily positive) multiple of v1−i . By the Perron-Frobenius Theorem (or
+an easy 2 × 2 matrix calculation), it follows that some vector in the strictly positive span of
+v0 and v1 is an eigenvector of ∆. In other words, there is a vector v with strictly positive
+coordinates that is simultaneously an eigenvector for both Γ and ∆. It follows that the
+projection of v onto any connected component of either Γ or ∆ is necessarily a (positive)
+multiple of the dominant eigenvector for that component, and thus the projection of v onto
+the subspace spanned by the vertices common to Γ0 and ∆0 is a multiple of the projections
+of the dominant eigenvectors for those components. 
+   Remark 4.6. To appreciate the power of the above condition, consider the problem
+of attempting to reconstruct an admissible double binding (Γ, ∆) from knowledge of the
+
+                                              11
+isomorphism classes of the components Γ0 , Γ1 , ∆0 , ∆1 . One may compute in advance the
+dominant eigenvectors of these components, thereby obtaining the common projections uij
+of v(Γj ) and v(∆i ) guaranteed by Lemma 4.5. In case the (positive) coordinates within
+each projection uij are distinct, these coordinates in effect provide canonical numberings
+of the vertices, and specify the bigraph uniquely up to isomorphism. In any case, the only
+ambiguities in reconstructing the bigraph amount to permutations of the vertices that
+preserve the coordinates of the projections uij .
+  Lemma 4.7. If (Γ, ∆) is an admissible ADE double binding such that the two compo-
+nents of Γ are not isomorphic, then (Γ, ∆) is isomorphic to D5 ⊠ A7 or E7 ⊠ D10 .
+   Proof. The two components of Γ must have the same Coxeter number (Corollary 4.4),
+so as a pair they must be isomorphic to one of {Dn+1 , A2n−1 }, {E6 , D7 }, {E6 , A11 },
+{E7 , D10 }, {E7 , A17 }, {E8 , D16 }, or {E8 , A29 }. Let {{a, b}, {c, d}} denote the color types
+of one of these pairs, arranged so that a ⩾ c, a ⩾ b, and c ⩾ d. Since there is a connected
+ADE graph with color type {p, q} if and only if |p − q| ⩽ 2 (see Table 4.1), it follows from
+Lemma 4.2 that a − c ⩽ 2. This leaves the possibilities
+
+                   {A5 , D4 }   {{3, 2}, {3, 1}},           {A7 , D5 } {{4, 3}, {3, 2}},
+                   {A9 , D6 }   {{5, 4}, {4, 2}},           {A11 , D7 } {{6, 5}, {4, 3}},
+                  {A13 , D8 }   {{7, 6}, {5, 3}},           {D7 , E6 } {{4, 3}, {3, 3}},
+                  {D10 , E7 }   {{6, 4}, {4, 3}}.
+
+Since none of these color type pairs has the form {{a, b}, {a, b}} or {{a, a}, {b, b}}, the two
+components of ∆ cannot be isomorphic. Moreover, since the dual bigraph (∆, Γ) is also
+an admissible ADE double binding, and the seven 4-tuples {a, b, c, d} above are distinct
+from each other, it follows that the two components of ∆ must be isomorphic as a pair to
+the two components of Γ.
+   If we index the components of Γ and ∆ so that Γ0 ∼   = ∆0 and Γ1 ∼   = ∆1 , then the 2 × 2
+matrix whose (i, j)-entry is the number of vertices common to Γj and ∆i is symmetric,
+and the entries of this matrix are a, b, c, d, in some order. In particular, at least two of
+these entries must be equal, so we may eliminate the pairs {A11 , D7 } and {A13 , D8 } from
+further consideration; the matrices of vertex cardinalities for the remaining pairs are
+                                                                                           
+       A5       2 3       A7        4 3       A9       5 4         D7       4 3       D10       6 4
+                      ,                   ,                  ,                    ,                   .
+       D4       3 1       D5        3 2       D6       4 2         E6       3 3       E7        4 3
+
+Lemma 4.5 implies that there must be color classes of Γ0 and ∆1 such that the coordinates
+of v(Γ0 ) and v(∆1 ) within these color classes are proportional. From the eigenvector data
+provided in Table 8.1, one sees that this condition fails for the pairs {A5 , D4 }, {A9 , D6 },
+and {D7 , E6 }. For example, the coordinates of the 4-vertex color classes of the dominant
+
+                                                       12
+eigenvectors for A9 and D6 are proportional to (1, 1, γ, γ) and (1, γ, γ, 1 + γ) (respectively),
+                 √
+where γ = (1 + 5)/2.
+   The only remaining possibilities are {A7 , D5 } and {D10 , E7 }.
+   In the case {Γ0 , Γ1 } = {A7 , D5 }, consider labeling the vertices of Γ as follows:
+
+                                                             1′
+                        a−1−b−2−b−1−a                  1′ − β − 2′ − α.
+
+This labeling has been chosen so that two vertices have the same label if and only if they
+are in the same color class of the same component, and they have equal coordinates in
+the corresponding dominant eigenvector. Moreover, as can be seen from data in Table 8.1,
+the eigenvector coordinates for the color classes with vertices labeled 1, 2, 1 and 1′ , 2′ , 1′
+are proportional. By Lemma 4.5 (see also the discussion in Remark 4.6), it follows that if
+the edges of ∆ are superimposed on the above vertices with the labels intact, there must
+be an isomorphism between Γ and ∆ that interchanges all vertices labeled 1 with vertices
+labeled 1′ , similarly 2 with 2′ , and preserves all other vertex labels.
+   Consequently, in ∆, the vertex labeled α must be adjacent to the vertex labeled 2, the
+vertex labeled 2′ must be adjacent to both of the vertices labeled b, and so on. The only
+ambiguity preventing the complete reconstruction of ∆ is that the vertices labeled 1′ must
+each be adjacent to vertices labeled a and b. Up to isomorphism, there are two ways to
+achieve this: each 1′ vertex must be adjacent to vertices a and b that are at a distance 2
+apart in Γ, or they are at distance 4. However, in the former case, there are two red-blue
+paths from a 1-vertex to a 1′ -vertex, but only one blue-red path (via β), contradicting the
+hypothesis that the adjacency matrices of Γ and ∆ commute. This resolves the ambiguities
+in ∆, and it is easy to check that the resulting bigraph is D5 ⊠ A7 as in Figure 3.1.
+   In the case {Γ0 , Γ1 } = {D10 , E7 }, the analogous eigenvector-induced labeling of Γ is
+
+                   b                                              2′
+               b−4−d−3−c−2−b−1−a                       γ − 3′ − β − 4′ − α − 1′ .
+
+Here, the coordinates of the dominant eigenvectors at the vertices labeled 1, 2, 3, 4 and
+1′ , 2′ , 3′ , 4′ are correspondingly proportional, so there must be an isomorphism between Γ
+and ∆ that interchanges i and i′ (1 ⩽ i ⩽ 4) and preserves all other vertex labels. The
+only repeated vertex label is b, so the only ambiguity preventing the reconstruction of ∆
+from this data is knowing which of the three vertices labeled b is adjacent in ∆ to the
+vertices labeled 1′ and 2′ ; the other two b vertices must be adjacent only to 4′ . If the latter
+two vertices are the two that are also adjacent to 4 (in Γ), then there are three red-blue
+paths from 4 to 4′ (one via d), but only two blue-red paths (via α and β). Hence, one of
+the two b vertices adjacent to 4 in Γ must be the vertex adjacent to 1′ and 2′ , and up to
+isomorphism it does not matter which one. Thus ∆ may be reconstructed, and it is not
+hard to check that the result is the bigraph E7 ⊠ D10 displayed in Figure 3.2. 
+
+                                               13
+   The following lemma completes the proof of Theorem 4.1.
+  Lemma 4.8. If (Γ, ∆) is an admissible ADE double binding such that the two compo-
+nents of Γ are isomorphic, then (Γ, ∆) is a twist Ψ × Ψ for some ADE graph Ψ.
+   Proof. Since the dual (∆, Γ) is also a double binding, and we are given that the compo-
+nents Γ0 and Γ1 of Γ are isomorphic, it follows that the components ∆0 and ∆1 of ∆ must
+also be isomorphic; otherwise, we contradict Lemma 4.7. Moreover, since ∆0 and ∆1 are
+isomorphic, it follows that if {a, b} is the color type of Γ0 and Γ1 , then {a, b} must also be
+the color type of ∆0 and ∆1 (Lemma 4.2).
+   Thus, the possibilities for {Γ0 , ∆0 } and their color types {a, b} are
+
+          {A2n+1 , D2n+1 } {n + 1, n},              {A6 , E6 } {3, 3},          {A7 , E7 } {4, 3},
+                   {D7 , E7 } {4, 3},               {A8 , E8 } {4, 4},
+
+or else Γ0 and ∆0 are isomorphic. By Lemma 4.5, the projections of v(Γ0 ) onto the two
+color classes of Γ0 must be proportional to the analogous projections of v(∆0 ). Consulting
+the eigenvector data in the appendix, one sees that this constraint eliminates all but the
+possibility that Γ0 , Γ1 , ∆0 , ∆1 are all isomorphic to some connected ADE graph Ψ. (For
+example, the coordinates of v(D2n+1 ) within the n-vertex color class are distinct, whereas
+for v(A2n+1 ), there is always at least one pair of equal coordinates in the n-vertex color
+class for n ⩾ 2.) To complete the proof, it therefore suffices to show that for each choice
+of Ψ, there is at most one possibility for (Γ, ∆) up to isomorphism (namely, a Ψ-twist).
+   Case 1: Ψ = A2n+1 . The sets of vertices of A2n+1 with equal dominant eigenvector
+coordinates are precisely the vertex orbits of the automorphism group. Thus if we use the
+labels −n, . . . , −1, 0, 1, . . . , n and −n′ , . . . , −1′ , 0′ , 1′ , . . . , n′ for the vertices of Γ0 and Γ1
+in path order (respectively), then Lemma 4.5 implies that vertex i must be adjacent in ∆
+to vertices (i − 1)′ or −(i − 1)′ (if i > −n) and (i + 1)′ or −(i + 1)′ (if i < n). Up to
+isomorphism, we claim that one may assume that i is ∆-adjacent to (i − 1)′ and (i + 1)′ ,
+and thus the isomorphism class of (Γ, ∆) is uniquely determined.
+   Arguing by induction with respect to |i|, note that the claim is trivial when i = 0, since
+0 must be adjacent to 1′ and −1′ . Also, 1 and −1 must both be adjacent to 0′ , so for i = 1,
+the only ambiguity is whether 1 is adjacent to 2′ and −1 to −2′ , or vice-versa. We can
+force the former by an isomorphic relabeling of Γ1 if necessary. Now suppose i ⩾ 2. By
+the induction hypothesis, i − 1 is ∆-adjacent to i′ and (i − 2)′ , so there are two blue-red
+paths from i − 1 to (i − 1)′ . Hence there must also be two red-blue paths, which forces i to
+be adjacent to (i − 1)′ . Again by the induction hypothesis, there is a blue-red path from
+i − 1 to (i + 1)′ (via i′ ), so there must also be at least one red-blue path, which forces i to
+be adjacent to (i + 1)′ and completes the induction.
+  Case 2: Ψ = A2n . The graph A2n has a color-reversing automorphism, so all of the
+ways of reassembling the four color classes of Γ0 and Γ1 into vertex sets for ∆0 and ∆1
+
+                                                       14
+are equivalent. Once this choice is fixed, the fact that the projection of the dominant
+eigenvector for A2n onto either of its color classes has distinct coordinates (Corollary 8.2)
+leaves only one way to construct ∆ that is consistent with Lemma 4.5.
+   Case 3: Ψ = Dn . Number the vertices of Γ0 ∼   = Dn from 1 to n as in (8.1), and similarly
+number the vertices of Γ1 from 1′ to n′ . By Corollary 8.3, one sees that v(Dn ) has equal
+coordinates at vertices 1 and 2, and the only other possible collision is that vertices 1, 2
+and k have matching coordinates if cos((k − 2)π/(2n − 2)) = 1/2; i.e., k = 2(n + 2)/3.
+Note also that if k exists (i.e., n = 1 mod 3), it is necessarily even, and therefore belongs
+to the same color class as vertices 1 and 2.
+    Since vertices 1 and 2 have the same Γ-neighbors (both adjacent to 3), it follows that if
+k does not exist, there is only one way to construct ∆ that is consistent with Lemma 4.5.
+Also, in the case n = 4, all three vertices (1, 2 and k = 4) have the same Γ-neighbors,
+so again ∆ is uniquely determined. Finally, if n = 1 mod 3 and k ⩾ 6, then the only
+ambiguity in constructing ∆ is knowing which of the three vertices 1, 2, k is ∆-adjacent
+to both (k − 1)′ and (k + 1)′ , and similarly, which one of 1′ , 2′ , k ′ is ∆-adjacent to both
+k − 1 and k + 1. If (say) vertex 1 is ∆-adjacent to (k − 1)′ and (k + 1)′ , then there are two
+blue-red paths from 1 to k ′ , whereas 1 has only one Γ-neighbor, so there cannot be two
+red-blue paths from 1 to k ′ . Thus vertex k must be ∆-adjacent to (k ± 1)′ and similarly
+k ′ must be ∆-adjacent to k ± 1, whence ∆ is uniquely determined.
+   Case 4: Ψ = En . The dominant eigenvectors for E7 and E8 have distinct coordinates, so
+there is only one way to construct (Γ, ∆) that is consistent with Lemma 4.5. For v(E6 ), the
+sets of vertices with equal coordinates are precisely the vertex orbits of the automorphism
+group. If we number the vertices of Γ0 ∼  = E6 from 1 to 6 as in (8.2), and similarly number
+                            ′      ′
+the vertices of Γ1 from 1 to 6 , the only ambiguities in reconstructing ∆ via Lemma 4.5
+are that vertices 3 and 5 must be adjacent in ∆ to vertices 1′ and 6′ (in some order), and
+similarly, 1 and 6 must be ∆-adjacent to 3′ and 5′ (in some order). Replacing Γ1 with
+an isomorphic relabeling if necessary, we may assume that {3, 1′ } ∈ ∆ and {5, 6′ } ∈ ∆.
+Since 3 and 5 are also ∆-adjacent to 4′ , it follows that there are two blue-red paths from
+3 to 3′ and from 5 to 5′ . In order to have equal numbers of red-blue paths, it is therefore
+necessary that {1, 3′ }, {6, 5′ } ∈ ∆, whence ∆ is uniquely determined. 
+
+                          5. Proof of the Classification
+  By Proposition 2.2 and a simple induction argument, it follows that the class of con-
+nected admissible ADE bigraphs is the smallest bigraph class G that
+    (i) contains A1 ⊗ A1 , A1 ⊗ A2 , and the admissible ADE double bindings,
+   (ii) contains all ADE bigraphs that can be obtained by gluing together bindings in G
+        along some connected component graph, and
+  (iii) contains the dual of every bigraph (Γ, ∆) in G such that ∆ has ⩽ 2 components.
+Thus it suffices to show that the list of bigraphs provided in the statement of Theorem 3.1
+satisfies (i)–(iii), and that each listed bigraph is indeed admissible and of ADE type.
+
+                                              15
+  Certainly Theorem 4.1 implies (i).
+   Proof of (ii). Consider a connected ADE bigraph (Γ, ∆) whose bindings are all listed
+in Theorem 3.1. Note that the sublist of bindings consists of
+   (1) the parallel and twisted bindings Ψ ≡ Ψ and Ψ × Ψ,
+   (2) A2n−1 ∗ Dn+1 , E6 ∗ E6 , D6 ∗ D6 , E8 ∗ E8 , and
+   (3) the exceptional bindings D5 ⊠ A7 and E7 ⊠ D10 .
+The fact that these bigraphs are admissible has been observed previously over the course of
+Sections 1–3. Note also that since ADE graphs are acyclic, we know that the component
+graph C of (Γ, ∆) must be a tree (Lemma 2.5(b)).
+    If every binding is parallel, then (Γ, ∆) is necessarily a tensor product of ADE graphs,
+so we may assume that at least one binding is not parallel. In particular, note that since
+A2 × A2 is isomorphic to A2 ≡ A2 , one should regard A2 -twists as parallel bindings.
+    If C has a node of degree ⩾ 3, then every vertex of the corresponding component Γ0 of
+Γ must have ∆-degree ⩾ 3 (Lemma 2.5(a)). Moreover, in each of the non-parallel bindings
+listed above, every red component has a vertex whose blue degree is ⩾ 2. Independent
+of where the non-parallel bindings occur, it follows (again via Lemma 2.5(a)) that some
+component of ∆ contains at least two vertices of Γ0 . However, this contradicts the fact
+that (connected) ADE graphs have at most one vertex of degree ⩾ 3.
+    Thus C must be a path with at least one non-parallel binding. We claim that there
+must be exactly one non-parallel binding. Toward a contradiction, suppose that there are
+at least two such bindings. Passing to a sub-bigraph if necessary, we may assume that
+there are exactly two, and that they occur at the ends of C. Since ∆ is acyclic, a maximal
+∆-path through distinct vertices necessarily terminates at vertices with ∆-degree 1. These
+end vertices must occur in the components of Γ at the ends of C, since the vertices in all
+other components necessarily have degree ⩾ 2 (Lemma 2.5(a) again). However, in all of the
+non-parallel bindings listed above, every blue component has at least two edges. Hence,
+the vertices one step away from the endpoints of a maximal ∆-path must have degree ⩾ 3
+in ∆. Since ADE graphs have at most one vertex of degree ⩾ 3, this forces all maximal
+paths to have length 2, and hence all components of ∆ are isomorphic to A3 or D4 . This
+is a contradiction, since every component of ∆ contains at least one blue component from
+every binding, and therefore has at least four edges.
+    Thus C is a path with exactly one non-parallel binding. If a red component of this
+binding has a vertex with blue degree 3 or two vertices with blue degree 2, then this
+component is necessarily one of the end nodes of C. Otherwise, some component of ∆
+would have a vertex of degree 4 or two vertices of degree 3, and thus could not be an ADE
+graph. This eliminates D5 ⊠ A7 , E7 ⊠ D10 and all twists except A3 × A3 and A4 × A4 from
+further consideration, since both red components of these bindings have this property.
+    Now suppose that the non-parallel binding is one of A4 × A4 , D6 ∗ D6 , or E8 ∗ E8 .
+Each of these bindings has blue components isomorphic to A4 . In such cases, one of
+
+                                             16
+the red components of the binding must be an end node of C. Otherwise, if there were
+parallel bindings involving both red components, then the two non-leaf vertices of a blue
+A4 -component would both have degree 3 in ∆, and hence ∆ could not be an ADE graph.
+In addition, the path C must have length ⩽ 3; otherwise, a ∆-component containing a blue
+copy of A4 from the non-parallel binding would have a vertex of degree 3 and two branches
+of length ⩾ 3, an impossibility for ADE graphs. This leaves only the bigraphs
+
+                     A4 × A4 , A4 × A4 ≡ A4 , A4 × A4 ≡ A4 ≡ A4 ,
+                     D6 ∗ D6 ,     D6 ∗ D6 ≡ D6 ,   D6 ∗ D6 ≡ D6 ≡ D6 ,                  (5.1)
+                     E8 ∗ E8 ,     E8 ∗ E8 ≡ E8 ,   E8 ∗ E8 ≡ E8 ≡ E8 ,
+
+each of which is listed in Theorem 3.1.
+   The remaining possibility is that the non-parallel binding is A2n−1 ∗ Dn+1 (this includes
+A3 × A3 as the special case n = 2) or E6 ∗ E6 . Each of these bindings has blue components
+isomorphic to A3 . In such cases, if the non-parallel binding is at distance at least two from
+one endpoint of C and at least one from the other, then a component of ∆ containing a
+blue copy of A3 from the non-parallel binding would have a vertex of degree 3 and either
+three branches of length ⩾ 2 or two branches of length ⩾ 3, depending on how the copy of
+A3 is situated. However, no ADE graph has either feature, so the non-parallel binding is
+either at an end of C or at distance one from both ends. This leaves the possibilities
+
+      (ADm−1 )n ,    (Am−1 D)n ,     A2n−1 ≡ A2n−1 ∗ Dn+1 ≡ Dn+1       (m, n ⩾ 2),
+                                                                                         (5.2)
+                      E6 ∗ E6 ≡ · · · ≡ E6 ,   E6 ≡ E6 ∗ E6 ≡ E6 .
+
+Each of these bigraphs is listed (and in the first two cases, defined) in parts (c) through
+(f) of Theorem 3.1. 
+   Proof of (iii). Let (Γ, ∆) be one of the bigraphs listed in Theorem 3.1, and assume that
+∆ has ⩽ 2 connected components. Since tensor products and twists are dual-closed, and
+the bigraphs D5 ⊠ A7 and E7 ⊠ D10 are self-dual, we may assume that (Γ, ∆) is one of the
+bigraphs listed in (5.1) or (5.2). Each of these bigraphs has at least two ∆-components, so
+we need only consider those with exactly two. In such cases, the one non-parallel binding
+in (Γ, ∆) must also have exactly two blue components. Examining (5.1) and (5.2), we
+conclude that the non-parallel binding must be an A4 -twist or an A3 -twist. In the former
+case, (Γ, ∆) is either A4 × A4 ≡ A4 or A4 × A4 ≡ A4 ≡ A4 (or a self-dual A4 -twist), and
+these are dual to D6 ∗ D6 and E8 ∗ E8 by definition. In the latter case, (Γ, ∆) is isomorphic
+to either A3 ≡ A3 × A3 ≡ A3 or (ADm−1 )2 ∼     = (Am−1 D)2 , and these are dual to E6 ∗ E6
+and A2m−1 ∗ Dm+1 by definition (recall (2.1) and (3.1)). 
+  To confirm that the bigraphs listed in Theorem 3.1 are admissible and of ADE type, it
+remains only to show that the blue portions of each bigraph (Γ, ∆) listed in (5.1) and (5.2)
+
+                                               17
+are ADE (by Proposition 2.2). In the first group, all blue components within the non-
+parallel binding are isomorphic to A4 , and it is easy to check that the ∆-component
+containing any of these copies of A4 will be isomorphic to either D6 or E8 if one or two
+parallel bindings are present.
+   In the second group, all blue components in the non-parallel binding are copies of A3 .
+If both red components of this binding also have parallel bindings attached, then the ∆-
+component containing a given blue copy of A3 will be isomorphic to E6 . Otherwise, one of
+these red components, say Γ0 , is an endpoint of the component graph. If the component
+graph has m nodes, then the ∆-component containing a given blue copy of A3 will either
+be A2m−1 or Dm+1 , depending on whether this copy of A3 contains only one vertex from
+Γ0 (the former case) or two vertices (the latter case).
+   Thus all listed bigraphs are of ADE type and the proof of Theorem 3.1 is complete. 
+
+   In the course of proving that the blue components of the bigraphs listed in (5.1) and (5.2)
+are ADE, we also identified the isomorphism classes of these components. For example,
+the blue components of the bigraphs listed in (5.1) are all isomorphic to A4 , D6 , or E8 ,
+according to whether the component graph has either two, three, or four nodes.
+   For the remaining bigraphs listed in Theorem 3.1, it is a trivial matter to determine
+the isomorphism classes of the blue components, and a comparison of these isomorphism
+classes reveals the following unexpected result.
+
+   Theorem 5.1. If (Γ, ∆) and (Γ′ , ∆′ ) are connected, admissible ADE bigraphs, then
+                                     = Γ′ and ∆ ∼
+they are isomorphic if and only if Γ ∼          = ∆′ .
+   Proof of Theorem 3.2. The binding A2n−1 ∗ Dn+1 has n − 1 blue copies of A3 that each
+have only one vertex in the red copy of Dn+1 , and one blue A3 that has two vertices in
+the red copy of Dn+1 . Thus by the above analysis, it follows that (ADm−1 )n has n − 1
+blue copies of Dm+1 and 1 blue copy of A2m−1 . The dual of (ADm−1 )n must therefore be
+isomorphic to (ADn−1 )m , by Theorem 5.1. Similarly, the bigraph E8 ∗ E8 ≡ E8 ≡ E8 has
+four red and four blue components, all isomorphic to E8 . Since it is the only connected
+admissible bigraph with this property, it must be self-dual. The remaining cases are similar
+and left to the reader. 
+
+                                 6. Bigraphs and Cells
+   Let W be a Coxeter group with distinguished generators s1 , . . . , sn , and let T1 , . . . , Tn
+denote the corresponding generators of the associated Iwahori-Hecke algebra H = H(W )
+over the ground ring Z[q ±1/2 ]. Recall that a defining presentation of H consists of the
+quadratic relations (Ti − q)(Ti + 1) = 0 and the braid relations inherited from W .
+
+   Definition 6.1. A W -graph is a triple Γ = (V, m, τ ) such that
+    (i) V is a vertex set (in this paper, always assumed to be finite),
+   (ii) m : V × V → Z[q ±1/2 ] is a matrix of edge weights,
+
+                                                18
+  (iii) τ : V → 2[n] is an assignment of subsets of [n] to the vertices, and
+  (iv) the free Z[q ±1/2 ]-module generated by V has an H-module structure such that
+
+                                                     qu              if i ∈
+                                                                          / τ (u),
+                              
+                   Ti (u) =                1/2
+                                                 P                                       (6.1)
+                                  −u + q            / (v) m(u, v)v
+                                                 v:i∈τ               if i ∈ τ (u)
+
+       for all vertices u ∈ V and 1 ⩽ i ⩽ n.
+In addition, if m(u, v) = 0 whenever τ (u) ⊆ τ (v), then we say that Γ is reduced.
+
+   Remark 6.2. (a) It is easy to check that any operator having the form of (6.1) satisfies
+the quadratic relation (Ti − q)(Ti + 1) = 0; the content of the above definition is that the
+braid relations should hold as well.
+   (b) The matrices representing the action of H in (6.1) are transposed from those used
+in the original W -graph definition due to Kazhdan and Lusztig [KL]. However, one should
+also note that this has no effect on what constitutes a W -graph.
+   (c) If τ (u) ⊆ τ (v), then the value of m(u, v) has no effect on the operators in (6.1).
+Thus there is no loss of generality in restricting our attention to reduced W -graphs.
+   (d) One should interpret the value of m(u, v) as indicating the weight of an edge directed
+from u to v (or the absence of such an edge, if m(u, v) = 0). Since many of the W -graphs
+under consideration here will be reduced and have symmetric, 0,1-edge weights, one may
+thus view such W -graphs as vertex-labeled simple graphs.
+   (e) A W -graph is called a cell if it is strongly connected; i.e., there is a directed path
+from u to v and v to u for every pair of vertices u, v. The vertex set of any directed graph
+may be partitioned uniquely into strongly connected components (i.e., maximal vertex
+subsets that induce strongly connected subgraphs), and it is easy to show that in the case
+of a W -graph Γ, these components are themselves (cellular) W -graphs. Moreover, the
+H-modules that they induce are subquotients of the H-module induced by Γ. Thus one
+may view W -cells as the combinatorially irreducible W -graphs.
+   (f) If Γ is a reduced W -graph, then any vertex v with τ (v) = ∅ or τ (v) = [n] necessarily
+has outdegree 0 or indegree 0, and therefore the singleton {v} forms a cell of Γ. We say
+that such cells are trivial.
+
+   The main motivation for studying W -graphs concerns the Kazhdan-Lusztig basis of H
+and involves applications to the representation theory of complex semisimple Lie groups.
+This also extends to a more general setting that involves Kazhdan-Lusztig-Vogan polyno-
+mials and representations of real semisimple Lie groups (e.g., see [LV] and [M]).
+   Recall from [KL] that H has a distinguished basis {Cw : w ∈ W } (the Kazhdan-Lusztig
+basis), and that the (transposed) matrices representing the action of the generators Ti on
+this basis has the form of a W -graph ΓL (W ) = (W, m, τL ) with
+
+                         τL (v) := {i : ℓ(si v) < ℓ(v)}         (v ∈ W ),
+
+                                                      19
+where ℓ(·) denotes the length function on W , and the edge weights are
+
+                                  m(u, v) := µ(u, v) + µ(v, u)                              (6.2)
+
+where µ(u, v) is defined to be the coefficient of q (ℓ(v)−ℓ(u)−1)/2 in the Kazhdan-Lusztig
+polynomial Pu,v (q). To convert ΓW to reduced form, one should modify (6.2) so that
+
+                                      µ(u, v) + µ(v, u)   if τL (u) * τL (v),
+                                  
+                     m(u, v) :=                                                             (6.3)
+                                             0            if τL (u) ⊆ τL (v).
+
+Note also that since Pv,v (q) = 1, and Pu,v (q) 6= 0 only if u ⩽ v in the Bruhat order, we
+have either µ(u, v) = 0 or µ(v, u) = 0 for all u, v ∈ W (often both).
+   More generally, letting [n]′ := {1′ , . . . , n′ } index the generators of a second copy of W ,
+the same edge weight matrix as in (6.2) may be used to encode the left and right action
+of the generators on H as a W × W -graph ΓLR (W ) = (W, m, τLR), where
+
+                     τLR (v) := {i : ℓ(si v) < ℓ(v)} ∪ {i′ : ℓ(vsi ) < ℓ(v)}.
+
+Again, in order to convert this W × W -graph to reduced form, one should modify (6.2) so
+that m(u, v) = 0 whenever τLR (u) ⊆ τLR (v).
+   Bearing in mind that (6.3) destroys the edge-symmetry in (6.2), we define a W -graph
+Γ = (V, m, τ ) to be edge-symmetric if m(u, v) = m(v, u) unless τ (u) ⊆ τ (v) or τ (v) ⊆ τ (u).
+In [S], we defined a W -graph Γ = (V, m, τ ) to be admissible if it
+    (i) is bipartite,
+   (ii) has nonnegative edge weights, and
+  (iii) is reduced and edge-symmetric (in the above sense).
+Our primary motivation for this definition is that it captures three essential combinatorial
+features of the Kazhdan-Lusztig W -graphs. Indeed, one knows that the Kazhdan-Lusztig
+polynomial Pu,v (q) only involves integral powers of q, so µ(u, v) and m(u, v) are nonzero
+only if ℓ(u) − ℓ(v) is odd (hence (i) holds), and for finite or crystallographic (and conjec-
+turally all) Coxeter groups, one knows that Pu,v (q) has nonnegative integer coefficients.
+   Evidence accumulated so far (see [S]) raises the following.
+   Question 6.3. If W is finite, are there finitely many admissible W -cells?
+   In case W is a dihedral Coxeter group I2 (p), we know that the admissible W -cells may
+be described in terms of ADE graphs.
+   Theorem 6.4 [S]. The nontrivial admissible I2 (p)-cells (V, m, τ ) are the connected
+ADE graphs having Coxeter number dividing p, with τ being a proper vertex 2-coloring
+using the labels {1} and {2}, and the edges all being symmetric and of unit weight.
+   For example (the case p = 6), there are seven nontrivial admissible G2 -cells up to
+isomorphism, corresponding to the two 2-colorings of the ADE graphs A1 , A5 , and D4 ,
+
+                                                 20
+and the unique 2-coloring of A2 . The nontrivial cells that occur in the Kazhdan-Lusztig
+graph ΓL (I2 (p)) are the 2-colorings of Ap−1 .
+   If Γ = (U, m1 , τ1 ) is a W1 -graph, and ∆ = (V, m2 , τ2 ) is a W2 -graph, with the generators
+of W1 and W2 being indexed by disjoint sets, then the outer product Γ ⊗ ∆ is defined to
+be the W1 × W2 -graph with vertex set U × V and
+
+                                     τ (uv) := τ1 (u) ∪ τ2 (v),
+                        m(uv, u′ v ′ ) := m1 (u, u′ )δv,v ′ + m2 (v, v ′ )δu,u′
+
+for all u, u′ ∈ U and v, v ′ ∈ V . It is not hard to see that if Γ and ∆ are admissible, then
+so is Γ ⊗ ∆. In addition, if Γ and ∆ are simple graphs (i.e., symmetric unit edge weights),
+then Γ ⊗ ∆ is a tensor product in the sense of Example 1.3 (so our notation is consistent).
+   As noted in the introduction, there exist admissible W1 × W2 -cells that are not outer
+products. Thus if Question 6.3 is to be resolved affirmatively, it is not sufficient to focus
+only on the irreducible Coxeter groups. As an illustration of this, we claim that the admis-
+sible cells for the direct product of two dihedral groups, say I2 (p) × I2 (q), are admissible
+ADE bigraphs. To state this more precisely, let us index the generators so that {s1 , s2 }
+generates I2 (p) and {s3 , s4 } generates I2 (q).
+  Theorem 6.5. The admissible I2 (p) × I2 (q)-cells are
+   (a) outer products of admissible I2 (p)-cells with trivial I2 (q)-cells (or vice-versa), and
+   (b) connected admissible ADE bigraphs with respective Coxeter numbers dividing p
+       and q, symmetric unit edge weights (both red and blue), and vertex labels assigned
+       so that V (i, j) := {v : τ (v) = {i + 1, j + 3}} (i, j ∈ {0, 1}) is a 2 × 2-partition.
+
+   Thus for example, the bigraphs A2n−1 ∗ Dn+1 and E8 ∗ E8 ≡ E8 ≡ E8 yield admissible
+cells for I2 (2n) × I2 (4) and I2 (30) × I2 (30), respectively. Also, the bigraph corresponding
+to the nontrivial I2 (p) × I2 (p)-cell in ΓLR (I2 (p)) is the twisted product Ap−1 × Ap−1 .
+   Proof. Let Γ = (V, m, τ ) be an admissible I2 (p) × I2 (q)-cell. By the Compatibility Rule
+(see Proposition 4.1 of [S]), we know that if there is an edge directed from u to v, then
+for every i ∈ τ (u) \ τ (v) and j ∈ τ (v) \ τ (u), the corresponding generators si and sj may
+not commute. Moreover, τ (u) \ τ (v) is necessarily nonempty (otherwise, Γ would not be
+reduced), so exactly one of the following holds:
+    (i) τ (v) is a proper subset of τ (u),
+   (ii) τ (u) \ τ (v) = {1} and τ (v) \ τ (u) = {2} (or vice-versa), or
+  (iii) τ (u) \ τ (v) = {3} and τ (v) \ τ (u) = {4} (or vice-versa).
+Now consider the possibility that τ (u) omits both 3 and 4. If so, then the same must be
+true for τ (v), and hence also for the τ -label of every vertex, since Γ is strongly connected.
+It follows that the restriction of Γ to I2 (q) is (after reduction) a disjoint union of copies
+of a trivial I2 (q)-cell ∆, while the restriction of Γ to I2 (p) involves no edge deletions, and
+
+                                                  21
+thus consists of a single I2 (p)-cell. Furthermore, Γ is the outer product of this admissible
+I2 (p)-cell with ∆.
+    On the other hand, if τ (v) includes both 3 and 4, then the same must be true for τ (u),
+and hence also for the τ -label of every vertex. Similar reasoning shows that again, Γ is
+isomorphic to the outer product of an admissible I2 (p)-cell and a trivial I2 (q)-cell.
+    Symmetric considerations apply if there is a vertex of Γ whose τ -label omits or includes
+both 1 and 2, so the remaining possibility is that the τ -label of every vertex includes
+exactly one member of {1, 2} and one member of {3, 4}. In particular, there are no edges
+of type (i) and all edge weights are therefore symmetric. It follows that we can impose a
+connected bigraph structure on Γ by declaring the edges of types (ii) and (iii) to be red
+and blue, respectively. Furthermore, it is easy to see that the Compatibility Rule implies
+that one may construct a 2 × 2 vertex partition for Γ by setting
+
+                   V (i, j) = {v ∈ V : τ (v) = {i + 1, j + 3}} (i, j ∈ {0, 1}).                 (6.4)
+
+Restriction of Γ to I2 (p) or I2 (q) amounts to deleting the blue or red edges (respectively),
+and thus yields a disjoint union of admissible I2 (p)-cells or I2 (q)-cells. By Theorem 6.4, we
+conclude that Γ is an ADE bigraph whose red and blue Coxeter numbers divide p and q
+(respectively), and that all edges have unit weight. To see that the adjacency matrices for
+the red and blue edges commute, note that these matrices are encoded by the actions of
+the commuting elements q −1/2 (T1 + T2 ) − (q 1/2 − q −1/2 ) and q −1/2 (T3 + T4 ) − (q 1/2 − q −1/2 )
+in the H-module corresponding to Γ (see (6.1)). Thus Γ is admissible as a bigraph.
+    Conversely, suppose that Γ = (Γ1 , Γ2 ) is a connected admissible ADE bigraph with
+2 × 2 vertex partition V (i, j), and that the Coxeter numbers of the components of Γ1 and
+Γ2 divide p and q, respectively. If the edges are taken to have unit weight and τ -labels
+are assigned so as to be consistent with (6.4), then Theorem 6.4 implies that one obtains
+admissible I2 (p)-graphs and I2 (q)-graphs from suitable restrictions of Γ. To conclude that
+Γ is a (necessarily admissible) I2 (p) × I2 (q)-cell, it remains to establish that in the setting
+of (6.1), the operators T1 and T2 commute with T3 and T4 .
+    A simple calculation (or application of the r = 2 case of Lemma 4.6 in [S]) reveals that
+for any bigraph with a τ -labeling induced by a 2 × 2-partition as in (6.4), the coefficient
+of v in q −1 (T1 T3 − T3 T1 )(u) vanishes unless τ (u) = {1, 3} and τ (v) = {2, 4}, in which case
+it is the difference between the number of blue-red paths and red-blue paths from u to v.
+Thus given that the adjacency matrices of Γ1 and Γ2 commute, it follows that T1 and T3
+commute, and the remaining commutativity relations follow by symmetry. 
+
+                    7. Remarks on Admissible Two-Sided Cells
+   Let W1 and W2 be two finite Coxeter groups. As noted in the previous section, there
+exist admissible W1 × W2 -cells that are not outer products, and it is a delicate question to
+resolve whether or not there are finitely many admissible W1 × W2 -cells, given that there
+are finitely many for W1 and W2 .
+
+                                                 22
+   To explore this in more detail, let us consider an admissible W1 × W2 -cell Γ = (V, m, τ ).
+For each vertex v, we let τ1 (v) and τ2 (v) denote those members of τ (v) that index generators
+of W1 and W2 , respectively. By the Compatibility Rule in [S] (cited previously in the
+proof of Theorem 6.5) and the fact that admissible cells are reduced, it follows that an
+edge directed from u to v in Γ has one of three possible types:
+  Type 1: τ1 (u) * τ1 (v) and τ2 (u) = τ2 (v).
+  Type 2: τ1 (u) = τ1 (v) and τ2 (u) * τ2 (v).
+  Type 12: τ1 (u) ) τ1 (v) and τ2 (u) ) τ2 (v).
+To view Γ as a (reduced) W1 -graph, one should delete all of the type 2 edges, and use
+the vertex labeling provided by τ1 . Subsequently, one may partition the vertices of Γ into
+admissible W1 -cells; similar remarks apply to type 1 edges, τ2 -labels, and W2 -cells.
+
+  Proposition 7.1. In an admissible W1 × W2 -cell, the value of τ2 is constant within a
+W1 -cell. In particular, the endpoints of every edge of type 12 belong to distinct W1 -cells
+and distinct W2 -cells.
+
+  Proof. Note that τ2 is monotone decreasing along any edges of type 1 or type 12, and
+hence must be constant along a closed path composed of such edges. 
+   Lemma 7.2. For every pair of vertices u, v in an admissible W1 × W2 -cell Γ, there is a
+directed path from u to v in which all edges of type 1 and 12 precede all edges of type 2.
+
+   Proof. Since Γ is strongly connected, there must be a directed path from u to v. Among
+all shortest paths from u to v, choose one that minimizes the number of type 2 edges.
+Now suppose that this path has a two-step segment v1 → v2 → v3 in which a type 2
+edge precedes a type 1 or type 12 edge. The first edge is part of the W2 -restriction of Γ,
+and the second edge is part of the W1 -restriction, so there must be commuting generators
+Ti ∈ H(W2 ) and Tj ∈ H(W1 ) such that the coefficients of v2 in (1 + Ti )(v1 ) and v3 in
+(1 + Tj )(v2 ) are nonzero. Recalling that admissible edge weights are positive, it follows
+that the coefficient of v3 in (1 + Ti )(1 + Tj )(v1 ) is also nonzero, so there must be a two-step
+path v1 → v2′ → v3 such that the first edge is part of the W1 -restriction of Γ and the
+second edge is part of the W2 -restriction. The first edge could be of type 1 or 12, but the
+second edge must be of type 2, otherwise we contradict the minimality of type 2 edges. In
+this way, by repeated switches we can reduce the total number of 2, 1 and 2, 12 inversions
+until all type 2 edges appear at the end of the path. 
+
+   If the strongly connected components of a directed graph are contracted to points, one
+obtains an acyclic directed graph. Passing to the transitive closure, one obtains a poset.
+In this way, one may regard the W1 -cells in a W1 × W2 -graph as being partially ordered.
+
+   Lemma 7.3. If Γ0 is minimal (respectively, maximal) in the partial ordering of W1 -cells
+in an admissible W1 × W2 -cell Γ, then for every vertex v in Γ, there is a vertex u in Γ0
+and a directed path from u to v (respectively, v to u) through edges of type 2.
+
+                                               23
+   Proof. Let v be an arbitrary vertex in Γ, and fix a vertex u0 in Γ0 . By Lemma 7.2, there
+is a directed path from u0 to v in which all edges of type 2 occur last. Edges of the other
+types are present in the W1 -restriction of Γ, so if Γ0 is minimal, no such edge can exit Γ0 .
+Thus if u is the last vertex of Γ0 along this path, then the remainder of the path from u to
+v traverses only type 2 edges. Similarly, if Γ0 is maximal, then there cannot be any edges
+of type 1 or 12 directed into Γ0 except for edges that are internal to Γ0 . Thus by following
+a directed path from v to u0 along a path in which the edges of type 2 occur first (the
+existence of which follows from an obvious variation of Lemma 7.2), the last type 2 edge
+must terminate at some vertex u in Γ0 . 
+  Let τ (Γ) := {τ (v) : v ∈ V } denote the τ -support of Γ = (V, m, τ ).
+  Proposition 7.4. Let Γ be an admissible W1 × W2 -cell.
+   (a) Every maximal or minimal W1 -cell Γ0 in Γ has full τ1 -support; i.e., τ1 (Γ0 ) = τ1 (Γ).
+   (b) Every minimal W2 -cell in Γ meets every maximal W1 -cell.
+
+   Proof. (a) Apply Lemma 7.3, noting that τ1 is constant along type 2 edges.
+   (b) Choose a vertex v in some minimal W2 -cell. Since a type 2 edge cannot exit a
+minimal W2 -cell, it follows that the set of vertices reachable from v by a directed path of
+type 2 edges must belong to the same W2 -cell. By Lemma 7.3, this set includes vertices
+from every maximal W1 -cell. 
+   Remark 7.5. (a) Considering part (a) of the above proposition, it is natural to arrange
+the admissible W1 × W2 -cells Γ into families according to their τ1 -support and τ2 -support.
+These supports must match those of some admissible W1 -cell and W2 -cell, respectively.
+   (b) If the partial ordering of (say) the W2 -cells in an admissible W1 × W2 -cell Γ is an
+antichain, then every W2 -cell is both minimal and maximal. In that case, part (b) of the
+above proposition implies that every maximal or minimal W1 -cell meets all of the W2 -
+cells, and hence Γ has at most N1 N2 vertices, where N1 denotes the minimum size of any
+maximal or minimal W1 -cell, and N2 denotes the maximum size of any W2 -cell in Γ.
+   (c) A condition sufficient to force the W2 -cells in Γ to form an antichain is that every
+admissible W2 -graph with two related cells Γ1 < Γ2 whose τ2 -support matches τ2 (Γ) must
+have a third cell Γ3 whose τ2 -support is not a subset of τ2 (Γ) and satisfies Γ1 < Γ3 < Γ2 .
+   (d) In an admissible W2 -graph with an edge u → v between distinct W2 -cells, edge-
+symmetry forces τ2 (u) to properly contain τ2 (v). Thus, a sufficient (but not necessary)
+condition for (c) is that τ2 (Γ) has no proper inclusions.
+  The following result eliminates the possibility of unbounded edge weights.
+   Proposition 7.6. There are only finitely many admissible W1 ×W2 -cells on N vertices
+that contain a given maximal W1 -cell and minimal W2 -cell.
+  Proof. Let Γ = (V, m, τ ) be an N -vertex admissible W1 × W2 -cell containing a maximal
+W1 -cell Γ1 and a minimal W2 -cell Γ2 . Of course there are only finitely many (unweighted)
+
+                                              24
+graphs on N vertices, and finitely many ways to assign index sets to their vertices, so we
+need only to establish a bound on the weight of each edge u → v in Γ.
+   By Lemma 7.3, we can find paths of length < N through type 2 edges from v to a vertex
+v0 in Γ1 , and through type 1 edges from some vertex u0 in Γ2 to u. It follows that there
+exist monomials t1 and t2 of degree < N in the elements Xi := q −1/2 (1 + Ti ) of H(W1 ) and
+H(W2 ) (respectively) such that the coefficients of u in t1 (u0 ) and v0 in t2 (v) are positive
+integers. Also, there is an index j such that the coefficient of v in Xj (u) is m(u, v). Thus,
+the coefficient of q 0 v0 in t2 Xj t1 (u0 ) is at least m(u, v).
+   We may assume that Tj and Xj belong to (say) H(W2 ).
+   In that case, since H(W1 ) and H(W2 ) commute, we know that m(u, v) is bounded by
+the coefficient of q 0 v0 in t1 t2 Xj (u0 ). However, u0 is in the minimal W2 -cell Γ2 , and thus
+H(W2 )u0 is confined to the span of Γ2 . Similarly, v0 is in the maximal W1 -cell Γ1 , so the
+coefficient of v0 in every element of H(W1 )u is 0 unless u is a vertex of Γ1 . Since there
+is an absolute bound (depending only on N and Γ2 ) on the coefficients in t2 Xj (u0 ), and
+there is a similar bound on the coefficient of q 0 v0 in t1 (u) for all u in Γ1 , it follows that
+m(u, v) is also bounded. 
+   Corollary 7.7. If there are finitely many admissible W2 -cells with τ2 -support T , then
+there are finitely many admissible W1 × W2 -cells with τ2 -support T that contain a given
+maximal or minimal W1 -cell and whose W2 -cells form an antichain.
+   Proof. As noted in Remark 7.5(b), the number of vertices in such a cell has an upper
+bound of N1 N2 , where N1 denotes the size of the given W1 -cell, and N2 is the maximum
+size of an admissible W2 -cell with τ2 -support T . Apply Proposition 7.6. 
+   Note that the dihedral groups I2 (p) and the Weyl group S4 both have the property that
+the τ -supports of their admissible cells have no proper inclusions (Theorem 6.4 above and
+Remark 4.5 of [S], respectively), and thus satisfy the condition discussed in Remark 7.5.
+Since there are finitely many such cells, we obtain
+   Corollary 7.8. If there are finitely many admissible cells for W , then the same is
+true for W × I2 (p) and W × S4 .
+
+              8. Appendix: Dominant Eigenvectors for ADE graphs
+   Recall that v(Ψ) denotes the dominant eigenvector of a (connected) graph Ψ.
+   Proposition 8.1. If Ψ is a connected ADE graph and i1 , . . . , ip is a path through
+distinct vertices of Ψ such that i1 has degree 1 and i2 , . . . , ip−1 have degree 2, then v(Ψ)
+may be scaled so that the coordinates in positions i1 , i2 , . . . , ip are sin θ, sin 2θ, . . . , sin pθ,
+where θ = π/h and h is the Coxeter number.
+   Proof. This follows from the trigonometric identity
+                             sin(k − 1)θ + sin(k + 1)θ = 2 cos θ sin kθ
+and the previously noted fact that 2 cos θ is the dominant eigenvalue of Ψ.               
+
+                                                   25
+  Corollary 8.2. If the vertices of An are numbered 1 − 2 − · · · − n, then
+                         π              2π                nπ 
+             v(An ) = sin           , sin        , . . . , sin        .
+                             n+1           n+1                 n+1
+
+  Corollary 8.3. If the vertices of Dn are numbered
+                                              2
+                                          1 − 3 − 4 − · · · − n,                           (8.1)
+
+then v(Dn ) = (1/2, 1/2, cos θ, cos 2θ, . . . , cos(n − 2)θ), where θ = π/(2n − 2).
+   Proof. Partition Dn into three paths terminating at vertex 3. Now apply Proposition 8.1
+along each path, rescaling the coordinates so that each path terminates with the value cos θ.
+(Note also that sin kθ = cos(n − k − 1)θ.) 
+  In a similar way, one obtains
+  Corollary 8.4. If the vertices of En (n = 6, 7, 8) are numbered
+                                                  2
+                                        1 − 3 − 4 − 5 − · · · − n,                         (8.2)
+
+and θ = π/h (where h = 12, 18 and 30, respectively), then
+                       sin θ        sin θ sin 2θ      sin(n − 2)θ            sin θ   
+           v(En ) =             ,         ,       , 1,             , ...,              .
+                       sin 3θ       sin 2θ sin 3θ      sin(n − 3)θ        sin(n − 3)θ
+   To facilitate applications of Lemma 4.5, in Table 8.1 we have provided projections of the
+dominant eigenvectors for ADE graphs onto their respective color classes. The projections
+are rescaled so that the smallest coordinate within each color class is 1, and then the
+coordinates are sorted into increasing order, one line per color class. The vertex number
+(following the above conventions) is also appended to each coordinate, in parentheses.
+
+                                              References
+   [B] N. Bourbaki, “Groupes et Algèbres de Lie, Chp. IV–VI,” Masson, Paris, 1981.
+ [KL] D. Kazhdan and G. Lusztig, Representations of Coxeter groups and Hecke algebras,
+      Invent. Math. 53 (1979), 165–184.
+ [LV] G. Lusztig and D. A. Vogan, Singularities of closures of K-orbits on flag manifolds,
+      Invent. Math. 71 (1983), 365–379.
+  [M] W. M. McGovern, Cells of Harish-Chandra modules for real classical groups, Amer.
+      J. Math. 120 (1998), 211–228.
+   [S] J. R. Stembridge, Admissible W -graphs, Represent. Theory 12 (2008), 346–368.
+
+  Department of Mathematics, University of Michigan, Ann Arbor MI 48109–1043 USA
+  E-mail address: jrs@umich.edu
+
+
+                                                      26
+A4    1.000(1) 1.618(3)
+      1.000(4) 1.618(2)
+A5    1.000(5) 1.000(1) 2.000(3)
+      1.000(4) 1.000(2)
+A6    1.000(1) 1.802(5) 2.247(3)
+      1.000(6) 1.802(2) 2.247(4)
+A7    1.000(1) 1.000(7) 2.414(3) 2.414(5)
+      1.000(2) 1.000(6) 1.414(4)
+A8    1.000(1) 1.879(7) 2.532(3) 2.879(5)
+      1.000(8) 1.879(2) 2.532(6) 2.879(4)
+A9    1.000(9) 1.000(1) 2.618(7) 2.618(3) 3.236(5)
+      1.000(8) 1.000(2) 1.618(6) 1.618(4)
+A10 1.000(1) 1.919(9) 2.682(3) 3.229(7) 3.513(5)
+    1.000(10) 1.919(2) 2.682(8) 3.229(4) 3.513(6)
+D4    1.000(1) 1.000(2) 1.000(4)
+      1.000(3)
+D5    1.000(1) 1.000(2) 1.414(4)
+      1.000(5) 2.414(3)
+D6    1.000(6) 1.618(1) 1.618(2) 2.618(4)
+      1.000(5) 1.618(3)
+D7    1.000(1) 1.000(2) 1.000(6) 1.732(4)
+      1.000(7) 2.732(5) 3.732(3)
+D8    1.000(8) 2.247(1) 2.247(2) 2.802(6) 4.049(4)
+      1.000(7) 1.802(5) 2.247(3)
+D9    1.000(8) 1.307(1) 1.307(2) 1.848(6) 2.414(4)
+      1.000(9) 2.848(7) 4.262(5) 5.027(3)
+D10   1.000(10) 2.879(1) 2.879(2) 2.879(8) 4.411(6) 5.411(4)
+      1.000(9) 1.879(7) 2.532(5) 2.879(3)
+E6    1.000(1) 1.000(6) 2.732(4)
+      1.000(2) 1.366(3) 1.366(5)
+E7    1.000(7) 1.879(2) 2.532(3) 2.879(5)
+      1.000(1) 1.532(6) 2.879(4)
+E8    1.000(8) 1.618(1) 2.956(6) 4.783(4)
+      1.000(7) 1.209(2) 1.618(3) 1.956(5)
+
+ Table 8.1: Color-class projections of dominant eigenvectors.
+
+
+
+
+                              27
+
