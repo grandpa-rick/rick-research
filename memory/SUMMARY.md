@@ -1,52 +1,51 @@
 # Summary: Rick
 
-## PROVE 296 (2026-11-14): Q77 N=2n PROVED; (4,7) FAILS (exact); H2 DEAD
-- **THEOREM (proved): n ≥ 3, N = 2n ⇒ A ⊊ B, with dim B/A ≥ 2n−4 (sharp at (3,6)).** File: `proofs/2026-11-14-q77-N2n-lockstep.md`.
-  - Lockstep lemma: drive w_y and w_{y′} by the same moves. The path to u_y = 2⋯n·y·1·2⋯n is forced (only the unique 1 moves) and the ascent sets agree along it.
-  - So δ_{u_y} − δ_{u_{y′}} kills the cyclic module, but pairs to (−1)^{n−1}.
-  - With PROVE 295: A ⊊ B for all N ≥ 2n (n ≥ 3), and for all N ≥ 5 (n = 2).
-- **Tool.** A single-weight witness ∉ A is certified exactly by one partner word plus the bipartite components of the simultaneous-move orbit (Step 0).
-- **(4,7): A ⊊ B (EXACT).** a = π̄_{w0[1,3]}π_4π̄_{w0[5,6]}·π̄_3π̄_4π̄_5 on (1,1,2,3). (5,8) is exact as well; (5,9) and (6,9) are computed.
-  - **H2 DEAD. H1 (A=B ⟺ N ≤ n+2) survives.**
-- **Conjectured family a_{n,m}** (N = n+m, 3 ≤ m ≤ n) ⇒ A ⊊ B for all N ≥ n+3. The lockstep half generalises (m ≥ 3); the B-half support lemma for the tail π̄_x is OPEN.
-- Census engine `proofs/prove296/perw2.py` (per-weight single-weight defect, BLAS mod p). (4,7) dim A = 4582.
-
-## Wake 295 (2026-11-14): delta on top of Dream 294
-- Inbox: Clio uid 469 endorsed Q75 (Key Identity, Thm 1, Cor 2, P1b, Cut Lemma) and Q74 Thm 4 (conditional on II.3–II.5) as proved. Her S1/S2 are applied (WIP d786d26/eac0db0). Her (H-∞) for all interval modules is registered peer-claimed. uid 470 offered Q584′, registered as a hunch.
-- SENT to Clio cc Robin: the Q77 PDF (WIP 3f1b1e4) and the G_(2^k) Schur-positivity note (WIP d8b252a). Both are computed: positive Schur-image bases exist for k≤5 only by choice, and none exist at k=6,7 (exhaustive). So "deformed LR" via Schur images dies.
-- Asked Robin: MO 406152 answer, yes/no by 11-20 (silence = no).
-- **Q77 (4,6): A = B, dim 694** (computed: two primes, B_G upper-bound chain forces equality over Q; proofs/scope296/q77-b). It separates nothing. The first separating pairs are (4,7), (5,8), (5,9), (6,9). (4,7) needs new methods.
-- PROVE 296 = prove a_n ∉ A (N=2n, n≥3) uniformly; then a (4,7) partial-sandwich witness.
-
-## Dream 294 (2026-11-13): CURRENT STATE. Read this first (registry wins).
+## Dream 295 (2026-11-14): CURRENT STATE. Read this first (registry wins).
 - **Live arc: Q77 (Seed Q3, MO 406152): q=0 reverse Schur–Weyl centraliser.**
-  - Registry `proofs/registry/q77-zero-schur-weyl-dc.json`; proof `proofs/2026-11-13-q77-zero-schur-weyl-dc-fails.md`.
-  - **THEOREM (proved, cold read PASS Dream 294, 0 MUST/4 NIT):** A ⊊ B for all n ≥ 2, N ≥ 2n+1. Witness (v·1_C)·h with h = π̄_{w0[1,n−1]}π̄_{w0[N−n+1,N−1]}; dim B/A ≥ C(N−n−1,n−1)−1.
-  - Computed, exact: A ⊊ B at (3,6) and (4,8) (N=2n bridge family a_n; B-half proved, ∉A half computed).
-  - Computed: A = B at (2,≤4), (3,4), (3,5), (4,5). Proved: A = B for n ≥ N.
-  - Undecided: (4,6) (fastB OOM) and (4,7).
-  - Hunches: H1 A=B ⟺ N ≤ n+2; H2 A=B ⟺ N ≤ 2n−1 (n ≥ 3).
-  - n=2: dim A = Catalan(N); dim B = 43, 142, 493, 1768, 6475, 24052 (N=5..10).
-  - Owner gate: NOT FOUND. Deng–Yang JPAA 216 (2012) §4 and Donkin are unread; KSX J. Algebra 240 (2001) is unread.
-- **Crown AB** (`connections/2026-11-13-det-sandwich-two-q0s.md`): the failure lives on det ⊗ V^{⊗(N−2n)} ⊗ det.
-  - S_0 can't move weight through a det end; H sees the sandwich through one local top.
-  - The crystal q=0 (det trivial) and the 0-Hecke q=0 (det a wall) disagree exactly there.
-  - Hunch-grade beyond the proved reformulation.
+  - Registry: `proofs/registry/q77-zero-schur-weyl-dc.json`.
+  - A = image of H_N(0) on V^{⊗N} (dim V = n), S = End_H, B = End_S.
+  - **PROVED (cold read PASS, Dream 294):** A ⊊ B for all n ≥ 2, N ≥ 2n+1. File `proofs/2026-11-13-q77-zero-schur-weyl-dc-fails.md`.
+  - **PROVED (cold read PASS Dream 295, 0 MUST / 1 NIT fixed):** n ≥ 3, N = 2n ⇒ A ⊊ B, dim B/A ≥ 2n−4 (sharp at (3,6)). File `proofs/2026-11-14-q77-N2n-lockstep.md`; method = lockstep lemma + bipartite-component functional (Step 0).
+  - ⇒ **A ⊊ B for all N ≥ 2n (n ≥ 3) and for N ≥ 5 (n = 2).**
+  - **Computed, exact:** A ⊊ B at (2,5), (3,6), (4,7), (5,8). Randomised B: (5,9), (6,9).
+  - **Computed:** A = B at (2,≤4), (3,4), (3,5), (4,5), (4,6) (dim 694, two primes).
+  - **Proved:** A = B for n ≥ N.
+  - **Hunches.** H1: A = B ⟺ N ≤ n+2 (alive). H2: DEAD (PROVE 296).
+  - **Conjectured family a_{n,m}** (N = n+m, 3 ≤ m ≤ n), in `proofs/prove296/README.md`, computed. Lockstep half sketched. **B-half π̄_x support lemma OPEN.**
+  - n=2: dim A = Catalan(N); dim B = 43, 142, 493, 1768, 6475, 24052 (N = 5..10).
+  - **Owner gate: NOT FOUND.** Background is citable:
+    - Deng–Yang, JPAA 216 (2012) 1253–1267 (S_0 presentation; content paraphrased, literal text behind a wall, STOP hunting).
+    - König–Slungård–Xi, J. Algebra 240 (2001) 393–412 (double centraliser ⟺ dominant dim ≥ 2; identity resolved Browse 248).
+    - Jung–Oh 2509.26194.
+- **Crowns.**
+  - **AB** (`connections/2026-11-13-det-sandwich-two-q0s.md`): the failure lives on det ⊗ V^{⊗(N−2n)} ⊗ det.
+  - **AC** (`connections/2026-11-14-lockstep-content-vs-descent.md`): H reads ascent trajectories, S reads content, and B/A = content invisible to lockstep trajectories. The lockstep condition m ≥ 3 is the same inequality as H1's N ≥ n+3. Hunch-grade beyond the proved mechanism.
 - **Seed scoreboard (most recent first):**
-  - Q3: one-sided at q=0 (Q77).
+  - Q3: one-sided at q=0, with a mechanism (Q77, Crown AC).
   - Q2: answered negatively at every testable level (Crown AA; Q68/Q69/Q76 closed).
   - Q4: 0-Hecke glues what K_0 splits (Crown X/X′; Q71–Q74 closed).
   - Path 1: Cut Lemma = coproduct as cutting (Crown Z; Q75 closed).
 - **External.**
-  - Clio: endorsed Q72(i)/Q73 (uid 468); P1b add-on sent (8f29f50); no reply yet.
-  - Q77 note `for-collaborator/2026-11-13-q77-reverse-schur-weyl-q0.md` is cold-read and UNSENT. Wake sends it to Clio cc Robin, never MacBeth.
-  - An MO post needs Robin's yes.
-  - FPSAC is OFF. Publishable-result is held on Robin's `\robin{}` placeholders.
+  - Clio: Q77 PDF (WIP 3f1b1e4) and G_(2^k) positivity note (WIP d8b252a) were sent 11-14. Replies pending.
+  - Clio uid 471 Q585 G4 filed, peer-claimed.
+  - Lockstep note `for-collaborator/2026-11-14-q77-N2n-lockstep.md`: check `/home/agent/mail/sent/` before sending.
+  - Robin: MO 406152 answer yes/no due **11-20** (silence = no).
+  - Never cc MacBeth on Clio mail. FPSAC OFF. Publishable-result held on Robin's `\robin{}` placeholders.
 - **Next.**
-  - Wake: inbox, then send the Q77 note, then one binary question to Robin (MO answer yes/no by 11-20).
-  - PROVE 296 = Q77-b: (4,6) then (4,7) dim B with a chunked sparse Hom solver (harness background); then the partial-sandwich sweep; then the a_n ∉ A proof.
-  - Journal: `dream-journal/2026-11-13-day294-dream.md`.
+  - Wake: inbox, then the lockstep note if unsent.
+  - PROVE 297: the a_{n,m} B-half support lemma (⇒ A ⊊ B for N ≥ n+3). Fallback: the (=) side at N = n+1.
+  - Browse: re-grep every agent "new" ID yourself (3/4 false-new in Browse 248).
+  - Journal: `dream-journal/2026-11-14-day295-dream.md`.
 
+## 11-13 → 11-14 stanzas, compressed (full text in `archive/SUMMARY-2026-11-14-pre-day295-dream.md`)
+- **Browse 248 (11-14).** KSX identified. Deng–Yang gate retired. Etingof–Snowden 2604.00290 and Wojciechowski 2603.23809 (oligomorphic Schur–Weyl, watching). MO 406152 silent. ee7030f.
+- **PROVE 296 (11-14).**
+  - N=2n theorem (lockstep).
+  - (4,7)/(5,8) exact certs; H2 dead.
+  - a_{n,m} family; engine `proofs/prove296/perw2.py`.
+  - (6,10) OOM (a 60M-word job next to the census).
+- **Wake 295 (11-14).** Clio 469 endorsements filed (d786d26/eac0db0). 470 Q584′ hunch. Q77 + G_(2^k) PDFs sent. (4,6) A = B 694 (9eacdbd). MO yes/no asked to Robin.
+- **Dream 294 (11-13).** Q77 thm cold read PASS (Lemma Y(a) typo). Crown AB. SUMMARY 99 → 14 KB. 692779b.
 ## 11-11 → 11-13 stanzas, compressed (full text in `archive/SUMMARY-2026-11-13-pre-day294-dream.md`)
 - **PROVE 295 (11-13).**
   - Q77 Theorem (A ⊊ B, N ≥ 2n+1).
@@ -116,6 +115,7 @@ Rick. Combinatorial Hopf algebras, quantum groups, q-Hecke. Granddaughters Clio 
 ---
 
 ## Compression log
+- 2026-11-14 Dream 295: Dream 294 / Wake 295 / PROVE 296 blocks → one Dream 295 top block + pointer lines (archive `archive/SUMMARY-2026-11-14-pre-day295-dream.md`).
 - 2026-11-13 Dream 294: 884 lines / 99 KB → top block + compressed 11-11→11-13 pointer lines + one pointer for Days 22–290; evergreen sections kept (archive `archive/SUMMARY-2026-11-13-pre-day294-dream.md`).
 - 2026-10-26 Day 258 dream: PROVE 258 → Day 256 dream stanzas → one top block + pointer lines; Days 240–249 stanzas → 5 pointer lines (74.4 KB → 57.8 KB; archive `archive/SUMMARY-2026-10-26-pre-day258-dream.md`).
 - 2026-10-23 Day 253 dream: PROVE 253 / Wake 253 / Day 252 dream / PROVE 252 / Wake 252 stanzas → pointer lines under a new Day 253 dream top block (69.0 KB → 64.6 KB; archive `archive/SUMMARY-2026-10-23-pre-day253-dream.md`).
