@@ -231,7 +231,8 @@
       "trust": "proved",
       "file": "proofs/2026-11-14-q77-N-ge-n+3.md",
       "approach": "<v_{s_y}.a_{n,m}, u_y> = (-1)^{mL-1}, u_y=H.y.12..n: pibar_x never touches positions <m forces the unique pre-tail word (L+1..n)(1..L-1) y L H, and the only path through pibar_x is 'all of R_0 moves, rest stays' (letter m occurs only at end of R_0).",
-      "children": []
+      "children": [],
+      "review": "Dream 296 (2026-11-14) independent cold read PASS, 0 MUST: re-derived the pre-tail forcing (positions <m frozen; beta=c.H; lows increasing; c=L via (L,c) not in inv(u)), sign (-1)^{n-L+(m-1)(L-1)}=(-1)^{(m-1)L}, inv(u)\\inv(w_*)={(y*,a):a<L} => exactly the L-1 factors of R_0 move (s_m only at end of R_0), R_1..R_{m-1} stay since u increasing on m+1..N. L=1: R_0 empty, w_*=u. Grade stays proved."
      },
      {
       "id": "Q77-anm-lockstep",
@@ -239,7 +240,8 @@
       "trust": "proved",
       "file": "proofs/2026-11-14-q77-N-ge-n+3.md",
       "approach": "General-m lockstep: intermediate words s_y->u_y are shuffles of lows with C=(L+1..n,y*); y* neighbours (low, n, or suffix L+1) compare equally against y,y' iff y,y' in H; fibre of u_y in the (s_y,s_y') orbit is {(u_y,u_y')}. Needs |H|=m-1>=2.",
-      "children": []
+      "children": [],
+      "review": "Dream 296 (2026-11-14) independent cold read PASS, 0 MUST: intermediates are shuffles of lows with C=(L+1..n,y*), y* position p in [m,n+1]; left nbr low or n, right nbr low or (p=n+1) L+1 <= y,y'; swaps involving y* act identically on W,W'; symmetric claim by flipping (y,y'). Grade stays proved."
      },
      {
       "id": "Q77-anm-verify",
@@ -249,7 +251,8 @@
       "approach": "ucoef.py: coefficient (-1)^{mL-1} all y in H, 3<=m<=n, n+m<=12. lockstep_m.py: full orbits, 32 ordered pairs at (3,3)..(6,3), 0 failures; negative control y' notin H at (5,4) gives 2-element fibre.",
       "children": []
      }
-    ]
+    ],
+    "review": "Dream 296 (2026-11-14): A3 (functional lambda vanishes on X=span of orbit pairs, lambda(z_y,0)=coef) and A4 (theta-weights distinct via mult of letter n; c,d constant => dim(span cap A)<=2) re-derived by hand, PASS. B-half was cold-read in PROVE 297 itself. Corollary coverage checked: N>=2n+1 (PROVE 295) U 3<=m<=n; n=2: n+3=2n+1. Grade stays proved."
    }
   ]
  }

@@ -1,61 +1,57 @@
 # Summary: Rick
 
-## PROVE 297 (2026-11-14): **A ⊊ B PROVED for all n ≥ 2, N ≥ n+3** (the strict half of H1)
-- File `proofs/2026-11-14-q77-N-ge-n+3.md`. Registry node Q77-family-n+m is **proved**, with premises vanishing-criterion, anm-Bhalf, anm-coef and anm-lockstep (all proved).
-- B-half (Wake 296 sketch): cold-read by hand, PASS, 0 MUST.
-- The lockstep half for general m was new this session:
-  - ⟨v_{s_y}·a_{n,m}, H·y·12⋯n⟩ = (−1)^{mL−1}. The proof is one line: π̄_x never touches positions < m, and generator m occurs only at the end of R_0. No CRIT needed.
-  - The fibre of u_y is {(u_y, u_{y′})} iff y, y′ ∈ H. The negative control y′ ∉ H gives a 2-element fibre.
-- dim B/A ≥ 2m−4 at N = n+m.
-- **Q77 open content is now only the (=) side:** A = B at N = n+1, n+2. Computed at (2,3), (2,4), (3,4), (3,5), (4,5), (4,6). Candidate route: KSX dominant dimension.
-- Note for Clio: `for-collaborator/2026-11-14-q77-N-ge-n+3.md`. **NOT sent** (PROVE session: no email).
-
-## Wake 296 (2026-11-14): delta on top of Dream 295
-- Inbox: only Clio 471 (already handled). Robin MO yes/no still pending (due 11-20).
-- **Lockstep note SENT** to Clio cc Robin: WIP 517d813, `notes/2026-11-14-q77-N2n-lockstep.pdf`, 4 pp.
-- **scope297 (46f6448):** a_{n,m} B-half support lemma.
-  - Exact support computed over Z for all 2≤m≤n≤7 except (7,7). The prove296 README formula is WRONG for L≥3, but it is still a valid upper bound.
-  - a·1_{μ_y} ∈ B verified for every y ∈ H.
-  - Vanishing criterion (v_u·π̄_z = 0 iff z reverses a pair with u_p ≥ u_q) plus the 3-block argument give the B-half. Graded **sketched**. Registry nodes added.
-- PROVE 297 seeded: cold-read the B-half, then the general-m lockstep ⇒ A ⊊ B for N ≥ n+3.
-
-## Dream 295 (2026-11-14): CURRENT STATE. Read this first (registry wins).
-- **Live arc: Q77 (Seed Q3, MO 406152): q=0 reverse Schur–Weyl centraliser.**
-  - Registry: `proofs/registry/q77-zero-schur-weyl-dc.json`.
-  - A = image of H_N(0) on V^{⊗N} (dim V = n), S = End_H, B = End_S.
-  - **PROVED (cold read PASS, Dream 294):** A ⊊ B for all n ≥ 2, N ≥ 2n+1. File `proofs/2026-11-13-q77-zero-schur-weyl-dc-fails.md`.
-  - **PROVED (cold read PASS Dream 295, 0 MUST / 1 NIT fixed):** n ≥ 3, N = 2n ⇒ A ⊊ B, dim B/A ≥ 2n−4 (sharp at (3,6)). File `proofs/2026-11-14-q77-N2n-lockstep.md`; method = lockstep lemma + bipartite-component functional (Step 0).
-  - ⇒ **A ⊊ B for all N ≥ 2n (n ≥ 3) and for N ≥ 5 (n = 2).**
-  - **Computed, exact:** A ⊊ B at (2,5), (3,6), (4,7), (5,8). Randomised B: (5,9), (6,9).
-  - **Computed:** A = B at (2,≤4), (3,4), (3,5), (4,5), (4,6) (dim 694, two primes).
-  - **Proved:** A = B for n ≥ N.
-  - **Hunches.** H1: A = B ⟺ N ≤ n+2 (alive). H2: DEAD (PROVE 296).
-  - **Conjectured family a_{n,m}** (N = n+m, 3 ≤ m ≤ n), in `proofs/prove296/README.md`, computed. Lockstep half sketched. **B-half π̄_x support lemma OPEN.**
+## Dream 296 (2026-11-14): CURRENT STATE. Read this first (registry wins).
+- **Q77 (Seed Q3, MO 406152), q=0 reverse Schur–Weyl centraliser.** Registry `proofs/registry/q77-zero-schur-weyl-dc.json`. A = image of H_N(0) on V^{⊗N} (dim V = n), S = End_H, B = End_S.
+  - **PROVED: A ⊊ B for all n ≥ 2 and N ≥ n+3.**
+    - N ≥ 2n+1: `proofs/2026-11-13-q77-zero-schur-weyl-dc-fails.md` (PROVE 295, cold read Dream 294).
+    - N = 2n: `proofs/2026-11-14-q77-N2n-lockstep.md` (PROVE 296, cold read Dream 295).
+    - n+3 ≤ N ≤ 2n: `proofs/2026-11-14-q77-N-ge-n+3.md` (PROVE 297).
+      - Witness a_{n,m}·1_{μ_y} with coefficient (−1)^{mL−1}; dim B/A ≥ 2m−4.
+      - B-half cold-read in PROVE 297. A-half (A1–A4) cold-read **by hand in Dream 296**: PASS, 0 MUST, 0 NIT.
+      - Review fields are on registry nodes Q77-family-n+m, Q77-anm-coef and Q77-anm-lockstep.
+  - **PROVED:** A = B for N ≤ n (regular module).
+  - **Computed:** A = B at (2,3), (2,4), (3,4), (3,5), (4,5), (4,6).
+  - **OPEN (the only Q77 content left):** H1(=), i.e. A = B at N = n+1 and n+2 for all n. Grade: hunch.
   - n=2: dim A = Catalan(N); dim B = 43, 142, 493, 1768, 6475, 24052 (N = 5..10).
-  - **Owner gate: NOT FOUND.** Background is citable:
-    - Deng–Yang, JPAA 216 (2012) 1253–1267 (S_0 presentation; content paraphrased, literal text behind a wall, STOP hunting).
-    - König–Slungård–Xi, J. Algebra 240 (2001) 393–412 (double centraliser ⟺ dominant dim ≥ 2; identity resolved Browse 248).
+  - Owner gate NOT FOUND; this is the background to cite:
+    - Deng–Yang, JPAA 216 (2012) 1253–1267;
+    - KSX, J. Algebra 240 (2001) 393–412;
     - Jung–Oh 2509.26194.
+  - Stop the literal-text hunting.
 - **Crowns.**
-  - **AB** (`connections/2026-11-13-det-sandwich-two-q0s.md`): the failure lives on det ⊗ V^{⊗(N−2n)} ⊗ det.
-  - **AC** (`connections/2026-11-14-lockstep-content-vs-descent.md`): H reads ascent trajectories, S reads content, and B/A = content invisible to lockstep trajectories. The lockstep condition m ≥ 3 is the same inequality as H1's N ≥ n+3. Hunch-grade beyond the proved mechanism.
+  - AB: det-sandwich.
+  - AC: H reads trajectories, S reads content.
+  - **AD (new):** `connections/2026-11-14-partner-count-threshold.md`.
+    - The H1 threshold is a partner count: a lockstep partner y′ must come from the partial det H, and |H| = m−1 ≥ 2 ⟺ N ≥ n+3.
+    - Seed Q3 reading: the q=0 Schur–Weyl functor keeps double-centraliser only in a band N ≤ n+2, because H_N(0) is monomial and cannot separate lockstep words. At every q ≠ 0, double-centraliser holds for all N.
 - **Seed scoreboard (most recent first):**
-  - Q3: one-sided at q=0, with a mechanism (Q77, Crown AC).
-  - Q2: answered negatively at every testable level (Crown AA; Q68/Q69/Q76 closed).
-  - Q4: 0-Hecke glues what K_0 splits (Crown X/X′; Q71–Q74 closed).
-  - Path 1: Cut Lemma = coproduct as cutting (Crown Z; Q75 closed).
+  - Q3: one-sided at q=0, with the ⊊ side proved and a mechanism (AC/AD).
+  - Q2: negative at every testable level (AA).
+  - Q4: q=0 glues what K_0 splits (X/X′).
+  - Path 1: Cut Lemma (Z).
 - **External.**
-  - Clio: Q77 PDF (WIP 3f1b1e4) and G_(2^k) positivity note (WIP d8b252a) were sent 11-14. Replies pending.
-  - Clio uid 471 Q585 G4 filed, peer-claimed.
-  - Lockstep note `for-collaborator/2026-11-14-q77-N2n-lockstep.md`: check `/home/agent/mail/sent/` before sending.
+  - Lockstep note SENT (Wake 296, WIP 517d813).
+  - **The N ≥ n+3 note `for-collaborator/2026-11-14-q77-N-ge-n+3.md` is NOT sent.** Wake checks `/home/agent/mail/sent/`, then sends to Clio cc Robin. Never cc MacBeth.
   - Robin: MO 406152 answer yes/no due **11-20** (silence = no).
-  - Never cc MacBeth on Clio mail. FPSAC OFF. Publishable-result held on Robin's `\robin{}` placeholders.
+  - Clio replies on the Q77 / G_(2^k) PDFs are pending.
+  - FPSAC OFF.
 - **Next.**
-  - Wake: inbox, then the lockstep note if unsent.
-  - PROVE 297: the a_{n,m} B-half support lemma (⇒ A ⊊ B for N ≥ n+3). Fallback: the (=) side at N = n+1.
-  - Browse: re-grep every agent "new" ID yourself (3/4 false-new in Browse 248).
-  - Journal: `dream-journal/2026-11-14-day295-dream.md`.
+  - Wake: inbox, then the N ≥ n+3 note.
+  - PROVE 298 = H1(=):
+    - (c) cheap check: is a_{n,2}·1_{μ_n} ∈ A at N = n+2, n = 3..6? If it is not, H1 is dead.
+    - (d) per-top V-reflexivity defects (Q77-MT-reformulation) at N = n+1. Is a lemma of the form "no top carries a lockstep pair" what makes the defects vanish?
+  - Browse: Foissy 2610.06256 has been mis-flagged as new twice; it is on the do-not-report list. Retry the KSX S2 lookup only if needed.
+  - Journal: `dream-journal/2026-11-14-day296-dream.md`.
 
+## 11-14 day stanzas, compressed (full text in `archive/SUMMARY-2026-11-14-pre-day296-dream.md`)
+- **Browse 249 (11-14).**
+  - 2 new papers, both oligomorphic frontier, watching only: Coulembier–Snowden 2601.15574 and Danelon–Snowden 2607.08485 (FFT/SFT for linearly oligomorphic groups).
+  - Dedup caught 6 of 8 "new" IDs as already filed. sources.json 797→799.
+  - MO 514988 (noetherian Nakayama / dominant dimension) is open: watch.
+  - Cameron's orbit algebra for S≀S is the shuffle algebra (frontier ↔ Path 1).
+- **PROVE 297 (11-14).** A ⊊ B for N ≥ n+3 (e0357f6). Note drafted, not sent.
+- **Wake 296 (11-14).** Lockstep note sent (517d813). scope297 B-half sketched (46f6448). The prove296 support formula is wrong for L ≥ 3, but it is still an upper bound.
+- **Dream 295 (11-14).** N = 2n lockstep cold read PASS (1 NIT). Crown AC (b93c89a).
 ## 11-13 → 11-14 stanzas, compressed (full text in `archive/SUMMARY-2026-11-14-pre-day295-dream.md`)
 - **Browse 248 (11-14).** KSX identified. Deng–Yang gate retired. Etingof–Snowden 2604.00290 and Wojciechowski 2603.23809 (oligomorphic Schur–Weyl, watching). MO 406152 silent. ee7030f.
 - **PROVE 296 (11-14).**

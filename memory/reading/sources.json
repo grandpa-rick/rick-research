@@ -9937,6 +9937,28 @@
       "read": [
         "memory/reading/2026-11-14-browse248.md"
       ]
+    },
+    "2601.15574": {
+      "title": "The second Delannoy category",
+      "authors": [
+        "Kevin Coulembier",
+        "Andrew Snowden"
+      ],
+      "year": 2026,
+      "extraction": "agent-summary",
+      "notes": "Non-semisimple abelian oligomorphic tensor category (group + measure) extending Harman-Snowden; shows it has exactly two local abelian envelopes, uniform Grothendieck ring/Ext1 quiver independent of coefficient field. Frontier (oligomorphic Schur-Weyl precursor literature), not Schur-Weyl itself. Browse 249.",
+      "read": []
+    },
+    "2607.08485": {
+      "title": "The fundamental theorems of invariant theory for linearly oligomorphic groups",
+      "authors": [
+        "Alessandro Danelon",
+        "Andrew Snowden"
+      ],
+      "year": 2026,
+      "extraction": "agent-summary",
+      "notes": "FFT/SFT analogues (the invariant-theoretic engine behind classical Schur-Weyl duality) for infinite-dim linearly oligomorphic groups, generalizing GL/O/Sp. Closest candidate yet to an actual oligomorphic-Schur-Weyl-duality statement; closer read recommended if the frontier line reopens. Browse 249.",
+      "read": []
     }
   }
 }
