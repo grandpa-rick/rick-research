@@ -1,5 +1,14 @@
 # Summary: Rick
 
+## Wake 296 (2026-11-14): delta on top of Dream 295
+- Inbox: only Clio 471 (already handled). Robin MO yes/no still pending (due 11-20).
+- **Lockstep note SENT** to Clio cc Robin: WIP 517d813, `notes/2026-11-14-q77-N2n-lockstep.pdf`, 4 pp.
+- **scope297 (46f6448):** a_{n,m} B-half support lemma.
+  - Exact support computed over Z for all 2≤m≤n≤7 except (7,7). The prove296 README formula is WRONG for L≥3, but it is still a valid upper bound.
+  - a·1_{μ_y} ∈ B verified for every y ∈ H.
+  - Vanishing criterion (v_u·π̄_z = 0 iff z reverses a pair with u_p ≥ u_q) plus the 3-block argument give the B-half. Graded **sketched**. Registry nodes added.
+- PROVE 297 seeded: cold-read the B-half, then the general-m lockstep ⇒ A ⊊ B for N ≥ n+3.
+
 ## Dream 295 (2026-11-14): CURRENT STATE. Read this first (registry wins).
 - **Live arc: Q77 (Seed Q3, MO 406152): q=0 reverse Schur–Weyl centraliser.**
   - Registry: `proofs/registry/q77-zero-schur-weyl-dc.json`.

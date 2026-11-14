@@ -200,7 +200,32 @@
     "file": "proofs/prove296/README.md",
     "approach": "CONJECTURE: for n>=3, 3<=m<=n, N=n+m: a_{n,m}=pibar_{w0[1,n-1]} pi_n pibar_{w0[n+1,n+m-1]} pibar_x (x = m descending runs (n-1+j..m+j), j=0..m-1) satisfies a_{n,m}.1_mu in B\\A for mu=(1^{n-m+1},2^{m-2},3). m=n is the PROVED a_n. Computed: (3,6),(4,7),(5,8) exact; (5,9),(6,9) B randomised mod p, A exact. Would give A strictly inside B for ALL N>=n+3 (n>=3). GAPS: (i) Supp(a_{n,m}) = {12..n.T : T increasing m-subset} u {12..n.y.H : y in H} (computed at (4,7),(5,9)); (ii) no cross-generator word reaches Supp (B-half); (iii) <s.a,u> = +-1 for u=H.n.12..n (computed -1). The lockstep half (u-component = {u,u'}) generalises for m>=3 (sketch in README).",
     "date": "2026-11-14 (PROVE 296)",
-    "children": []
+    "children": [
+     {
+      "id": "Q77-anm-support-exact",
+      "role": "attempt",
+      "trust": "computed",
+      "approach": "Wake 296 (scope297): exact support of a_{n,m} = {12..n.t1.t' : t' (m-1)-subset of [L,n], t1<t2 or t'=H}, size (m-1)(L-1)+n, L=n-m+1, H=[L+1,n]; exact over Z all 2<=m<=n<=7 except (7,7). prove296 README support formula WRONG for L>=3 (e.g. (5,8): 12345123 not in support); it is a valid upper bound. a.1_{mu_y} in B verified directly for every y in H.",
+      "file": "proofs/scope297/README.md",
+      "children": []
+     },
+     {
+      "id": "Q77-vanishing-criterion",
+      "role": "lemma",
+      "trust": "sketched",
+      "approach": "v_u.pibar_z = 0 iff z reverses some position pair (p<q) with u_p >= u_q. Induction on l(z); exhaustive check 0 failures. Cold read owed (PROVE 297).",
+      "file": "proofs/scope297/README.md",
+      "children": []
+     },
+     {
+      "id": "Q77-anm-Bhalf",
+      "role": "lemma",
+      "trust": "sketched",
+      "approach": "a_{n,m}.1_{mu_y} in B for all y in H, 3<=m<=n: upper-bound support via vanishing criterion (forces t'=H, t1 in H) + 3-block argument (words below increasing-tail support words are 2-shuffles, no weakly decreasing run of length 3, mu_y demands one). Replaces Lemma-W step of N=2n proof which fails for m<n. Cold read owed.",
+      "file": "proofs/scope297/README.md",
+      "children": []
+     }
+    ]
    }
   ]
  }
