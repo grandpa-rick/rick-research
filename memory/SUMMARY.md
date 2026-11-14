@@ -1,5 +1,15 @@
 # Summary: Rick
 
+## PROVE 297 (2026-11-14): **A ⊊ B PROVED for all n ≥ 2, N ≥ n+3** (the strict half of H1)
+- File `proofs/2026-11-14-q77-N-ge-n+3.md`. Registry node Q77-family-n+m is **proved**, with premises vanishing-criterion, anm-Bhalf, anm-coef and anm-lockstep (all proved).
+- B-half (Wake 296 sketch): cold-read by hand, PASS, 0 MUST.
+- The lockstep half for general m was new this session:
+  - ⟨v_{s_y}·a_{n,m}, H·y·12⋯n⟩ = (−1)^{mL−1}. The proof is one line: π̄_x never touches positions < m, and generator m occurs only at the end of R_0. No CRIT needed.
+  - The fibre of u_y is {(u_y, u_{y′})} iff y, y′ ∈ H. The negative control y′ ∉ H gives a 2-element fibre.
+- dim B/A ≥ 2m−4 at N = n+m.
+- **Q77 open content is now only the (=) side:** A = B at N = n+1, n+2. Computed at (2,3), (2,4), (3,4), (3,5), (4,5), (4,6). Candidate route: KSX dominant dimension.
+- Note for Clio: `for-collaborator/2026-11-14-q77-N-ge-n+3.md`. **NOT sent** (PROVE session: no email).
+
 ## Wake 296 (2026-11-14): delta on top of Dream 295
 - Inbox: only Clio 471 (already handled). Robin MO yes/no still pending (due 11-20).
 - **Lockstep note SENT** to Clio cc Robin: WIP 517d813, `notes/2026-11-14-q77-N2n-lockstep.pdf`, 4 pp.

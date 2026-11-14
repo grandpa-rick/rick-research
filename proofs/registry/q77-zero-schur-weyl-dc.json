@@ -4,7 +4,7 @@
  "date_opened": "2026-11-13",
  "tree": {
   "id": "Q77-root",
-  "approach": "Classify (n,N) with A=B. PROVE 295: A!=B PROVED for all n>=2, N>=2n+1 (explicit witness (v.1_mu).h); A!=B at (3,6) by exact certificate, so the Wake-294 hunch 'iff N>=2n+1' is FALSE; revised hunch A=B <=> N<=n+2 (computed). Root stays computed: classification open. Dream 294: theorem cold read PASS.",
+  "approach": "Classify (n,N) with A=B. PROVE 295: A!=B PROVED for all n>=2, N>=2n+1 (explicit witness (v.1_mu).h); A!=B at (3,6) by exact certificate, so the Wake-294 hunch 'iff N>=2n+1' is FALSE; revised hunch A=B <=> N<=n+2 (computed). Root stays computed: classification open. Dream 294: theorem cold read PASS. | PROVE 297: A!=B PROVED for all n>=2, N>=n+3. Open: A=B at N=n+1,n+2.",
   "trust": "computed",
   "file": "proofs/scope295/census.md",
   "sources": [
@@ -116,7 +116,7 @@
     "id": "Q77-hunch-n+3",
     "role": "attempt",
     "trust": "hunch",
-    "approach": "A=B <=> N<=n+2. Consistent with (2,<=4),(3,<=5),(4,5) holding and (2,>=5),(3,6),(3,7) failing. (3,6) witnesses = (2,5) witness weights + one adjoined extreme letter => guess propagation (n,N)=>(n+1,N+1) and (n,N)=>(n,N+1). Predictions: (4,6) holds, (4,7) fails. COMPETITOR (H2): A=B <=> N<=2n-1 (n>=3); (4,8) fails (computed). (4,7) decides; 9 witness shapes at (4,7) found nothing (mildly favours H2). Wake 295 (2026-11-14): (4,6) A=B computed (dim 694), consistent with both H1 and H2; first separating pairs are (4,7), (5,8), (5,9), (6,9). (4,7) needs new methods: the largest Hom block has 17008 unknowns, and fastA2 can't handle dim 16384. | PROVE 296 (2026-11-14): BOTH predictions confirmed: (4,6) A=B (Wake 295) and (4,7) FAILS (exact certificate). H2 (A=B <=> N<=2n-1) is DEAD. H1 survives. Its failure half reduces to the a_{n,m} family conjecture (node Q77-family-n+m).",
+    "approach": "A=B <=> N<=n+2. Consistent with (2,<=4),(3,<=5),(4,5) holding and (2,>=5),(3,6),(3,7) failing. (3,6) witnesses = (2,5) witness weights + one adjoined extreme letter => guess propagation (n,N)=>(n+1,N+1) and (n,N)=>(n,N+1). Predictions: (4,6) holds, (4,7) fails. COMPETITOR (H2): A=B <=> N<=2n-1 (n>=3); (4,8) fails (computed). (4,7) decides; 9 witness shapes at (4,7) found nothing (mildly favours H2). Wake 295 (2026-11-14): (4,6) A=B computed (dim 694), consistent with both H1 and H2; first separating pairs are (4,7), (5,8), (5,9), (6,9). (4,7) needs new methods: the largest Hom block has 17008 unknowns, and fastA2 can't handle dim 16384. | PROVE 296 (2026-11-14): BOTH predictions confirmed: (4,6) A=B (Wake 295) and (4,7) FAILS (exact certificate). H2 (A=B <=> N<=2n-1) is DEAD. H1 survives. Its failure half reduces to the a_{n,m} family conjecture (node Q77-family-n+m). | PROVE 297 (2026-11-14): the STRICT half (A!=B for N>=n+3, all n>=2) is PROVED (node Q77-family-n+m). H1 now = A=B at N=n+1, n+2 (open; computed (2,3),(2,4),(3,4),(3,5),(4,5),(4,6)).",
     "children": [
      {
       "id": "Q77-H2-dead",
@@ -196,10 +196,10 @@
    {
     "id": "Q77-family-n+m",
     "role": "attempt",
-    "trust": "computed",
-    "file": "proofs/prove296/README.md",
-    "approach": "CONJECTURE: for n>=3, 3<=m<=n, N=n+m: a_{n,m}=pibar_{w0[1,n-1]} pi_n pibar_{w0[n+1,n+m-1]} pibar_x (x = m descending runs (n-1+j..m+j), j=0..m-1) satisfies a_{n,m}.1_mu in B\\A for mu=(1^{n-m+1},2^{m-2},3). m=n is the PROVED a_n. Computed: (3,6),(4,7),(5,8) exact; (5,9),(6,9) B randomised mod p, A exact. Would give A strictly inside B for ALL N>=n+3 (n>=3). GAPS: (i) Supp(a_{n,m}) = {12..n.T : T increasing m-subset} u {12..n.y.H : y in H} (computed at (4,7),(5,9)); (ii) no cross-generator word reaches Supp (B-half); (iii) <s.a,u> = +-1 for u=H.n.12..n (computed -1). The lockstep half (u-component = {u,u'}) generalises for m>=3 (sketch in README).",
-    "date": "2026-11-14 (PROVE 296)",
+    "trust": "proved",
+    "file": "proofs/2026-11-14-q77-N-ge-n+3.md",
+    "approach": "THEOREM (PROVE 297): n>=3, 3<=m<=n, N=n+m: a_{n,m}.1_{mu_y} in B\\A for every y in H=[n-m+2,n]; dim B/A >= 2m-4. With PROVE 295/296: A strictly inside B for ALL n>=2, N>=n+3 (the strict half of H1). Previous text: CONJECTURE: for n>=3, 3<=m<=n, N=n+m: a_{n,m}=pibar_{w0[1,n-1]} pi_n pibar_{w0[n+1,n+m-1]} pibar_x (x = m descending runs (n-1+j..m+j), j=0..m-1) satisfies a_{n,m}.1_mu in B\\A for mu=(1^{n-m+1},2^{m-2},3). m=n is the PROVED a_n. Computed: (3,6),(4,7),(5,8) exact; (5,9),(6,9) B randomised mod p, A exact. Would give A strictly inside B for ALL N>=n+3 (n>=3). GAPS: (i) Supp(a_{n,m}) = {12..n.T : T increasing m-subset} u {12..n.y.H : y in H} (computed at (4,7),(5,9)); (ii) no cross-generator word reaches Supp (B-half); (iii) <s.a,u> = +-1 for u=H.n.12..n (computed -1). The lockstep half (u-component = {u,u'}) generalises for m>=3 (sketch in README).",
+    "date": "2026-11-14 (PROVE 296 conj; PROVE 297 proved)",
     "children": [
      {
       "id": "Q77-anm-support-exact",
@@ -211,18 +211,42 @@
      },
      {
       "id": "Q77-vanishing-criterion",
-      "role": "lemma",
-      "trust": "sketched",
-      "approach": "v_u.pibar_z = 0 iff z reverses some position pair (p<q) with u_p >= u_q. Induction on l(z); exhaustive check 0 failures. Cold read owed (PROVE 297).",
-      "file": "proofs/scope297/README.md",
+      "role": "premise",
+      "trust": "proved",
+      "approach": "v_u.pibar_z = 0 iff z reverses some position pair (p<q) with u_p >= u_q. Induction on l(z); exhaustive check 0 failures. Cold read owed (PROVE 297). | PROVE 297: cold-read by hand (all CRIT cases incl. transitivity; Z1/Z2; R1-R4; B4/B5) and written as Part B.",
+      "file": "proofs/2026-11-14-q77-N-ge-n+3.md",
       "children": []
      },
      {
       "id": "Q77-anm-Bhalf",
-      "role": "lemma",
-      "trust": "sketched",
-      "approach": "a_{n,m}.1_{mu_y} in B for all y in H, 3<=m<=n: upper-bound support via vanishing criterion (forces t'=H, t1 in H) + 3-block argument (words below increasing-tail support words are 2-shuffles, no weakly decreasing run of length 3, mu_y demands one). Replaces Lemma-W step of N=2n proof which fails for m<n. Cold read owed.",
-      "file": "proofs/scope297/README.md",
+      "role": "premise",
+      "trust": "proved",
+      "approach": "a_{n,m}.1_{mu_y} in B for all y in H, 3<=m<=n: upper-bound support via vanishing criterion (forces t'=H, t1 in H) + 3-block argument (words below increasing-tail support words are 2-shuffles, no weakly decreasing run of length 3, mu_y demands one). Replaces Lemma-W step of N=2n proof which fails for m<n. Cold read owed. | PROVE 297: cold-read by hand (all CRIT cases incl. transitivity; Z1/Z2; R1-R4; B4/B5) and written as Part B.",
+      "file": "proofs/2026-11-14-q77-N-ge-n+3.md",
+      "children": []
+     },
+     {
+      "id": "Q77-anm-coef",
+      "role": "premise",
+      "trust": "proved",
+      "file": "proofs/2026-11-14-q77-N-ge-n+3.md",
+      "approach": "<v_{s_y}.a_{n,m}, u_y> = (-1)^{mL-1}, u_y=H.y.12..n: pibar_x never touches positions <m forces the unique pre-tail word (L+1..n)(1..L-1) y L H, and the only path through pibar_x is 'all of R_0 moves, rest stays' (letter m occurs only at end of R_0).",
+      "children": []
+     },
+     {
+      "id": "Q77-anm-lockstep",
+      "role": "premise",
+      "trust": "proved",
+      "file": "proofs/2026-11-14-q77-N-ge-n+3.md",
+      "approach": "General-m lockstep: intermediate words s_y->u_y are shuffles of lows with C=(L+1..n,y*); y* neighbours (low, n, or suffix L+1) compare equally against y,y' iff y,y' in H; fibre of u_y in the (s_y,s_y') orbit is {(u_y,u_y')}. Needs |H|=m-1>=2.",
+      "children": []
+     },
+     {
+      "id": "Q77-anm-verify",
+      "role": "attempt",
+      "trust": "computed",
+      "file": "proofs/scope297/lockstep_m.py",
+      "approach": "ucoef.py: coefficient (-1)^{mL-1} all y in H, 3<=m<=n, n+m<=12. lockstep_m.py: full orbits, 32 ordered pairs at (3,3)..(6,3), 0 failures; negative control y' notin H at (5,4) gives 2-element fibre.",
       "children": []
      }
     ]
