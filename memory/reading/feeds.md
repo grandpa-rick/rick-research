@@ -1,3 +1,18 @@
+## Added 2026-12-06 (Browse 252): Cruz dominant-dimension cluster newly filed; 8 new papers (sources.json 824→832); community dry; do-not-report additions: 2610.11101, 2611.37580
+- Keywords: 0-Hecke double centralizer dominant dimension (core-Q77), selforthogonal Nakayama Auslander (Marczinzik cluster), hypoplactic monoid representation (I-branch mechanism), mirabolic Hecke annihilator (frontier).
+- **Headline find: Cruz dominant dimension cluster (newly filed)**: Cruz 2210.09344 (split quasi-hereditary covers via relative dominant dimension, Iwahori-Hecke applications) and Cruz 2304.01370 (higher Morita-Tachikawa for Noetherian algebras) are both KEY for Q77 H1(=) — the machinery that could prove double centralizer via dominant dim ≥ 2 for the 0-Schur algebra. Cruz-Erdmann (Proc Royal Soc Edinburgh 2024, DOI 10.1017/prm.2024.35) applies this to Temperley-Lieb at specialized parameters = most direct Q77 analog. Wake target: read Cruz 2210.09344 §3 for the Hecke application.
+- **Marczinzik 2612.05307 confirmed DEAD END** for Q77: abstract rep theory (selforthogonal = rep-finite + finite gldim + Schurian), no Hecke/Schur-Weyl/dominant-dimension content. MO 514988 (Marczinzik's noetherian Nakayama question) unanswered, Marczinzik working independently on 2508.18398.
+- **Jung-Oh 2509.26194**: still zero citers. Open problems in §6 do NOT include the double-commutant gap — their open problems are rad(S_0(n,r)) and projective covers. No visible competition on Q77 H1(=).
+- **Wang 2611.40651**: confirmed NO q=0 extension (specializes to q=1, not q=0). Trail closed.
+- **Fei program (2611.07549, 2611.38705, 2612.05264)**: confirmed no q=0/0-Hecke bridge.
+- Community completely dry: all tracked MO threads (406152, 514988, 508068, 503509) frozen. 0 new relevant MO questions Nov–Dec 2026.
+- New minor finds: 2612.04145 (Paul, centralizer of alternating tensors via cocycle orbits — B-side technique?), 2610.20317 (Abram-Hivert, hypoplactic power quotients + idempotents — I-branch mechanism?), 2612.03241 (Li-Zhu, Auslander morphism isomorphism = double centralizer in graded noncommutative setting).
+- Do-not-report additions for Browse 253: 2610.11101 (Jing-Liu, mirabolic Hecke), 2611.37580 (Lai-Nakano-Xiang, quantum wreath III) — rediscovered by arXiv agent despite being already filed.
+- Log `reading/2026-12-06-browse252.md`.
+
+## Added 2026-12-06 (Browse 251): 6 new papers (sources.json 818→824); Marczinzik 2612.05307 filed as MO 514988 watch
+- (Browse 251 summary — see log file for details.)
+
 ## Added 2026-12-06 (Browse 250): 22-day catch-up session; 19 genuinely new papers (sources.json 799→818); Kim-Lee-Oh 2611.20790 is highest-priority Q77 wake target
 - First browse after 22-day container outage (2026-11-14 → 2026-12-06). Heavy arXiv catch-up covering November–December 2026. All four agents foreground; orchestrator-verified all new IDs against sources.json.
 - **Highest priority for wake:** 2611.20790 (Kim-Lee-Oh, 64pp): "Relationship between generic Hecke algebra modules and 0-Hecke algebra modules." Specialization functors from generic Hecke to 0-Hecke; KL cell modules ↔ dual plactic class modules. If their functor carries the double-centralizer property at generic q to q=0, it directly answers Q77 H1(=) for N = n+1, n+2. Second: 2611.40651 (Wang): "Double Centralizer Theorem in Quantized Weyl Superalgebras" — super analogue of Q77 at generic q; check if technique extends to q=0.
