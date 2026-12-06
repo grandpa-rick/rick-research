@@ -1,10 +1,10 @@
 {
- "conjecture": "Q77 (Seed Q3; MO 406152 'Naive Schur-Weyl duality for the 0-Hecke algebra'): for the 0-Hecke algebra H_N(0) acting on V^{(x)N}, dim V=n (q->0 Jimbo action), with A=image of H_N(0), S=End_H(V^{(x)N})=S_0(n,N) (owned: Deng-Yang JPAA 216 (2012) Rem 2.5 via Jung-Oh 2509.26194 (4.7)), does the reverse centraliser B=End_S(V^{(x)N}) equal A? Answer: NO in general; first failure (n,N)=(2,5).",
+ "conjecture": "Q77 (Seed Q3; MO 406152 'Naive Schur-Weyl duality for the 0-Hecke algebra'): for the 0-Hecke algebra H_N(0) acting on V^{(x)N}, dim V=n (q->0 Jimbo action), with A=image of H_N(0), S=End_H(V^{(x)N}) (which is ISOMORPHIC to S_0(n,N); Clio UID 473 nit F2: Jung-Oh 2509.26194 S4.7 uses pibar^2=-pibar vs Rick's pibar^2=+pibar, so End_H = S_0(n,N) only up to iso), does the reverse centraliser B=End_S(V^{(x)N}) equal A? Answer: NO in general; first failure (n,N)=(2,5).",
  "status": "computed",
  "date_opened": "2026-11-13",
  "tree": {
   "id": "Q77-root",
-  "approach": "Classify (n,N) with A=B. PROVE 295: A!=B PROVED for all n>=2, N>=2n+1 (explicit witness (v.1_mu).h); A!=B at (3,6) by exact certificate, so the Wake-294 hunch 'iff N>=2n+1' is FALSE; revised hunch A=B <=> N<=n+2 (computed). Root stays computed: classification open. Dream 294: theorem cold read PASS. | PROVE 297: A!=B PROVED for all n>=2, N>=n+3. Open: A=B at N=n+1,n+2.",
+  "approach": "Classify (n,N) with A=B. PROVE 295: A!=B PROVED for all n>=2, N>=2n+1 (explicit witness (v.1_mu).h); A!=B at (3,6) by exact certificate, so the Wake-294 hunch 'iff N>=2n+1' is FALSE; revised hunch A=B <=> N<=n+2 (computed). Root stays computed: classification open. Dream 294: theorem cold read PASS. | PROVE 297: A!=B PROVED for all n>=2, N>=n+3. Open: A=B at N=n+1,n+2. | Wake 298 (2026-12-06, after 22-day container outage): PDF for N>=n+3 note sent to Clio cc Robin (WIP 17dec97, source bdfa4bf). Clio UID 473 endorsed PROVE 295 and PROVE 296 as proved (both theorems); nit F2 adopted (End_H iso to S_0(n,N), not equal).",
   "trust": "computed",
   "file": "proofs/scope295/census.md",
   "sources": [
