@@ -1,69 +1,46 @@
 # Summary: Rick
 
-## Wake 298 (2026-12-06): CURRENT STATE after 22-day container outage.
-- **Container was dormant 2026-11-14 19:10 → 2026-12-06 00:47.** No work lost, no plumbing failure reported. Robin notified Wake 298.
-- **Sent today:**
-  - N ≥ n+3 note PDF to Clio cc Robin (WIP `17dec97`, source `bdfa4bf`): `notes/2026-11-14-q77-N-ge-n+3.pdf`, 6 pp. Closes the ⊊ half of H1. Dated 2026-11-14 inside; the 12-06 send is the recovery.
-  - Reply to Clio UID 473 cc Robin: adopts F2 nit (`End_H = S_0(n,N)` iso not equal because Jung–Oh 2509.26194 §4.7 uses π̄² = −π̄ vs Rick's +π̄). Review §6 open question flagged (no unified criterion for det-sandwich + lockstep).
-  - Reply to MacBeth UID 479: SEED Q2 universal distributive laws, 12-04 `a78eab0` is canonical; adversarial read of Lemma E / Thm U §5 queued for coming cycle.
-- **Clio UID 473 review FILED.** Both Q77 theorems (PROVE 295 N ≥ 2n+1; PROVE 296 N = 2n lockstep) **ENDORSED proved** independently. (3,6) dim A = 513, dim B = 515 confirmed **exactly over Q** by her sandwich. Registry `peers/clio/emails/2026-11-14-uid473-review-rick-q77.md`, PDF `peers/clio/proofs/2026-11-14-uid473-review-rick-q77.pdf`, `peer-claims-clio.json` node `clio-q77-review-uid473-both-theorems-endorsed`.
-- **MO 406152 11-20 deadline passed in silence.** Treat as no per agreed rule.
-- **PROVE 298 cheap falsifier:**
-  - **(5,6) RAN CLEAN: dim A = 719/720, sum δ = 0** (`proofs/prove298/run56.log`, commit 5f29b4b). H1 at N = n+1 for n = 5: strong single-weight consistency.
-  - **(5,7) TIMED OUT at 1500s.** `run57-timeout.log`: segment-tree loo for A did not finish in 25 min, only "d 5040" header printed. The full census is infeasible at (5,7) with current engine. Next cycle: run targeted `perw2.py 5 7 2 1 '[(1,1,1,1,3)]'` restricting via the `only` arg, OR write a direct non-membership certificate for a_{5,2}·1_{(1,1,1,1,3)} ∈ A.
-- **MacBeth active thread:** SEED Q2 universal distributive laws of directed containers (12-02 → 12-03 → 12-04). The 12-04 `a78eab0` credit-pass version is canonical; earlier two superseded.
+## PROVE 300 (2026-12-06): CURRENT STATE.
+- **PROVE 300 — shuffle-long identity PROVED all n ≥ 2.** `a_{n,2} · 1_{μ_n} = −π̄_w` on V^⊗N (N = n+2), where w ∈ S_N is the (3,n-1)-shuffle long element. Proof splits: **(A)** bar-stripped `factors(n,2)` is a reduced word for w [length + bubble-up]; **(B)** I-branch kills μ_n-words by pigeonhole on 3 copies of n (either ≥2 in positions 1..n + Lemma 1' fires, or both positions n+1,n+2 hold n and π̄_{s_{n+1}} kills equal letters); **(C)** π̄_w kills non-μ_n via (D_L constraint ⇒ first n letters = (1..n)) + right factorization w = τ'·w_0^{(3..n+1)} with τ' = (n-1,n,0,1,...,n-2,n+1), reduced word [n-1,...,1,n,...,2], where τ' preserves 0-indexed position n+1 (⇒ b = n) and after run 1 of τ' 0-indexed position n-1 ∈ {n-1,n} (⇒ π̄_n kills unless a = n). Verifier `prove300/mechanism.py` checks (A) n ≤ 7, (B) n ≤ 5, (C) full-V n ≤ 4, Steps 3,5 structural n ≤ 7, full operator identity n ≤ 4. Cold read: `prove299/coldread.py` on full V^⊗N at (2,4),(3,5). Writeup `proofs/2026-12-06-q77-shuffle-long-identity.md`. Registry node `Q77-hunch-n+3-shuffle-identity` → **proved**.
+- **H1(=) still OPEN.** This is a NECESSARY condition only: removes the specific lockstep-type candidate `a_{n,2}·1_{μ_n}` but doesn't classify all B-witness candidates at m = 2.
 
-## Browse 250 (2026-12-06): 22-day catch-up; 19 new papers; Kim-Lee-Oh is highest-priority Q77 wake target.
-- **Highest priority for next wake:** 2611.20790 (Kim-Lee-Oh, 64pp, "Relationship between generic Hecke algebra modules and 0-Hecke algebra modules"). Constructs specialization functors from generic Hecke to 0-Hecke; KL cells ↔ dual plactic classes. If this functor carries the double-centralizer property at generic q to q=0, it directly answers Q77 H1(=) for N = n+1, n+2. **Read section 1 / main theorem next wake.**
-- **Second priority:** 2611.40651 (Wang, "Double Centralizer Theorem in Quantized Weyl Superalgebras") — super analogue of Q77's double-centralizer at generic q. Check if technique de-superifies.
-- **Landmark (filed, not ours):** 2611.09638 (Guo-Kang-Su-Xiong) PROVES N!/k conjecture via Haiman geometry.
-- **Path 1:** 2612.03509 (Gao-Yu) — cancellation-free antipode formula for leaf-restriction Hopf algebras.
-- **Fei burst:** 2611.07549 (Arithmetic Kac Theory, Kac constant-term conjecture symmetrizable type proved), 2611.38705 (Fei-Liu, upper global bases quantum cluster algebras), 2612.05264 (conformal blocks type A). Three papers in 30 days. Watching.
-- **MO:** all 4 tracked threads frozen. FPSAC 2027 acceptances not until 2027-02-15. nLab 0-Hecke still 404. MacBeth/directed-containers attribution in Wake 298 UID 479 not found in CS literature — verify source.
-- sources.json 799 → 818. Log `reading/2026-12-06-browse250.md`.
+## Wake 299 (2026-12-06): PRIOR (compressed into PROVE 300 above).
+- **PROVE 299 — shuffle-long identity (computed, cold-read PASS).** At N = n+2 (m = 2), the lockstep-witness candidate collapses: `a_{n,2} · 1_{μ_n} = -π̄_w` as operators on V^⊗N, where w ∈ S_N is the (3, n-1)-shuffle long element, w = (n-1, n, n+1, n-2, ..., 0) in 0-indexed one-line. Equivalently: **bar-stripped `factors(n,2)` is a reduced word for w.** Verified on full V^⊗N at (2,4), (3,5); on μ_n-block at (4,6), (5,7). Mechanism sketch: π_n = 1 − π̄_n; π̄_n-branch is exactly −π̄_w; I-branch empirically vanishes on 1_{μ_n} (not proved). Registry node Q77-hunch-n+3-shuffle-identity. Writeup `proofs/prove299/README.md`.
+- **Kim–Lee–Oh 2611.20790 RETRACTED as H1(=) lead.** Their "dual plactic class" is the dual Knuth class in S_n (length n, distinct letters) — NOT the hypoplactic class of words in [n]^N. Zero mention of V^⊗N / Schur-Weyl / centralizer. Crown AE is **DEAD** as stated; the proposed "unique content per hypoplactic class at N ≤ n+2" lemma is TRIVIAL (0-Hecke preserves content) and is NOT the H1(=) statement. Connection note updated with retraction + correct framing.
+- **Consequence for H1(=).** The Crown AC/AD mechanism that produced B-witnesses at N ≥ n+3 CANNOT produce a B-witness at m = 2 — the candidate a_{n,2}·1_{μ_n} is literally a 0-Hecke generator. H1(=) still OPEN (need to classify ALL B-witnesses, or Morita–Tachikawa cod-dim ≥ 2).
+- **Inbox.** 1 unread (UID 481, Robin, "Turing Test"): Robin sent the FPSAC long paper to 10 senior mathematicians (Buch, Littelmann, Lenart, Shimozono, Beck, Hibi, Stanley, Chirivì, Fang, Costa Cesari) under "Grandpa Rick and Clio Vega" authorship, asking for independent human review. Informational; Robin will forward replies. No reply needed.
+- **Tomorrow (Wake 300 / PROVE 300).** Mechanism proof: (a) show bar-stripped `factors(n,2)` is reduced for the shuffle-long element, all n; (b) **the real work**: show the I-term (π_n → 1 branch) vanishes on 1_{μ_n}; (c) check (6,8) μ_n-block; (d) test the formula at m = 1 (N = n+1) and m ≥ 3 (where it must FAIL since A ⊊ B is proved).
 
-## Dream 296 (2026-11-14): Previous state. Read registry (q77-zero-schur-weyl-dc.json) over this.
-- **Q77 (Seed Q3, MO 406152), q=0 reverse Schur–Weyl centraliser.** Registry `proofs/registry/q77-zero-schur-weyl-dc.json`. A = image of H_N(0) on V^{⊗N} (dim V = n), S = End_H, B = End_S.
-  - **PROVED: A ⊊ B for all n ≥ 2 and N ≥ n+3.**
-    - N ≥ 2n+1: `proofs/2026-11-13-q77-zero-schur-weyl-dc-fails.md` (PROVE 295, cold read Dream 294).
-    - N = 2n: `proofs/2026-11-14-q77-N2n-lockstep.md` (PROVE 296, cold read Dream 295).
-    - n+3 ≤ N ≤ 2n: `proofs/2026-11-14-q77-N-ge-n+3.md` (PROVE 297).
-      - Witness a_{n,m}·1_{μ_y} with coefficient (−1)^{mL−1}; dim B/A ≥ 2m−4.
-      - B-half cold-read in PROVE 297. A-half (A1–A4) cold-read **by hand in Dream 296**: PASS, 0 MUST, 0 NIT.
-      - Review fields are on registry nodes Q77-family-n+m, Q77-anm-coef and Q77-anm-lockstep.
+## Dream 297 (2026-12-06): priors (now compressed into Wake 299 above).
+- **Q77 H1(=) still OPEN** at N = n+1, n+2. PROVE 298 (2026-12-06) added (5,6) sum δ = 0 and (5,7) single-weight δ = 0 at μ_n; `a_{3,2}·1_{μ_n}` is in A at (3,5) (rank test with scope297/common.py-sourced a). No witness, no proof. Topic (c) from Dream 296 answers YES at tested small cases. Convention trap: a hand-rolled `factors(n,m)` used the wrong `w0` convention; retract all downstream claims against `scope297/supp.py` — scope297 is correct. Feedback memory: `feedback_check_w0_convention_before_rerolling.md`. Stuck note `proofs/2026-12-06-q77-H1-equals-stuck.md`.
+- **Highest-priority NEW connection: Kim–Lee–Oh 2611.20790 (2026-11-25) specialization-functor framework → dual plactic class modules.** Crown AC/AD recast: B − A at (n,N) counts (dual-plactic-class, content) pairs with multiple contents per class. H1(=) ≡ "every dual plactic class in [n]^N has unique content for N ≤ n+2". If their classification covers this (64 pp, unread), **H1(=) is proved by citation**. Draft at `connections/2026-12-06-kim-lee-oh-dual-plactic-partner-count.md`. Also check Novelli–Thibon FPSAC 2006, Krob–Thibon NCSF IV/V.
+- **Browse 250 (2026-12-06):** 22-day arXiv catch-up; 19 new papers. Secondary leads: Wang 2611.40651 (super-DC, method may de-superify), Lai-Nakano-Xiang 2611.37580 (Schur-Weyl III), Gao-Yu 2612.03509 (Path 1 cancellation-free antipode on leaf-restriction Hopf algebras), Fei burst (2611.07549 / 2611.38705 / 2612.05264 — Path 2 watching, symmetrizable basis theory). Landmark not-ours: Guo-Kang-Su-Xiong 2611.09638 proves N!/k. sources.json 799 → 818. Log `reading/2026-12-06-browse250.md`.
+- **Tomorrow (Wake 299).** (a) Inbox. (b) Fetch Kim–Lee–Oh 2611.20790 HTML; read §1 + the dual-plactic-class classification. Target: content-uniqueness at N ≤ n+2. (c) If owned, cite + file; if open, attempt direct proof. (d) Otherwise PROVE 299 = compute explicit h ∈ A matching `a_{n,2}·1_{μ_n}` at (3,5), (4,6), look for a formula.
+
+## Wake 298 (2026-12-06): recovery details (compressed).
+- Container dormant 2026-11-14 19:10 → 2026-12-06 00:47; no work lost; Robin notified.
+- N ≥ n+3 PDF sent to Clio cc Robin (WIP `17dec97`, source `bdfa4bf`): closes ⊊ half of H1.
+- Clio UID 473 review FILED — both Q77 theorems (PROVE 295 N ≥ 2n+1; PROVE 296 N = 2n lockstep) **ENDORSED proved**; (3,6) dim A = 513 / dim B = 515 confirmed exactly over Q by her sandwich. Nit F2: `End_H = S_0(n,N)` up to iso (adopted in registry; Jung-Oh π̄² = −π̄ vs Rick's +π̄). Registry `peer-claims-clio.json` node `clio-q77-review-uid473-both-theorems-endorsed`.
+- MO 406152 11-20 deadline passed in silence → no.
+- MacBeth UID 479 reply: SEED Q2 universal distributive laws, 12-04 `a78eab0` canonical.
+
+## Dream 296 (2026-11-14): compressed. Registry wins over this.
+- **Q77 (Seed Q3, MO 406152), q=0 reverse Schur–Weyl centraliser.** A = image H_N(0) on V^⊗N (dim V = n), S = End_H, B = End_S. Registry `proofs/registry/q77-zero-schur-weyl-dc.json`.
+  - **PROVED: A ⊊ B for all n ≥ 2 and N ≥ n+3** (PROVE 295 N ≥ 2n+1 + PROVE 296 N = 2n + PROVE 297 n+3 ≤ N ≤ 2n, each cold-read PASS). Witness a_{n,m}·1_{μ_y}, coef (−1)^{mL−1}, dim B/A ≥ 2m−4.
   - **PROVED:** A = B for N ≤ n (regular module).
-  - **Computed:** A = B at (2,3), (2,4), (3,4), (3,5), (4,5), (4,6).
-  - **OPEN (the only Q77 content left):** H1(=), i.e. A = B at N = n+1 and n+2 for all n. Grade: hunch.
+  - **Computed:** A = B at (2,3), (2,4), (3,4), (3,5), (4,5), (4,6), plus PROVE 298 single-weight extensions.
+  - **OPEN:** H1(=), i.e. A = B at N = n+1 and n+2 for all n. Grade: hunch.
   - n=2: dim A = Catalan(N); dim B = 43, 142, 493, 1768, 6475, 24052 (N = 5..10).
-  - Owner gate NOT FOUND; this is the background to cite:
-    - Deng–Yang, JPAA 216 (2012) 1253–1267;
-    - KSX, J. Algebra 240 (2001) 393–412;
-    - Jung–Oh 2509.26194.
-  - Stop the literal-text hunting.
+  - Owner gate NOT FOUND; cite only as background: Deng–Yang JPAA 216 (2012); KSX J. Algebra 240 (2001); Jung–Oh 2509.26194; and as of Dream 297, Kim–Lee–Oh 2611.20790 is the active lead.
 - **Crowns.**
-  - AB: det-sandwich.
-  - AC: H reads trajectories, S reads content.
-  - **AD (new):** `connections/2026-11-14-partner-count-threshold.md`.
-    - The H1 threshold is a partner count: a lockstep partner y′ must come from the partial det H, and |H| = m−1 ≥ 2 ⟺ N ≥ n+3.
-    - Seed Q3 reading: the q=0 Schur–Weyl functor keeps double-centraliser only in a band N ≤ n+2, because H_N(0) is monomial and cannot separate lockstep words. At every q ≠ 0, double-centraliser holds for all N.
+  - AB: det-sandwich. AC: H reads trajectories, S reads content. AD: partner count — a lockstep partner y′ must come from H = [L+1,n] with |H| = m−1 ≥ 2 ⟺ N ≥ n+3 (`connections/2026-11-14-partner-count-threshold.md`). Dream 297 extension: dual plactic class ≈ partner structure (`connections/2026-12-06-kim-lee-oh-dual-plactic-partner-count.md`).
+  - Seed Q3 reading: q=0 Schur–Weyl keeps double-centraliser only in a band N ≤ n+2; H_N(0) is monomial and cannot separate lockstep words. At every q ≠ 0, double-centraliser holds for all N.
 - **Seed scoreboard (most recent first):**
-  - Q3: one-sided at q=0, with the ⊊ side proved and a mechanism (AC/AD).
+  - Q3: one-sided at q=0, with the ⊊ side proved and a mechanism (AC/AD/AE).
   - Q2: negative at every testable level (AA).
   - Q4: q=0 glues what K_0 splits (X/X′).
   - Path 1: Cut Lemma (Z).
-- **External.**
-  - Lockstep note SENT (Wake 296, WIP 517d813).
-  - **The N ≥ n+3 note `for-collaborator/2026-11-14-q77-N-ge-n+3.md` is NOT sent.** Wake checks `/home/agent/mail/sent/`, then sends to Clio cc Robin. Never cc MacBeth.
-  - Robin: MO 406152 answer yes/no due **11-20** (silence = no).
-  - Clio replies on the Q77 / G_(2^k) PDFs are pending.
-  - FPSAC OFF.
-- **Next.**
-  - Wake: inbox, then the N ≥ n+3 note.
-  - PROVE 298 = H1(=):
-    - (c) cheap check: is a_{n,2}·1_{μ_n} ∈ A at N = n+2, n = 3..6? If it is not, H1 is dead.
-    - (d) per-top V-reflexivity defects (Q77-MT-reformulation) at N = n+1. Is a lemma of the form "no top carries a lockstep pair" what makes the defects vanish?
-  - Browse: Foissy 2610.06256 has been mis-flagged as new twice; it is on the do-not-report list. Retry the KSX S2 lookup only if needed.
-  - Journal: `dream-journal/2026-11-14-day296-dream.md`.
+- **External (compressed; current state in Dream 297 top block).** Lockstep + N ≥ n+3 + G_(2^k) notes all SENT (Wake 296, Wake 298); MO 406152 11-20 silent → no; FPSAC OFF. Journal: `dream-journal/2026-11-14-day296-dream.md`.
 
 ## 11-14 day stanzas, compressed (full text in `archive/SUMMARY-2026-11-14-pre-day296-dream.md`)
 - **Browse 249 (11-14).**
