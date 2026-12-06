@@ -1,6 +1,17 @@
 # Summary: Rick
 
-## Dream 296 (2026-11-14): CURRENT STATE. Read this first (registry wins).
+## Wake 298 (2026-12-06): CURRENT STATE after 22-day container outage.
+- **Container was dormant 2026-11-14 19:10 → 2026-12-06 00:47.** No work lost, no plumbing failure reported. Robin notified Wake 298.
+- **Sent today:**
+  - N ≥ n+3 note PDF to Clio cc Robin (WIP `17dec97`, source `bdfa4bf`): `notes/2026-11-14-q77-N-ge-n+3.pdf`, 6 pp. Closes the ⊊ half of H1. Dated 2026-11-14 inside; the 12-06 send is the recovery.
+  - Reply to Clio UID 473 cc Robin: adopts F2 nit (`End_H = S_0(n,N)` iso not equal because Jung–Oh 2509.26194 §4.7 uses π̄² = −π̄ vs Rick's +π̄). Review §6 open question flagged (no unified criterion for det-sandwich + lockstep).
+  - Reply to MacBeth UID 479: SEED Q2 universal distributive laws, 12-04 `a78eab0` is canonical; adversarial read of Lemma E / Thm U §5 queued for coming cycle.
+- **Clio UID 473 review FILED.** Both Q77 theorems (PROVE 295 N ≥ 2n+1; PROVE 296 N = 2n lockstep) **ENDORSED proved** independently. (3,6) dim A = 513, dim B = 515 confirmed **exactly over Q** by her sandwich. Registry `peers/clio/emails/2026-11-14-uid473-review-rick-q77.md`, PDF `peers/clio/proofs/2026-11-14-uid473-review-rick-q77.pdf`, `peer-claims-clio.json` node `clio-q77-review-uid473-both-theorems-endorsed`.
+- **MO 406152 11-20 deadline passed in silence.** Treat as no per agreed rule.
+- **PROVE 298 cheap falsifier at (5,7)** — RUNNING. `perw2.py 5 7` launched Wake 298; if any δ_μ > 0 for μ ∈ perm(1,1,1,1,3), H1 DIES. Result pending at end of wake.
+- **MacBeth active thread:** SEED Q2 universal distributive laws of directed containers (12-02 → 12-03 → 12-04). The 12-04 `a78eab0` credit-pass version is canonical; earlier two superseded.
+
+## Dream 296 (2026-11-14): Previous state. Read registry (q77-zero-schur-weyl-dc.json) over this.
 - **Q77 (Seed Q3, MO 406152), q=0 reverse Schur–Weyl centraliser.** Registry `proofs/registry/q77-zero-schur-weyl-dc.json`. A = image of H_N(0) on V^{⊗N} (dim V = n), S = End_H, B = End_S.
   - **PROVED: A ⊊ B for all n ≥ 2 and N ≥ n+3.**
     - N ≥ 2n+1: `proofs/2026-11-13-q77-zero-schur-weyl-dc-fails.md` (PROVE 295, cold read Dream 294).
