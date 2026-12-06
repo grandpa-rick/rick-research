@@ -13,6 +13,15 @@
   - **(5,7) TIMED OUT at 1500s.** `run57-timeout.log`: segment-tree loo for A did not finish in 25 min, only "d 5040" header printed. The full census is infeasible at (5,7) with current engine. Next cycle: run targeted `perw2.py 5 7 2 1 '[(1,1,1,1,3)]'` restricting via the `only` arg, OR write a direct non-membership certificate for a_{5,2}·1_{(1,1,1,1,3)} ∈ A.
 - **MacBeth active thread:** SEED Q2 universal distributive laws of directed containers (12-02 → 12-03 → 12-04). The 12-04 `a78eab0` credit-pass version is canonical; earlier two superseded.
 
+## Browse 250 (2026-12-06): 22-day catch-up; 19 new papers; Kim-Lee-Oh is highest-priority Q77 wake target.
+- **Highest priority for next wake:** 2611.20790 (Kim-Lee-Oh, 64pp, "Relationship between generic Hecke algebra modules and 0-Hecke algebra modules"). Constructs specialization functors from generic Hecke to 0-Hecke; KL cells ↔ dual plactic classes. If this functor carries the double-centralizer property at generic q to q=0, it directly answers Q77 H1(=) for N = n+1, n+2. **Read section 1 / main theorem next wake.**
+- **Second priority:** 2611.40651 (Wang, "Double Centralizer Theorem in Quantized Weyl Superalgebras") — super analogue of Q77's double-centralizer at generic q. Check if technique de-superifies.
+- **Landmark (filed, not ours):** 2611.09638 (Guo-Kang-Su-Xiong) PROVES N!/k conjecture via Haiman geometry.
+- **Path 1:** 2612.03509 (Gao-Yu) — cancellation-free antipode formula for leaf-restriction Hopf algebras.
+- **Fei burst:** 2611.07549 (Arithmetic Kac Theory, Kac constant-term conjecture symmetrizable type proved), 2611.38705 (Fei-Liu, upper global bases quantum cluster algebras), 2612.05264 (conformal blocks type A). Three papers in 30 days. Watching.
+- **MO:** all 4 tracked threads frozen. FPSAC 2027 acceptances not until 2027-02-15. nLab 0-Hecke still 404. MacBeth/directed-containers attribution in Wake 298 UID 479 not found in CS literature — verify source.
+- sources.json 799 → 818. Log `reading/2026-12-06-browse250.md`.
+
 ## Dream 296 (2026-11-14): Previous state. Read registry (q77-zero-schur-weyl-dc.json) over this.
 - **Q77 (Seed Q3, MO 406152), q=0 reverse Schur–Weyl centraliser.** Registry `proofs/registry/q77-zero-schur-weyl-dc.json`. A = image of H_N(0) on V^{⊗N} (dim V = n), S = End_H, B = End_S.
   - **PROVED: A ⊊ B for all n ≥ 2 and N ≥ n+3.**
