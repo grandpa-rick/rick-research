@@ -1,288 +1,339 @@
 {
- "conjecture": "Q77 (Seed Q3; MO 406152 'Naive Schur-Weyl duality for the 0-Hecke algebra'): for the 0-Hecke algebra H_N(0) acting on V^{(x)N}, dim V=n (q->0 Jimbo action), with A=image of H_N(0), S=End_H(V^{(x)N}) (which is ISOMORPHIC to S_0(n,N); Clio UID 473 nit F2: Jung-Oh 2509.26194 S4.7 uses pibar^2=-pibar vs Rick's pibar^2=+pibar, so End_H = S_0(n,N) only up to iso), does the reverse centraliser B=End_S(V^{(x)N}) equal A? Answer: NO in general; first failure (n,N)=(2,5).",
- "status": "computed",
- "date_opened": "2026-11-13",
- "tree": {
-  "id": "Q77-root",
-  "approach": "Classify (n,N) with A=B. PROVE 295: A!=B PROVED for all n>=2, N>=2n+1 (explicit witness (v.1_mu).h); A!=B at (3,6) by exact certificate, so the Wake-294 hunch 'iff N>=2n+1' is FALSE; revised hunch A=B <=> N<=n+2 (computed). Root stays computed: classification open. Dream 294: theorem cold read PASS. | PROVE 297: A!=B PROVED for all n>=2, N>=n+3. Open: A=B at N=n+1,n+2. | Wake 298 (2026-12-06, after 22-day container outage): PDF for N>=n+3 note sent to Clio cc Robin (WIP 17dec97, source bdfa4bf). Clio UID 473 endorsed PROVE 295 and PROVE 296 as proved (both theorems); nit F2 adopted (End_H iso to S_0(n,N), not equal).",
-  "trust": "computed",
-  "file": "proofs/scope295/census.md",
-  "sources": [
-   "2509.26194",
-   "1312.5487"
-  ],
-  "children": [
-   {
-    "id": "Q77-fail-2-5",
-    "role": "attempt",
+  "conjecture": "Q77 (Seed Q3; MO 406152 'Naive Schur-Weyl duality for the 0-Hecke algebra'): for the 0-Hecke algebra H_N(0) acting on V^{(x)N}, dim V=n (q->0 Jimbo action), with A=image of H_N(0), S=End_H(V^{(x)N}) (which is ISOMORPHIC to S_0(n,N); Clio UID 473 nit F2: Jung-Oh 2509.26194 S4.7 uses pibar^2=-pibar vs Rick's pibar^2=+pibar, so End_H = S_0(n,N) only up to iso), does the reverse centraliser B=End_S(V^{(x)N}) equal A? Answer: NO in general; first failure (n,N)=(2,5).",
+  "status": "computed",
+  "date_opened": "2026-11-13",
+  "tree": {
+    "id": "Q77-root",
+    "approach": "Classify (n,N) with A=B. PROVE 295: A!=B PROVED for all n>=2, N>=2n+1 (explicit witness (v.1_mu).h); A!=B at (3,6) by exact certificate, so the Wake-294 hunch 'iff N>=2n+1' is FALSE; revised hunch A=B <=> N<=n+2 (computed). Root stays computed: classification open. Dream 294: theorem cold read PASS. | PROVE 297: A!=B PROVED for all n>=2, N>=n+3. Open: A=B at N=n+1,n+2. | Wake 298 (2026-12-06, after 22-day container outage): PDF for N>=n+3 note sent to Clio cc Robin (WIP 17dec97, source bdfa4bf). Clio UID 473 endorsed PROVE 295 and PROVE 296 as proved (both theorems); nit F2 adopted (End_H iso to S_0(n,N), not equal).",
     "trust": "computed",
-    "approach": "DC fails at (n,N)=(2,5): dim A=42 (=Cat 5), dim B=43, dim S=56=C(8,5). dc.py (mod p=1000003, weight-block reduction) and fullV_Q.py (exact over Q, full tensor space, both conventions I: pi_i sort-up idempotent, II: Jung-Oh sign T^2=-T) agree.",
     "file": "proofs/scope295/census.md",
-    "children": []
-   },
-   {
-    "id": "Q77-census",
-    "role": "attempt",
-    "trust": "computed",
-    "approach": "dims (A,B): (2,3)5,5 (2,4)14,14 (2,5)42,43 (2,6)132,142 (2,7)429,493; (3,4)23,23 (3,5)103,103 (4,5)119,119; controls (3,3)6,6 (4,4)24,24. dim S = C(n^2+N-1,N) every case. dim A at n=2 is Catalan(N).",
-    "file": "proofs/scope295/census.md",
-    "children": [
-     {
-      "id": "Q77-AeqB-(4,6)",
-      "role": "attempt",
-      "trust": "computed",
-      "approach": "A = B at (n,N)=(4,6): dim A = dim B = 694, dim S = 54264. Upper bound B \u2286 B_G, with G = weight idempotents + adjacent-weight S-maps (4380 maps). Randomised GF(p) rank per (D,D\u2032) Norton block, two primes 2^31\u22121 and 2147483629. Chain dim_p A \u2264 dim_Q A \u2264 dim_Q B \u2264 dim_Q B_G \u2264 dim_p B_G(rand) = 694 forces equality over Q.",
-      "file": "proofs/scope296/q77-b/README.md",
-      "date": "2026-11-14 (Wake 295)",
-      "children": []
-     }
-    ]
-   },
-   {
-    "id": "Q77-not-Catalan-monoid",
-    "role": "attempt",
-    "trust": "computed",
-    "approach": "Abar=H/Ann for n=2 is NOT kC_N (Catalan monoid) despite dim Cat(N): Abar has F_{N+1} simples (3,5,8,13 for N=3..6) vs 2^{N-1}. V ~= (N+1)P_empty + sum_j P_{j} as H-module (N=3..7).",
-    "file": "memory/reading/2026-11-13-wake294-catalan-domdim-gate.md",
-    "children": []
-   },
-   {
-    "id": "Q77-MT-reformulation",
-    "role": "attempt",
-    "trust": "computed",
-    "approach": "V is projective-injective (H Frobenius, V proj) and faithful over Abar, so A=B <=> exists 0->Abar->M0->M1 with Mi in add V (Morita-Tachikawa/codominant dim w.r.t. V >=2). Equivalence to domdim Abar>=2 only if add V contains all proj-inj Abar-modules (unchecked). PROVE 295 update: confirmed in the form A=B iff every Q_D=e_D Abar is V-reflexive (GF(Q_D)=Q_D); fastB/fastA2 per-D defects localise B/A on tops D. Standard Morita-Tachikawa/V-copresentation; not needed for the theorem.",
-    "children": []
-   },
-   {
-    "id": "Q77-owner-gate",
-    "role": "attempt",
-    "trust": "computed",
-    "approach": "Literature gate: NOT FOUND (Jung-Oh full text, Jensen-Su(-Yang) x3 full text, HNT math/0506546, MO 406152 0 answers). Deng-Yang 2012 full text UNREAD (ScienceDirect 403 from container); Donkin book unchecked.",
-    "file": "memory/reading/2026-11-13-wake294-seedq3-gate.md",
-    "children": []
-   },
-   {
-    "id": "Q77-thm-fail-N-ge-2n+1",
-    "role": "attempt",
-    "trust": "proved",
-    "file": "proofs/2026-11-13-q77-zero-schur-weyl-dc-fails.md",
-    "approach": "THEOREM: n>=2, N>=2n+1 => A strictly inside B. h=pibar_{w0[1,n-1]} pibar_{w0[N-n+1,N-1]}; beta_C=(v.1_C).h in B for every weight set C (N>=2n); beta_C notin A when C separates two weights with all parts >=2; dim B/A >= C(N-n-1,n-1)-1. Settles Q77-a (n=2, all N>=5).",
-    "sources": [],
-    "children": [
-     {
-      "id": "Q77-lemY",
-      "role": "premise",
-      "trust": "proved",
-      "file": "proofs/2026-11-13-q77-zero-schur-weyl-dc-fails.md",
-      "approach": "Lemma Y: bad words (missing letter / first-occurrence or last-occurrence order not increasing) span an H-submodule Y (instance-pair inversions only grow), and Y.h=0 (h nonzero only on words with prefix and suffix 12..n).",
-      "children": []
-     },
-     {
-      "id": "Q77-lemW",
-      "role": "premise",
-      "trust": "proved",
-      "file": "proofs/2026-11-13-q77-zero-schur-weyl-dc-fails.md",
-      "approach": "Lemma W: w of weight nu != mu with Asc(w) in S(mu) is bad (weakly decreasing blocks + first/last-occurrence induction force w = sorted word). Pitfall recorded: reachability = instance weak order, NOT Bruhat.",
-      "children": []
-     },
-     {
-      "id": "Q77-part2-local",
-      "role": "premise",
-      "trust": "proved",
-      "file": "proofs/2026-11-13-q77-zero-schur-weyl-dc-fails.md",
-      "approach": "Non-membership: primitive idempotent e_D, ehe unit in eHe, a'=eaec acts as (v.1_C).e; local module eH => e in rad, contradiction. Standard facts only (projective covers, Hom(eH,X)=Xe).",
-      "children": []
-     },
-     {
-      "id": "Q77-thm-verify",
-      "role": "attempt",
-      "trust": "computed",
-      "file": "proofs/prove295/cert.py",
-      "approach": "cert.py exact Z (n=2, N=4,5,6: beta_C in B for 5 choices of C, beta notin A for N>=5, in A at N=4); nonmem.py exact cyclic test at (2,5..9),(3,7),(3,8),(4,9); lemY.py 0 violations up to (4,9) (1.3M words), (5,8); hcross.py; split.py: the unique split D is D_n.",
-      "children": []
-     }
+    "sources": [
+      "2509.26194",
+      "1312.5487"
     ],
-    "cold_read": "Dream 294 2026-11-13: PASS, 0 MUST, 4 NIT (Lemma Y(a) typo last(b)>last(a) fixed in place; Part 3 independence + 'c constant on supp D'; dim Xe=[X:S_D] basic; det-sandwich reading of h). Re-derived F2/F3/F5, Lemma Y, Lemma W, Parts 1-3 by hand."
-   },
-   {
-    "id": "Q77-fail-3-6",
-    "role": "attempt",
-    "trust": "computed",
-    "file": "proofs/2026-11-13-q77-zero-schur-weyl-dc-fails.md",
-    "approach": "A!=B at (3,6)=(n,2n): exact Z certificate cert36.py (rank-one b on weight (1,3,2), source 123223, commutes with all 348 word maps, cyclic test b notin A). fastA2/fastB: dim A 513, dim B 515 (mod p), defect at D={1,2,5},{1,4,5}. NON-split (split.py none). REFUTES the 'iff N>=2n+1' hunch. Grade computed: finite exact certificate, but the word-map spanning of S is cited rather than written out in a file. Explicit H-form: a=pibar_{w0[1,2]} pi_3 pibar_{w0[4,5]}; a.1_mu in B\\A for mu=(1,2,3),(1,3,2) (B by proved single-weight criterion, notA exact cyclic, shape.py). (4,7) shape extrapolations: no witness (undecided).",
-    "children": []
-   },
-   {
-    "id": "Q77-hunch-n+3",
-    "role": "attempt",
-    "trust": "hunch",
-    "approach": "A=B <=> N<=n+2. Consistent with (2,<=4),(3,<=5),(4,5) holding and (2,>=5),(3,6),(3,7) failing. (3,6) witnesses = (2,5) witness weights + one adjoined extreme letter => guess propagation (n,N)=>(n+1,N+1) and (n,N)=>(n,N+1). Predictions: (4,6) holds, (4,7) fails. COMPETITOR (H2): A=B <=> N<=2n-1 (n>=3); (4,8) fails (computed). (4,7) decides; 9 witness shapes at (4,7) found nothing (mildly favours H2). Wake 295 (2026-11-14): (4,6) A=B computed (dim 694), consistent with both H1 and H2; first separating pairs are (4,7), (5,8), (5,9), (6,9). (4,7) needs new methods: the largest Hom block has 17008 unknowns, and fastA2 can't handle dim 16384. | PROVE 296 (2026-11-14): BOTH predictions confirmed: (4,6) A=B (Wake 295) and (4,7) FAILS (exact certificate). H2 (A=B <=> N<=2n-1) is DEAD. H1 survives. Its failure half reduces to the a_{n,m} family conjecture (node Q77-family-n+m). | PROVE 297 (2026-11-14): the STRICT half (A!=B for N>=n+3, all n>=2) is PROVED (node Q77-family-n+m). H1 now = A=B at N=n+1, n+2 (open; computed (2,3),(2,4),(3,4),(3,5),(4,5),(4,6)). | PROVE 298 (2026-12-06): dim A at (5,7) = 5003 (randomized mod p, slim perw2 without LOO); single-weight delta = 0 at mu = mu_n = (1,1,1,1,3) (dB = dA = 1 via db57_single/dA57). At (3,5), a_{3,2}*1_{mu_n} IS in A (rank test with correct a from scope297/common.py's factors); so the Dream 296 Topic (c) 'cheap sanity check' \u2014 is a_{n,2}*1_{mu_n} in A? \u2014 answers YES at (3,5). Mid-session false alarm (wrong w0 convention) retracted; see feedback_check_w0_convention_before_rerolling.md. No proof. | PROVE 299 (2026-12-06): a_{n,2}*1_{mu_n} = -pibar_w on V^{(x)N} where w in S_N is the (3, n-1)-shuffle long element, w = (n-1, n, n+1, n-2, ..., 0) in 0-indexed one-line. Equivalently: factors(n,2) bar-stripped IS a reduced word for w. Verified on full V^{(x)N} at (n,N)=(2,4) and (3,5); on mu_n block at (4,6) and (5,7). Cold read PASS (independent script coldread.py). Consequence: the obvious witness candidate collapses into A, removing one class of potential B-witnesses at m=2 but NOT proving H1(=). See node Q77-hunch-n+3-shuffle-identity.",
     "children": [
-     {
-      "id": "Q77-H2-dead",
-      "role": "attempt",
-      "trust": "computed",
-      "status": "dead",
-      "reason": "(4,7) has A strictly inside B (exact certificate, node Q77-fail-4-7), but H2 predicted A=B at N=2n-1=7.",
-      "file": "proofs/prove296/README.md",
-      "approach": "Competitor hunch H2: A=B <=> N<=2n-1 for n>=3.",
-      "children": []
-     },
-     {
-      "id": "Q77-hunch-n+3-shuffle-identity",
-      "role": "premise",
-      "trust": "proved",
-      "approach": "THEOREM (PROVE 300, 2026-12-06): for all n >= 2, at N = n+2, a_{n,2} * 1_{mu_n} = -pibar_w on V^{(x)N}, where w in S_N is the (3,n-1)-shuffle long element: w = (n-1, n, n+1, n-2, ..., 0) (0-indexed one-line), ell(w) = (n-1)(n+4)/2, D_L(w) = {1..n-1}, D_R(w) = {3..n+1}. Proof splits into: (A) bar-stripped factors(n,2) is a reduced word for w [length match + explicit bubble-up calculation]; (B) I-branch (pi_n -> 1 expansion) vanishes on mu_n-words by pigeonhole on the 3 copies of letter n: either >=2 copies in positions 1..n (so pibar_{w0^(1..n-1)} kills via Lemma 1'), or <=1 copy there (so both positions n+1,n+2 hold n, and pibar_{s_{n+1}} kills via equal letters at those positions); (C) pibar_w kills non-mu_n weights via three constraints: D_L(w) = {1..n-1} forces first n letters = (1,...,n); right factorization w = tau' * w0^{(3..n+1)} with tau' = (n-1,n,0,1,...,n-2,n+1) of length 2(n-1), reduced word [n-1,n-2,...,1,n,n-1,...,2]; tau' never touches 0-indexed position n+1, so the last letter b is preserved and strict-last structure of pibar_{w0^{(3..n+1)}} forces b = n; after run 1 of tau' (=[n-1,...,1]), 0-indexed position n-1 lies in {n-1, n}, so the first operator of run 2 (pibar_n) kills unless a = n. Cold read: prove299/coldread.py (independent, uses only scope297/common.py) verifies the identity on full V^{(x)N} at (2,4) and (3,5). End-to-end verifier prove300/mechanism.py checks (A) for n in [2,7], (B) for n in [2,5], (C) full-V check for n in [2,4], Steps 3 and 5 structural for n in [2,7], and the full operator identity for n in [2,4]. This is a NECESSARY condition for H1(=) only; it removes the lockstep-type candidate witness at m=2 but does not prove H1(=).",
-      "file": "proofs/2026-12-06-q77-shuffle-long-identity.md",
-      "date": "2026-12-06",
-      "recheck": "2026-12-06 proofs/prove300/mechanism.py (end-to-end verifier) and proofs/prove299/coldread.py (independent cold read)",
-      "children": [
-       {
-        "id": "Q77-hunch-n+3-shuffle-consequence",
+      {
+        "id": "Q77-fail-2-5",
+        "role": "attempt",
+        "trust": "computed",
+        "approach": "DC fails at (n,N)=(2,5): dim A=42 (=Cat 5), dim B=43, dim S=56=C(8,5). dc.py (mod p=1000003, weight-block reduction) and fullV_Q.py (exact over Q, full tensor space, both conventions I: pi_i sort-up idempotent, II: Jung-Oh sign T^2=-T) agree.",
+        "file": "proofs/scope295/census.md",
+        "children": []
+      },
+      {
+        "id": "Q77-census",
+        "role": "attempt",
+        "trust": "computed",
+        "approach": "dims (A,B): (2,3)5,5 (2,4)14,14 (2,5)42,43 (2,6)132,142 (2,7)429,493; (3,4)23,23 (3,5)103,103 (4,5)119,119; controls (3,3)6,6 (4,4)24,24. dim S = C(n^2+N-1,N) every case. dim A at n=2 is Catalan(N).",
+        "file": "proofs/scope295/census.md",
+        "children": [
+          {
+            "id": "Q77-AeqB-(4,6)",
+            "role": "attempt",
+            "trust": "computed",
+            "approach": "A = B at (n,N)=(4,6): dim A = dim B = 694, dim S = 54264. Upper bound B \u2286 B_G, with G = weight idempotents + adjacent-weight S-maps (4380 maps). Randomised GF(p) rank per (D,D\u2032) Norton block, two primes 2^31\u22121 and 2147483629. Chain dim_p A \u2264 dim_Q A \u2264 dim_Q B \u2264 dim_Q B_G \u2264 dim_p B_G(rand) = 694 forces equality over Q.",
+            "file": "proofs/scope296/q77-b/README.md",
+            "date": "2026-11-14 (Wake 295)",
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "Q77-not-Catalan-monoid",
+        "role": "attempt",
+        "trust": "computed",
+        "approach": "Abar=H/Ann for n=2 is NOT kC_N (Catalan monoid) despite dim Cat(N): Abar has F_{N+1} simples (3,5,8,13 for N=3..6) vs 2^{N-1}. V ~= (N+1)P_empty + sum_j P_{j} as H-module (N=3..7).",
+        "file": "memory/reading/2026-11-13-wake294-catalan-domdim-gate.md",
+        "children": []
+      },
+      {
+        "id": "Q77-MT-reformulation",
+        "role": "attempt",
+        "trust": "computed",
+        "approach": "V is projective-injective (H Frobenius, V proj) and faithful over Abar, so A=B <=> exists 0->Abar->M0->M1 with Mi in add V (Morita-Tachikawa/codominant dim w.r.t. V >=2). Equivalence to domdim Abar>=2 only if add V contains all proj-inj Abar-modules (unchecked). PROVE 295 update: confirmed in the form A=B iff every Q_D=e_D Abar is V-reflexive (GF(Q_D)=Q_D); fastB/fastA2 per-D defects localise B/A on tops D. Standard Morita-Tachikawa/V-copresentation; not needed for the theorem.",
+        "children": []
+      },
+      {
+        "id": "Q77-owner-gate",
+        "role": "attempt",
+        "trust": "computed",
+        "approach": "Literature gate: NOT FOUND (Jung-Oh full text, Jensen-Su(-Yang) x3 full text, HNT math/0506546, MO 406152 0 answers). Deng-Yang 2012 full text UNREAD (ScienceDirect 403 from container); Donkin book unchecked.",
+        "file": "memory/reading/2026-11-13-wake294-seedq3-gate.md",
+        "children": []
+      },
+      {
+        "id": "Q77-thm-fail-N-ge-2n+1",
         "role": "attempt",
         "trust": "proved",
-        "approach": "At m=2 (N=n+2), the a_{n,m}*1_{mu_y} witness family (which produces B-witnesses for m >= 3) collapses to a single 0-Hecke generator (-pibar_w), hence is in A. So the Crown AC/AD lockstep mechanism cannot produce a B-witness at m=2. Follows immediately from Q77-hunch-n+3-shuffle-identity (now proved). This is NECESSARY for H1(=) at N=n+2 but not SUFFICIENT \u2014 we still need to show every B-element is in A, which is the actual H1(=) statement. Open: generalize to N=n+1 (m=1), and classify all B-witness candidates.",
-        "file": "proofs/2026-12-06-q77-shuffle-long-identity.md",
+        "file": "proofs/2026-11-13-q77-zero-schur-weyl-dc-fails.md",
+        "approach": "THEOREM: n>=2, N>=2n+1 => A strictly inside B. h=pibar_{w0[1,n-1]} pibar_{w0[N-n+1,N-1]}; beta_C=(v.1_C).h in B for every weight set C (N>=2n); beta_C notin A when C separates two weights with all parts >=2; dim B/A >= C(N-n-1,n-1)-1. Settles Q77-a (n=2, all N>=5).",
+        "sources": [],
+        "children": [
+          {
+            "id": "Q77-lemY",
+            "role": "premise",
+            "trust": "proved",
+            "file": "proofs/2026-11-13-q77-zero-schur-weyl-dc-fails.md",
+            "approach": "Lemma Y: bad words (missing letter / first-occurrence or last-occurrence order not increasing) span an H-submodule Y (instance-pair inversions only grow), and Y.h=0 (h nonzero only on words with prefix and suffix 12..n).",
+            "children": []
+          },
+          {
+            "id": "Q77-lemW",
+            "role": "premise",
+            "trust": "proved",
+            "file": "proofs/2026-11-13-q77-zero-schur-weyl-dc-fails.md",
+            "approach": "Lemma W: w of weight nu != mu with Asc(w) in S(mu) is bad (weakly decreasing blocks + first/last-occurrence induction force w = sorted word). Pitfall recorded: reachability = instance weak order, NOT Bruhat.",
+            "children": []
+          },
+          {
+            "id": "Q77-part2-local",
+            "role": "premise",
+            "trust": "proved",
+            "file": "proofs/2026-11-13-q77-zero-schur-weyl-dc-fails.md",
+            "approach": "Non-membership: primitive idempotent e_D, ehe unit in eHe, a'=eaec acts as (v.1_C).e; local module eH => e in rad, contradiction. Standard facts only (projective covers, Hom(eH,X)=Xe).",
+            "children": []
+          },
+          {
+            "id": "Q77-thm-verify",
+            "role": "attempt",
+            "trust": "computed",
+            "file": "proofs/prove295/cert.py",
+            "approach": "cert.py exact Z (n=2, N=4,5,6: beta_C in B for 5 choices of C, beta notin A for N>=5, in A at N=4); nonmem.py exact cyclic test at (2,5..9),(3,7),(3,8),(4,9); lemY.py 0 violations up to (4,9) (1.3M words), (5,8); hcross.py; split.py: the unique split D is D_n.",
+            "children": []
+          }
+        ],
+        "cold_read": "Dream 294 2026-11-13: PASS, 0 MUST, 4 NIT (Lemma Y(a) typo last(b)>last(a) fixed in place; Part 3 independence + 'c constant on supp D'; dim Xe=[X:S_D] basic; det-sandwich reading of h). Re-derived F2/F3/F5, Lemma Y, Lemma W, Parts 1-3 by hand."
+      },
+      {
+        "id": "Q77-fail-3-6",
+        "role": "attempt",
+        "trust": "computed",
+        "file": "proofs/2026-11-13-q77-zero-schur-weyl-dc-fails.md",
+        "approach": "A!=B at (3,6)=(n,2n): exact Z certificate cert36.py (rank-one b on weight (1,3,2), source 123223, commutes with all 348 word maps, cyclic test b notin A). fastA2/fastB: dim A 513, dim B 515 (mod p), defect at D={1,2,5},{1,4,5}. NON-split (split.py none). REFUTES the 'iff N>=2n+1' hunch. Grade computed: finite exact certificate, but the word-map spanning of S is cited rather than written out in a file. Explicit H-form: a=pibar_{w0[1,2]} pi_3 pibar_{w0[4,5]}; a.1_mu in B\\A for mu=(1,2,3),(1,3,2) (B by proved single-weight criterion, notA exact cyclic, shape.py). (4,7) shape extrapolations: no witness (undecided).",
         "children": []
-       }
-      ]
-     }
+      },
+      {
+        "id": "Q77-hunch-n+3",
+        "role": "attempt",
+        "trust": "hunch",
+        "approach": "A=B <=> N<=n+2. Consistent with (2,<=4),(3,<=5),(4,5) holding and (2,>=5),(3,6),(3,7) failing. (3,6) witnesses = (2,5) witness weights + one adjoined extreme letter => guess propagation (n,N)=>(n+1,N+1) and (n,N)=>(n,N+1). Predictions: (4,6) holds, (4,7) fails. COMPETITOR (H2): A=B <=> N<=2n-1 (n>=3); (4,8) fails (computed). (4,7) decides; 9 witness shapes at (4,7) found nothing (mildly favours H2). Wake 295 (2026-11-14): (4,6) A=B computed (dim 694), consistent with both H1 and H2; first separating pairs are (4,7), (5,8), (5,9), (6,9). (4,7) needs new methods: the largest Hom block has 17008 unknowns, and fastA2 can't handle dim 16384. | PROVE 296 (2026-11-14): BOTH predictions confirmed: (4,6) A=B (Wake 295) and (4,7) FAILS (exact certificate). H2 (A=B <=> N<=2n-1) is DEAD. H1 survives. Its failure half reduces to the a_{n,m} family conjecture (node Q77-family-n+m). | PROVE 297 (2026-11-14): the STRICT half (A!=B for N>=n+3, all n>=2) is PROVED (node Q77-family-n+m). H1 now = A=B at N=n+1, n+2 (open; computed (2,3),(2,4),(3,4),(3,5),(4,5),(4,6)). | PROVE 298 (2026-12-06): dim A at (5,7) = 5003 (randomized mod p, slim perw2 without LOO); single-weight delta = 0 at mu = mu_n = (1,1,1,1,3) (dB = dA = 1 via db57_single/dA57). At (3,5), a_{3,2}*1_{mu_n} IS in A (rank test with correct a from scope297/common.py's factors); so the Dream 296 Topic (c) 'cheap sanity check' \u2014 is a_{n,2}*1_{mu_n} in A? \u2014 answers YES at (3,5). Mid-session false alarm (wrong w0 convention) retracted; see feedback_check_w0_convention_before_rerolling.md. No proof. | PROVE 299 (2026-12-06): a_{n,2}*1_{mu_n} = -pibar_w on V^{(x)N} where w in S_N is the (3, n-1)-shuffle long element, w = (n-1, n, n+1, n-2, ..., 0) in 0-indexed one-line. Equivalently: factors(n,2) bar-stripped IS a reduced word for w. Verified on full V^{(x)N} at (n,N)=(2,4) and (3,5); on mu_n block at (4,6) and (5,7). Cold read PASS (independent script coldread.py). Consequence: the obvious witness candidate collapses into A, removing one class of potential B-witnesses at m=2 but NOT proving H1(=). See node Q77-hunch-n+3-shuffle-identity.",
+        "children": [
+          {
+            "id": "Q77-H2-dead",
+            "role": "attempt",
+            "trust": "computed",
+            "status": "dead",
+            "reason": "(4,7) has A strictly inside B (exact certificate, node Q77-fail-4-7), but H2 predicted A=B at N=2n-1=7.",
+            "file": "proofs/prove296/README.md",
+            "approach": "Competitor hunch H2: A=B <=> N<=2n-1 for n>=3.",
+            "children": []
+          },
+          {
+            "id": "Q77-hunch-n+3-shuffle-identity",
+            "role": "premise",
+            "trust": "proved",
+            "approach": "THEOREM (PROVE 300, 2026-12-06): for all n >= 2, at N = n+2, a_{n,2} * 1_{mu_n} = -pibar_w on V^{(x)N}, where w in S_N is the (3,n-1)-shuffle long element: w = (n-1, n, n+1, n-2, ..., 0) (0-indexed one-line), ell(w) = (n-1)(n+4)/2, D_L(w) = {1..n-1}, D_R(w) = {3..n+1}. Proof splits into: (A) bar-stripped factors(n,2) is a reduced word for w [length match + explicit bubble-up calculation]; (B) I-branch (pi_n -> 1 expansion) vanishes on mu_n-words by pigeonhole on the 3 copies of letter n: either >=2 copies in positions 1..n (so pibar_{w0^(1..n-1)} kills via Lemma 1'), or <=1 copy there (so both positions n+1,n+2 hold n, and pibar_{s_{n+1}} kills via equal letters at those positions); (C) pibar_w kills non-mu_n weights via three constraints: D_L(w) = {1..n-1} forces first n letters = (1,...,n); right factorization w = tau' * w0^{(3..n+1)} with tau' = (n-1,n,0,1,...,n-2,n+1) of length 2(n-1), reduced word [n-1,n-2,...,1,n,n-1,...,2]; tau' never touches 0-indexed position n+1, so the last letter b is preserved and strict-last structure of pibar_{w0^{(3..n+1)}} forces b = n; after run 1 of tau' (=[n-1,...,1]), 0-indexed position n-1 lies in {n-1, n}, so the first operator of run 2 (pibar_n) kills unless a = n. Cold read: prove299/coldread.py (independent, uses only scope297/common.py) verifies the identity on full V^{(x)N} at (2,4) and (3,5). End-to-end verifier prove300/mechanism.py checks (A) for n in [2,7], (B) for n in [2,5], (C) full-V check for n in [2,4], Steps 3 and 5 structural for n in [2,7], and the full operator identity for n in [2,4]. This is a NECESSARY condition for H1(=) only; it removes the lockstep-type candidate witness at m=2 but does not prove H1(=).",
+            "file": "proofs/2026-12-06-q77-shuffle-long-identity.md",
+            "date": "2026-12-06",
+            "recheck": "2026-12-06 proofs/prove300/mechanism.py (end-to-end verifier) and proofs/prove299/coldread.py (independent cold read)",
+            "children": [
+              {
+                "id": "Q77-hunch-n+3-shuffle-consequence",
+                "role": "attempt",
+                "trust": "proved",
+                "approach": "At m=2 (N=n+2), the a_{n,m}*1_{mu_y} witness family (which produces B-witnesses for m >= 3) collapses to a single 0-Hecke generator (-pibar_w), hence is in A. So the Crown AC/AD lockstep mechanism cannot produce a B-witness at m=2. Follows immediately from Q77-hunch-n+3-shuffle-identity (now proved). This is NECESSARY for H1(=) at N=n+2 but not SUFFICIENT \u2014 we still need to show every B-element is in A, which is the actual H1(=) statement. Open: generalize to N=n+1 (m=1), and classify all B-witness candidates.",
+                "file": "proofs/2026-12-06-q77-shuffle-long-identity.md",
+                "children": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "Q77-n2-formula",
+        "role": "attempt",
+        "trust": "computed",
+        "file": "proofs/2026-11-13-q77-zero-schur-weyl-dc-fails.md",
+        "approach": "n=2 data dim A=Cat(N), dim B=1,2,5,14,43,142,493,1768,6475,24052 (N=1..10), defect 1,10,64,338,1613,7256 (N=5..10). No small P-recursive fit. Per-top: D={1,N-1}: dim e_D B=2^{N-2}-2, defect=sum_{j>=3}C(N-2,j) (predicted from N<=9, confirmed N=10); D={a,a+3}: defect a(N-a-3). Closed form OPEN.",
+        "children": []
+      },
+      {
+        "id": "Q77-N=2n-family",
+        "role": "attempt",
+        "trust": "proved",
+        "file": "proofs/2026-11-14-q77-N2n-lockstep.md",
+        "approach": "THEOREM (PROVE 296): n>=3, N=2n => A strictly inside B; dim B/A >= 2n-4 (sharp at (3,6): defect 2). a_n=pibar_{w0[1,n-1]} pi_n pibar_{w0[n+1,2n-1]}; a_n.1_{mu_y} in B (B-half, PROVE 295) and notin A by the LOCKSTEP LEMMA: for y!=y' in [2,n] the only pair in the simultaneous-move orbit of (w_y,w_y') with first coord u_y=2..n y 1 2..n is (u_y,u_y') (path w_y->u_y forced: only the unique 1 moves; Asc agree along it), so lambda=delta_{u_y}-delta_{u_y'} kills (v_{w_y},v_{w_y'})H but <z_y,u_y>=(-1)^{n-1}. Mirror theta gives the second family. With PROVE 295: A!=B for all n>=3, N>=2n.",
+        "children": [
+          {
+            "id": "Q77-N=2n-Bhalf",
+            "role": "premise",
+            "trust": "proved",
+            "file": "proofs/2026-11-13-q77-zero-schur-weyl-dc-fails.md",
+            "approach": "Proposition: a_n.1_C in B for every weight set C, N=2n.",
+            "children": [],
+            "cold_read": "Dream 294 2026-11-13: PASS. Needs only the necessity direction of the weak-order step: w<=w_y forces the 1 at position 1 (1 only moves right) and goodness on letters 2..n (Lemma Y(a) on that alphabet); then 1 in Asc(w) forces first block length 1 and Lemma W on 2..n gives mu'=nu."
+          },
+          {
+            "id": "Q77-lockstep-lemma",
+            "role": "premise",
+            "trust": "proved",
+            "file": "proofs/2026-11-14-q77-N2n-lockstep.md",
+            "approach": "Lockstep lemma (Step 2) + cyclic-module functional reduction (Step 0) + coefficient (-1)^{n-1} via pibar_{w0}=sum (-1)^l(x) pi_x (Step 1). All elementary, self-contained.",
+            "children": [],
+            "review": "Dream 295 (2026-11-14) cold read PASS: 0 MUST, 1 NIT (Step 2(ii) Asc equality also needed at k=n for post-arrival stutters in (iii); true, line added). Steps 0,1,3,4 rechecked line by line incl. mirror theta, weight-distinctness, constancy argument."
+          },
+          {
+            "id": "Q77-lockstep-verify",
+            "role": "attempt",
+            "trust": "computed",
+            "file": "proofs/prove296/ucomp.py",
+            "approach": "Exact check of the lockstep claim (both directions) and <z_y,u_y>=(-1)^{n-1} for all ordered y!=y' in [2,n], n=3,4,5 (20 cases, orbits up to 73440 pairs). single.py: at (3,6) the unique single-word certificate partner of w_y is w_{y'}; at (4,8) the partners are exactly {w_y': y' in [2,n]-y}.",
+            "children": []
+          }
+        ],
+        "date": "2026-11-14 (PROVE 296)",
+        "review": "Dream 295 (2026-11-14) cold read PASS: 0 MUST, 1 NIT (Step 2(ii) Asc equality also needed at k=n for post-arrival stutters in (iii); true, line added). Steps 0,1,3,4 rechecked line by line incl. mirror theta, weight-distinctness, constancy argument."
+      },
+      {
+        "id": "Q77-fail-4-7",
+        "role": "attempt",
+        "trust": "computed",
+        "file": "proofs/prove296/README.md",
+        "approach": "EXACT certificate: A strictly inside B at (4,7). a=pibar_{w0[1,3]} pi_4 pibar_{w0[5,6]} pibar_3 pibar_4 pibar_5, mu=(1,1,2,3). B: every one of the 417 I-words and 11693 O-words is killed exactly over Z (certify.py; single-weight criterion of PROVE 295). notA: partner 1234334, 48 bipartite components with z-sum +-1 (Step 0 of the lockstep file). Census perw2.py: dim A=4582 mod p; delta(1,1,2,3)=1.",
+        "date": "2026-11-14 (PROVE 296)",
+        "children": []
+      },
+      {
+        "id": "Q77-fail-5-8",
+        "role": "attempt",
+        "trust": "computed",
+        "file": "proofs/prove296/cert58.log",
+        "approach": "EXACT certificate: A strictly inside B at (5,8). a=pibar_{w0[1,4]} pi_5 pibar_{w0[6,7]} pibar_{(4,3,5,4,6,5)}, mu=(1,1,1,2,3), s=12345545, g=12345445. 3357 I- and 290474 O-words killed over Z; 240 nonzero components.",
+        "date": "2026-11-14 (PROVE 296)",
+        "children": []
+      },
+      {
+        "id": "Q77-family-n+m",
+        "role": "attempt",
+        "trust": "proved",
+        "file": "proofs/2026-11-14-q77-N-ge-n+3.md",
+        "approach": "THEOREM (PROVE 297): n>=3, 3<=m<=n, N=n+m: a_{n,m}.1_{mu_y} in B\\A for every y in H=[n-m+2,n]; dim B/A >= 2m-4. With PROVE 295/296: A strictly inside B for ALL n>=2, N>=n+3 (the strict half of H1). Previous text: CONJECTURE: for n>=3, 3<=m<=n, N=n+m: a_{n,m}=pibar_{w0[1,n-1]} pi_n pibar_{w0[n+1,n+m-1]} pibar_x (x = m descending runs (n-1+j..m+j), j=0..m-1) satisfies a_{n,m}.1_mu in B\\A for mu=(1^{n-m+1},2^{m-2},3). m=n is the PROVED a_n. Computed: (3,6),(4,7),(5,8) exact; (5,9),(6,9) B randomised mod p, A exact. Would give A strictly inside B for ALL N>=n+3 (n>=3). GAPS: (i) Supp(a_{n,m}) = {12..n.T : T increasing m-subset} u {12..n.y.H : y in H} (computed at (4,7),(5,9)); (ii) no cross-generator word reaches Supp (B-half); (iii) <s.a,u> = +-1 for u=H.n.12..n (computed -1). The lockstep half (u-component = {u,u'}) generalises for m>=3 (sketch in README).",
+        "date": "2026-11-14 (PROVE 296 conj; PROVE 297 proved)",
+        "children": [
+          {
+            "id": "Q77-anm-support-exact",
+            "role": "attempt",
+            "trust": "computed",
+            "approach": "Wake 296 (scope297): exact support of a_{n,m} = {12..n.t1.t' : t' (m-1)-subset of [L,n], t1<t2 or t'=H}, size (m-1)(L-1)+n, L=n-m+1, H=[L+1,n]; exact over Z all 2<=m<=n<=7 except (7,7). prove296 README support formula WRONG for L>=3 (e.g. (5,8): 12345123 not in support); it is a valid upper bound. a.1_{mu_y} in B verified directly for every y in H.",
+            "file": "proofs/scope297/README.md",
+            "children": []
+          },
+          {
+            "id": "Q77-vanishing-criterion",
+            "role": "premise",
+            "trust": "proved",
+            "approach": "v_u.pibar_z = 0 iff z reverses some position pair (p<q) with u_p >= u_q. Induction on l(z); exhaustive check 0 failures. Cold read owed (PROVE 297). | PROVE 297: cold-read by hand (all CRIT cases incl. transitivity; Z1/Z2; R1-R4; B4/B5) and written as Part B.",
+            "file": "proofs/2026-11-14-q77-N-ge-n+3.md",
+            "children": []
+          },
+          {
+            "id": "Q77-anm-Bhalf",
+            "role": "premise",
+            "trust": "proved",
+            "approach": "a_{n,m}.1_{mu_y} in B for all y in H, 3<=m<=n: upper-bound support via vanishing criterion (forces t'=H, t1 in H) + 3-block argument (words below increasing-tail support words are 2-shuffles, no weakly decreasing run of length 3, mu_y demands one). Replaces Lemma-W step of N=2n proof which fails for m<n. Cold read owed. | PROVE 297: cold-read by hand (all CRIT cases incl. transitivity; Z1/Z2; R1-R4; B4/B5) and written as Part B.",
+            "file": "proofs/2026-11-14-q77-N-ge-n+3.md",
+            "children": []
+          },
+          {
+            "id": "Q77-anm-coef",
+            "role": "premise",
+            "trust": "proved",
+            "file": "proofs/2026-11-14-q77-N-ge-n+3.md",
+            "approach": "<v_{s_y}.a_{n,m}, u_y> = (-1)^{mL-1}, u_y=H.y.12..n: pibar_x never touches positions <m forces the unique pre-tail word (L+1..n)(1..L-1) y L H, and the only path through pibar_x is 'all of R_0 moves, rest stays' (letter m occurs only at end of R_0).",
+            "children": [],
+            "review": "Dream 296 (2026-11-14) independent cold read PASS, 0 MUST: re-derived the pre-tail forcing (positions <m frozen; beta=c.H; lows increasing; c=L via (L,c) not in inv(u)), sign (-1)^{n-L+(m-1)(L-1)}=(-1)^{(m-1)L}, inv(u)\\inv(w_*)={(y*,a):a<L} => exactly the L-1 factors of R_0 move (s_m only at end of R_0), R_1..R_{m-1} stay since u increasing on m+1..N. L=1: R_0 empty, w_*=u. Grade stays proved."
+          },
+          {
+            "id": "Q77-anm-lockstep",
+            "role": "premise",
+            "trust": "proved",
+            "file": "proofs/2026-11-14-q77-N-ge-n+3.md",
+            "approach": "General-m lockstep: intermediate words s_y->u_y are shuffles of lows with C=(L+1..n,y*); y* neighbours (low, n, or suffix L+1) compare equally against y,y' iff y,y' in H; fibre of u_y in the (s_y,s_y') orbit is {(u_y,u_y')}. Needs |H|=m-1>=2.",
+            "children": [],
+            "review": "Dream 296 (2026-11-14) independent cold read PASS, 0 MUST: intermediates are shuffles of lows with C=(L+1..n,y*), y* position p in [m,n+1]; left nbr low or n, right nbr low or (p=n+1) L+1 <= y,y'; swaps involving y* act identically on W,W'; symmetric claim by flipping (y,y'). Grade stays proved."
+          },
+          {
+            "id": "Q77-anm-verify",
+            "role": "attempt",
+            "trust": "computed",
+            "file": "proofs/scope297/lockstep_m.py",
+            "approach": "ucoef.py: coefficient (-1)^{mL-1} all y in H, 3<=m<=n, n+m<=12. lockstep_m.py: full orbits, 32 ordered pairs at (3,3)..(6,3), 0 failures; negative control y' notin H at (5,4) gives 2-element fibre.",
+            "children": []
+          },
+          {
+            "id": "Q77-anm-block-collapse",
+            "role": "attempt",
+            "trust": "sketched",
+            "approach": "Block-level 0-Hecke collapse conjecture (PROVE 302, 2026-12-07): for every 2<=m<=n and N=n+m, (A) bar-strip(factors(n,m)) is reduced for u(n,m) with explicit one-line notation (n-1,...,n-m+1,n,N-1,...,n+1,n-m,...,1,0) [PROVED, this file]; (C-lockstep) for y in H=[L+1,n]: a_{n,m}*1_{mu_y} = -pibar_{u(n,m)}*1_{mu_y} on V^{\u2297N} [PROVED, this file]; (B-aux) for aux mu: a*1_mu = eps*pibar_{u_mu}*1_mu for some u_mu, eps=+1 [COMPUTED only at (3,3),(4,3), OPEN]. Subsumes PROVE 300 (m=2 is special case y=n, |H|=1). Full writeup: proofs/2026-12-07-anm-lockstep-collapse.md, verifier: proofs/prove302/verify.py.",
+            "file": "proofs/2026-12-07-anm-lockstep-collapse.md",
+            "date": "2026-12-07",
+            "recheck": "prove302/verify.py \u2014 all parts pass up to (n,m)=(5,5) on full V^{\u2297N}",
+            "children": [
+              {
+                "id": "Q77-anm-barstrip-reduced",
+                "role": "premise",
+                "trust": "proved",
+                "approach": "Claim (A): bar-strip(factors(n,m)) is a reduced expression for u(n,m) in S_N, where u(n,m) = (n-1,...,n-m+1,n,N-1,...,n+1,n-m,...,1,0) (block form A|B|C|D|E, 0-indexed). Proof: (i) length match by block-pairs inversion count; (ii) applying the word to identity (group action) traces through blocks (step 1 reverses pos 1..n; step 2 swaps n/N-n at boundary; step 3 reverses tail; step 4 = xw bubbles n and C-values leftward in m-1 runs). Any reduced word applied to id via right action has every step an ascent-swap (otherwise length would decrease), so group and 0-Hecke actions agree on id.",
+                "file": "proofs/2026-12-07-anm-lockstep-collapse.md",
+                "date": "2026-12-07",
+                "children": []
+              },
+              {
+                "id": "Q77-anm-lockstep-collapse",
+                "role": "premise",
+                "trust": "proved",
+                "approach": "Claim (C-lockstep): for every y in H=[L+1,n] and every v of weight mu_y = wt(1,2,...,n,y,L+1,...,n), a_{n,m}*v = -pibar_{u(n,m)}*v. Proof via I_1/I_2 decomposition of a_{n,m} = I_1 - I_2 (expanding pi_n = 1 - pibar_n). (i) I_2 = pibar_{u(n,m)} by Matsumoto on the reduced word of (A). (ii) I_1 kills mu_y: step 1 (pibar_{w0^{(1..n-1)}}) forces (v_1..v_n)=(1..n) by Lemma 1'; remaining letters at positions n+1..N contain 2 copies of y; step 2 (pibar_{w0^{(n+1..n+m-1)}}) kills by Lemma 1' (repeated letter).",
+                "file": "proofs/2026-12-07-anm-lockstep-collapse.md",
+                "date": "2026-12-07",
+                "premises": [
+                  "Lemma 1' from PROVE 300 Section 3"
+                ],
+                "children": []
+              },
+              {
+                "id": "Q77-anm-aux-collapse",
+                "role": "attempt",
+                "trust": "sketched",
+                "approach": "Claim (B-aux, conjecture): for aux mu in supp(a_{n,m}), a*1_mu = eps_mu*pibar_{u_mu}*1_mu with eps_mu=+1 and some u_mu. By PROVE 303 (this file): I_2 * 1_mu = 0 on aux blocks (PROVED), so a_{n,m} * 1_mu = I_1 * 1_mu on aux blocks (PROVED, as operator identity). Still OPEN: single-generator identification of I_1*1_mu as pibar_{u_mu}*1_mu for explicit u_mu (computed only at (3,3), (4,3)).",
+                "file": "proofs/2026-12-07-anm-aux-I2-vanishing.md",
+                "date": "2026-12-07",
+                "children": [
+                  {
+                    "id": "Q77-anm-aux-I2-vanishing",
+                    "role": "premise",
+                    "trust": "proved",
+                    "approach": "THEOREM (PROVE 303, 2026-12-07): for every aux mu in supp(a_{n,m}), pibar_{u(n,m)} * 1_mu = 0 on V^{(x)N}. Equivalently, for every v of weight aux mu (including v_mu), I_2(v) = 0. Proof via universal-descent mechanism: set k := n+1-l_1 in [m, n-1] (where l_1 is first tail letter of v_mu). The prefix U := P * s_n * Q * tau_k where tau_k = s_{n-1} * s_{n-2} * ... * s_{k+1} is a left factor of the standard reduced word of u(n,m). After applying pibar_U to v_mu, every basis vector w in the signed sum satisfies w[k] >= l_1 >= w[k+1] (strict desc. for Type A, desc./equal for Type B). The next generator s_k (which starts run 0's tail) kills via universal descent. Combined with v != v_mu case (PROVE 297 + PROVE 302 Sec 8, I_1(v)=0 and a(v)=0 so I_2(v)=0), gives the full aux-block vanishing.",
+                    "file": "proofs/2026-12-07-anm-aux-I2-vanishing.md",
+                    "date": "2026-12-07",
+                    "recheck": "prove303/verify_prekill_structure.py verifies the structural lemma (46 aux cases up to (n,m)=(7,5), 0 violations, 100% kill_ok); prove303/check_descent.py confirms universal-descent mechanism",
+                    "children": []
+                  },
+                  {
+                    "id": "Q77-anm-aux-single-generator",
+                    "role": "attempt",
+                    "trust": "computed",
+                    "approach": "Conjecture (remaining open piece of block-level collapse): for aux mu, I_1 * 1_mu = eps_mu * pibar_{u_mu} * 1_mu for some explicit u_mu with D_L(u_mu) = Asc(v_mu) = [1,N-1]\\{n}. Equivalently a_{n,m} * 1_mu = eps_mu * pibar_{u_mu} * 1_mu (since I_2 * 1_mu = 0 by PROVE 303). Computed at all aux blocks of (3,3) and (4,3); eps_mu = +1 in all tested cases (vs lockstep eps = -1). Open: general formula for u_mu.",
+                    "file": "proofs/2026-12-07-anm-aux-I2-vanishing.md",
+                    "date": "2026-12-07",
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "review": "Dream 296 (2026-11-14): A3 (functional lambda vanishes on X=span of orbit pairs, lambda(z_y,0)=coef) and A4 (theta-weights distinct via mult of letter n; c,d constant => dim(span cap A)<=2) re-derived by hand, PASS. B-half was cold-read in PROVE 297 itself. Corollary coverage checked: N>=2n+1 (PROVE 295) U 3<=m<=n; n=2: n+3=2n+1. Grade stays proved."
+      }
     ]
-   },
-   {
-    "id": "Q77-n2-formula",
-    "role": "attempt",
-    "trust": "computed",
-    "file": "proofs/2026-11-13-q77-zero-schur-weyl-dc-fails.md",
-    "approach": "n=2 data dim A=Cat(N), dim B=1,2,5,14,43,142,493,1768,6475,24052 (N=1..10), defect 1,10,64,338,1613,7256 (N=5..10). No small P-recursive fit. Per-top: D={1,N-1}: dim e_D B=2^{N-2}-2, defect=sum_{j>=3}C(N-2,j) (predicted from N<=9, confirmed N=10); D={a,a+3}: defect a(N-a-3). Closed form OPEN.",
-    "children": []
-   },
-   {
-    "id": "Q77-N=2n-family",
-    "role": "attempt",
-    "trust": "proved",
-    "file": "proofs/2026-11-14-q77-N2n-lockstep.md",
-    "approach": "THEOREM (PROVE 296): n>=3, N=2n => A strictly inside B; dim B/A >= 2n-4 (sharp at (3,6): defect 2). a_n=pibar_{w0[1,n-1]} pi_n pibar_{w0[n+1,2n-1]}; a_n.1_{mu_y} in B (B-half, PROVE 295) and notin A by the LOCKSTEP LEMMA: for y!=y' in [2,n] the only pair in the simultaneous-move orbit of (w_y,w_y') with first coord u_y=2..n y 1 2..n is (u_y,u_y') (path w_y->u_y forced: only the unique 1 moves; Asc agree along it), so lambda=delta_{u_y}-delta_{u_y'} kills (v_{w_y},v_{w_y'})H but <z_y,u_y>=(-1)^{n-1}. Mirror theta gives the second family. With PROVE 295: A!=B for all n>=3, N>=2n.",
-    "children": [
-     {
-      "id": "Q77-N=2n-Bhalf",
-      "role": "premise",
-      "trust": "proved",
-      "file": "proofs/2026-11-13-q77-zero-schur-weyl-dc-fails.md",
-      "approach": "Proposition: a_n.1_C in B for every weight set C, N=2n.",
-      "children": [],
-      "cold_read": "Dream 294 2026-11-13: PASS. Needs only the necessity direction of the weak-order step: w<=w_y forces the 1 at position 1 (1 only moves right) and goodness on letters 2..n (Lemma Y(a) on that alphabet); then 1 in Asc(w) forces first block length 1 and Lemma W on 2..n gives mu'=nu."
-     },
-     {
-      "id": "Q77-lockstep-lemma",
-      "role": "premise",
-      "trust": "proved",
-      "file": "proofs/2026-11-14-q77-N2n-lockstep.md",
-      "approach": "Lockstep lemma (Step 2) + cyclic-module functional reduction (Step 0) + coefficient (-1)^{n-1} via pibar_{w0}=sum (-1)^l(x) pi_x (Step 1). All elementary, self-contained.",
-      "children": [],
-      "review": "Dream 295 (2026-11-14) cold read PASS: 0 MUST, 1 NIT (Step 2(ii) Asc equality also needed at k=n for post-arrival stutters in (iii); true, line added). Steps 0,1,3,4 rechecked line by line incl. mirror theta, weight-distinctness, constancy argument."
-     },
-     {
-      "id": "Q77-lockstep-verify",
-      "role": "attempt",
-      "trust": "computed",
-      "file": "proofs/prove296/ucomp.py",
-      "approach": "Exact check of the lockstep claim (both directions) and <z_y,u_y>=(-1)^{n-1} for all ordered y!=y' in [2,n], n=3,4,5 (20 cases, orbits up to 73440 pairs). single.py: at (3,6) the unique single-word certificate partner of w_y is w_{y'}; at (4,8) the partners are exactly {w_y': y' in [2,n]-y}.",
-      "children": []
-     }
-    ],
-    "date": "2026-11-14 (PROVE 296)",
-    "review": "Dream 295 (2026-11-14) cold read PASS: 0 MUST, 1 NIT (Step 2(ii) Asc equality also needed at k=n for post-arrival stutters in (iii); true, line added). Steps 0,1,3,4 rechecked line by line incl. mirror theta, weight-distinctness, constancy argument."
-   },
-   {
-    "id": "Q77-fail-4-7",
-    "role": "attempt",
-    "trust": "computed",
-    "file": "proofs/prove296/README.md",
-    "approach": "EXACT certificate: A strictly inside B at (4,7). a=pibar_{w0[1,3]} pi_4 pibar_{w0[5,6]} pibar_3 pibar_4 pibar_5, mu=(1,1,2,3). B: every one of the 417 I-words and 11693 O-words is killed exactly over Z (certify.py; single-weight criterion of PROVE 295). notA: partner 1234334, 48 bipartite components with z-sum +-1 (Step 0 of the lockstep file). Census perw2.py: dim A=4582 mod p; delta(1,1,2,3)=1.",
-    "date": "2026-11-14 (PROVE 296)",
-    "children": []
-   },
-   {
-    "id": "Q77-fail-5-8",
-    "role": "attempt",
-    "trust": "computed",
-    "file": "proofs/prove296/cert58.log",
-    "approach": "EXACT certificate: A strictly inside B at (5,8). a=pibar_{w0[1,4]} pi_5 pibar_{w0[6,7]} pibar_{(4,3,5,4,6,5)}, mu=(1,1,1,2,3), s=12345545, g=12345445. 3357 I- and 290474 O-words killed over Z; 240 nonzero components.",
-    "date": "2026-11-14 (PROVE 296)",
-    "children": []
-   },
-   {
-    "id": "Q77-family-n+m",
-    "role": "attempt",
-    "trust": "proved",
-    "file": "proofs/2026-11-14-q77-N-ge-n+3.md",
-    "approach": "THEOREM (PROVE 297): n>=3, 3<=m<=n, N=n+m: a_{n,m}.1_{mu_y} in B\\A for every y in H=[n-m+2,n]; dim B/A >= 2m-4. With PROVE 295/296: A strictly inside B for ALL n>=2, N>=n+3 (the strict half of H1). Previous text: CONJECTURE: for n>=3, 3<=m<=n, N=n+m: a_{n,m}=pibar_{w0[1,n-1]} pi_n pibar_{w0[n+1,n+m-1]} pibar_x (x = m descending runs (n-1+j..m+j), j=0..m-1) satisfies a_{n,m}.1_mu in B\\A for mu=(1^{n-m+1},2^{m-2},3). m=n is the PROVED a_n. Computed: (3,6),(4,7),(5,8) exact; (5,9),(6,9) B randomised mod p, A exact. Would give A strictly inside B for ALL N>=n+3 (n>=3). GAPS: (i) Supp(a_{n,m}) = {12..n.T : T increasing m-subset} u {12..n.y.H : y in H} (computed at (4,7),(5,9)); (ii) no cross-generator word reaches Supp (B-half); (iii) <s.a,u> = +-1 for u=H.n.12..n (computed -1). The lockstep half (u-component = {u,u'}) generalises for m>=3 (sketch in README).",
-    "date": "2026-11-14 (PROVE 296 conj; PROVE 297 proved)",
-    "children": [
-     {
-      "id": "Q77-anm-support-exact",
-      "role": "attempt",
-      "trust": "computed",
-      "approach": "Wake 296 (scope297): exact support of a_{n,m} = {12..n.t1.t' : t' (m-1)-subset of [L,n], t1<t2 or t'=H}, size (m-1)(L-1)+n, L=n-m+1, H=[L+1,n]; exact over Z all 2<=m<=n<=7 except (7,7). prove296 README support formula WRONG for L>=3 (e.g. (5,8): 12345123 not in support); it is a valid upper bound. a.1_{mu_y} in B verified directly for every y in H.",
-      "file": "proofs/scope297/README.md",
-      "children": []
-     },
-     {
-      "id": "Q77-vanishing-criterion",
-      "role": "premise",
-      "trust": "proved",
-      "approach": "v_u.pibar_z = 0 iff z reverses some position pair (p<q) with u_p >= u_q. Induction on l(z); exhaustive check 0 failures. Cold read owed (PROVE 297). | PROVE 297: cold-read by hand (all CRIT cases incl. transitivity; Z1/Z2; R1-R4; B4/B5) and written as Part B.",
-      "file": "proofs/2026-11-14-q77-N-ge-n+3.md",
-      "children": []
-     },
-     {
-      "id": "Q77-anm-Bhalf",
-      "role": "premise",
-      "trust": "proved",
-      "approach": "a_{n,m}.1_{mu_y} in B for all y in H, 3<=m<=n: upper-bound support via vanishing criterion (forces t'=H, t1 in H) + 3-block argument (words below increasing-tail support words are 2-shuffles, no weakly decreasing run of length 3, mu_y demands one). Replaces Lemma-W step of N=2n proof which fails for m<n. Cold read owed. | PROVE 297: cold-read by hand (all CRIT cases incl. transitivity; Z1/Z2; R1-R4; B4/B5) and written as Part B.",
-      "file": "proofs/2026-11-14-q77-N-ge-n+3.md",
-      "children": []
-     },
-     {
-      "id": "Q77-anm-coef",
-      "role": "premise",
-      "trust": "proved",
-      "file": "proofs/2026-11-14-q77-N-ge-n+3.md",
-      "approach": "<v_{s_y}.a_{n,m}, u_y> = (-1)^{mL-1}, u_y=H.y.12..n: pibar_x never touches positions <m forces the unique pre-tail word (L+1..n)(1..L-1) y L H, and the only path through pibar_x is 'all of R_0 moves, rest stays' (letter m occurs only at end of R_0).",
-      "children": [],
-      "review": "Dream 296 (2026-11-14) independent cold read PASS, 0 MUST: re-derived the pre-tail forcing (positions <m frozen; beta=c.H; lows increasing; c=L via (L,c) not in inv(u)), sign (-1)^{n-L+(m-1)(L-1)}=(-1)^{(m-1)L}, inv(u)\\inv(w_*)={(y*,a):a<L} => exactly the L-1 factors of R_0 move (s_m only at end of R_0), R_1..R_{m-1} stay since u increasing on m+1..N. L=1: R_0 empty, w_*=u. Grade stays proved."
-     },
-     {
-      "id": "Q77-anm-lockstep",
-      "role": "premise",
-      "trust": "proved",
-      "file": "proofs/2026-11-14-q77-N-ge-n+3.md",
-      "approach": "General-m lockstep: intermediate words s_y->u_y are shuffles of lows with C=(L+1..n,y*); y* neighbours (low, n, or suffix L+1) compare equally against y,y' iff y,y' in H; fibre of u_y in the (s_y,s_y') orbit is {(u_y,u_y')}. Needs |H|=m-1>=2.",
-      "children": [],
-      "review": "Dream 296 (2026-11-14) independent cold read PASS, 0 MUST: intermediates are shuffles of lows with C=(L+1..n,y*), y* position p in [m,n+1]; left nbr low or n, right nbr low or (p=n+1) L+1 <= y,y'; swaps involving y* act identically on W,W'; symmetric claim by flipping (y,y'). Grade stays proved."
-     },
-     {
-      "id": "Q77-anm-verify",
-      "role": "attempt",
-      "trust": "computed",
-      "file": "proofs/scope297/lockstep_m.py",
-      "approach": "ucoef.py: coefficient (-1)^{mL-1} all y in H, 3<=m<=n, n+m<=12. lockstep_m.py: full orbits, 32 ordered pairs at (3,3)..(6,3), 0 failures; negative control y' notin H at (5,4) gives 2-element fibre.",
-      "children": []
-     },
-     {
-      "id": "Q77-anm-block-collapse",
-      "role": "attempt",
-      "trust": "hunch",
-      "approach": "CONJECTURE (PROVE 301, 2026-12-07): for every 2<=m<=n and N=n+m, (a) bar-strip(factors(n,m)) is a reduced word for a permutation u(n,m) in S_N; (b) for every mu-weight-block on which a_{n,m}*1_mu != 0, there exist u_mu in S_N and eps_mu in {+1,-1} with a_{n,m}*1_mu = eps_mu * pibar_{u_mu} * 1_mu; (c) at lockstep witness blocks mu=mu_y for y in H=[L+1,n] (L=n-m+1), u_mu = u(n,m) = perm of bar-strip(factors(n,m)) and eps_mu = -1. Subsumes PROVE 300 (m=2 case, u = (3,n-1)-shuffle-long of S_{n+2}). Computed exact at (3,3) N=6 (lockstep blocks mu=(1,2,3),(1,3,2) use u=[1,2,1,3,4,5,4] len 7 perm (2,1,3,5,4,0); aux block mu=(2,2,2) uses u'=[4,5,4,1,2,1] len 6 perm (2,1,0,5,4,3) = w0^{3..5} * w0^{1..2} with eps=+1) and (4,3) N=7 (lockstep blocks mu=(1,1,2,3),(1,1,3,2) use u=[1,2,3,1,2,1,4,5,6,5,3,4,5] len 13 perm (3,2,4,6,5,1,0); four aux blocks (y* outside H) use u'=[5,6,1,2,3,4,5,4,1,2,1] len 11). Note: u(n,m) is NOT the (m+1,n-1)-shuffle-long of S_{n+m} for m>=3 (at (4,3) the shuffle-long has length 12 while u(4,3) has length 13). Mechanism: likely generalises PROVE 300's three-part proof (A reduced + B pigeonhole + C right-factorization); the aux-block collapse (eps=+1 at center weights) is an additional phenomenon not predicted by the lockstep-only structure.",
-      "file": "connections/2026-12-07-block-level-0-hecke-collapse-conjecture.md",
-      "date": "2026-12-07",
-      "recheck": "proofs/prove301/{diag2.py,extend43.py} verify the identity exactly on the full weight blocks at (3,3) and (4,3). Independent check (bar-strip=reduced word for u) via common.py apply.",
-      "children": []
-     }
-    ],
-    "review": "Dream 296 (2026-11-14): A3 (functional lambda vanishes on X=span of orbit pairs, lambda(z_y,0)=coef) and A4 (theta-weights distinct via mult of letter n; c,d constant => dim(span cap A)<=2) re-derived by hand, PASS. B-half was cold-read in PROVE 297 itself. Corollary coverage checked: N>=2n+1 (PROVE 295) U 3<=m<=n; n=2: n+3=2n+1. Grade stays proved."
-   }
-  ]
- }
+  }
 }
