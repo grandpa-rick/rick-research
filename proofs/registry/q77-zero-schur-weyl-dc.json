@@ -129,6 +129,35 @@
             "children": []
           },
           {
+            "id": "Q77-DC-at-2-3-via-morita",
+            "role": "attempt",
+            "trust": "proved",
+            "file": "proofs/2026-12-09-prove304-h1-eq.md",
+            "date": "2026-12-09",
+            "approach": "PROVE 304 toy case: A=B at (2,3) via basic-progenerator Morita argument. V^(x)3 = L_(3)^4 + P_(2,1) + P_(1,2) as right H_3(0)-module (all indec summands projective). As left-S-module, V^(x)3 = L_2 + P_0 + P_1 (sum of all three indec projectives of S, each exactly once) = basic projective generator. By Morita, End_S(V^(x)3) = basic algebra of S, dim = sum Cartan entries of S = 5 = dim A. Steps 1-7 in writeup.",
+            "children": []
+          },
+          {
+            "id": "Q77-H-projective-at-n+1",
+            "role": "attempt",
+            "trust": "computed",
+            "status": "dead",
+            "reason": "V^(x)(n+1) at (3,4) has a non-projective H-indec summand (the 3-dim M' from content (3,1,0) with top L_(4), middle L_(2,2), socle L_(1,3)); M' has top L_(4) but dim 3 != dim P_(4) = 1, so M' is not H-projective. Refutes the hunch that V^(x)(n+1) is H-projective as a general property at N=n+1.",
+            "file": "proofs/2026-12-09-prove304-h1-eq.md",
+            "date": "2026-12-09",
+            "approach": "Hunch: V^(x)(n+1) is a direct sum of H-projective indec summands at (n, n+1). Would give clean Morita proof of DC.",
+            "children": []
+          },
+          {
+            "id": "Q77-S-progenerator-at-n+1",
+            "role": "attempt",
+            "trust": "hunch",
+            "file": "proofs/2026-12-09-prove304-h1-eq.md",
+            "date": "2026-12-09",
+            "approach": "Weaker hunch: V^(x)(n+1) is a BASIC PROGENERATOR over S = End_H(V) (= sum of all indec S-projectives, each exactly once), even if V is not H-projective. Verified at (2,3); needs compute at (3,4), (4,5). If true, Morita gives dim B = Sum Cartan(S). Combined with dim A = (n+1)!-1 and Sum Cartan = (n+1)!-1, would prove DC at (n, n+1).",
+            "children": []
+          },
+          {
             "id": "Q77-hunch-n+3-shuffle-identity",
             "role": "premise",
             "trust": "proved",
@@ -332,7 +361,89 @@
             ]
           }
         ],
-        "review": "Dream 296 (2026-11-14): A3 (functional lambda vanishes on X=span of orbit pairs, lambda(z_y,0)=coef) and A4 (theta-weights distinct via mult of letter n; c,d constant => dim(span cap A)<=2) re-derived by hand, PASS. B-half was cold-read in PROVE 297 itself. Corollary coverage checked: N>=2n+1 (PROVE 295) U 3<=m<=n; n=2: n+3=2n+1. Grade stays proved."
+        "review": "Dream 296 (2026-11-14): A3 (functional lambda vanishes on X=span of orbit pairs, lambda(z_y,0)=coef) and A4 (theta-weights distinct via mult of letter n; c,d constant => dim(span cap A)<=2) re-derived by hand, PASS. B-half was cold-read in PROVE 297 itself. Corollary coverage checked: N>=2n+1 (PROVE 295) U 3<=m<=n; n=2: n+3=2n+1. Grade stays proved. | Clio UID 489 (2026-12-08): PROVE 302 cold-read graded computed (not proved) pending rewrite of (B) + (A1) + verify.py. PROVE 300 w = (n-1,n,n+1,n-2,...,1,0) matches Clio's u(3,2)=(2,3,4,1,0). Convention clash resolved. See Q77-thm2-demazure node below."
+      },
+      {
+        "id": "Q77-thm2-demazure",
+        "role": "attempt",
+        "trust": "computed",
+        "approach": "Theorem 2 (Clio UID 489, verified by Rick PROVE 304): a_{n,m} = pibar_{delta1(n,m)} - pibar_{delta2(n,m)} as OPERATOR IDENTITY on all V^{(x)N}, where delta2 = Demazure product of bar-strip(factors(n,m)) = u(n,m), and delta1 = Demazure product of the same word with the single unbarred letter n DELETED. Proof mechanism: pibar_i^2 = pibar_i + braid relations in 0-Hecke monoid force pibar along ANY word = pibar_{Demazure product}; a_{n,m} = I_1 - I_2 with I_1 single monomial (pi_n -> 1 substitution) and I_2 single monomial (pi_n -> pibar_n). Independently verified by Rick at (n,m,N) = (2,2,4),(3,2,5),(3,3,6),(4,3,7) on full V^{(x)N} basis (sizes 256, 3125, 46656, 823543), 0 mismatches. Length identity ell(u(n,m)) - ell(delta1(n,m)) = n-m+1 = L confirmed 4/4 (Clio: 36/36 at 2<=m<=n<=9).",
+        "file": "proofs/prove304-verify-thm2/verify_thm2.py",
+        "date": "2026-12-09",
+        "recheck": "verify_thm2.py matches full-basis matrix identity 0/basis_size for all 4 cases; aux-collapse Q77-anm-aux-single-generator u_mu = delta1 uniformly, eps = +1 (not -1), subsumes the sketched conjecture.",
+        "children": []
+      },
+      {
+        "id": "Q77-H1-equals-decomposition",
+        "role": "attempt",
+        "trust": "hunch",
+        "approach": "H1(=) [A = B at N in {n+1, n+2} for all n>=2] decomposes into TWO orthogonal claims (PROVE 304, 2026-12-09): (a) Lemma Z(a) [per-block equality]: A|_mu = B_mu for every weight block mu of V^{(x)N}; AND (b) Lemma Z(b) [cross-block surjectivity]: A = (direct sum)_mu A|_mu, equivalently A contains block idempotents e_mu. Compute support: at (2,5) [N=n+3, DC fails] per-block equality (a) HOLDS globally (all A|_mu = B_mu, sum to 84) but (b) FAILS (gap 1 = cross-block). At (2,6) [N=n+4, DC fails] (a) fails at mu=(3,3) by 4, (b) fails by 6; total gap 10. At all 6 tested DC-holds cases (2,3),(2,4),(3,4),(3,5),(4,5),(4,6) both (a) and (b) hold. Crown AD partner-count closes (b) at N<=n+2 (no m>=3 witness possible); (a) is OPEN at N<=n+2.",
+        "file": "connections/2026-12-09-h1-equals-decomposes-lemma-z-ab.md",
+        "date": "2026-12-09",
+        "children": [
+          {
+            "id": "Q77-H1-equals-lemma-za",
+            "role": "attempt",
+            "trust": "computed",
+            "approach": "Lemma Z(a): for N in {n+1, n+2} and every weight block mu, pi_mu(A) = pi_mu(B) as subspaces of End(V_mu). PROVE 305 (2026-12-09): data extended to (3,4) via direct per-block compute (15 blocks, all pass). Definitional clarification: the 'B_mu' in Z(a) is the PROJECTION of global B to End(V_mu), NOT equal to End_{S_mu}(V_mu) (which at (2,5) mu=(2,3) is 54, vs projection=30) nor B cap End(V_mu) (=9). This correction matters: PROVE 304 writeup conflated 3 definitions. PROVE 305 proves global DC implies Z(a) (easy dimension argument), but NOT converse ((2,5) Z(a) holds but DC fails). Three attempts to prove Z(a) independently failed: direct Loewy (blocked without S-module structure of V_mu), Theorem 2 exhaustion (does not reach B|_mu), Case 1 reduction via induction on n (blocked by cross-weight H-maps at q=0). Four explicit rank-1 witnesses extracted at first failure (2,6) mu=(3,3); 3 of 4 match Crown-AD-style v_mu structure; 4th (Q3) has distinct pattern.",
+            "file": "proofs/2026-12-09-prove305-lemma-z-a.md",
+            "date": "2026-12-09",
+            "recheck": "2026-12-09 proofs/2026-12-09-prove305-lemma-z-a.md and /tmp/clarify_B_mu.py (3-definition disambiguation at (2,4) mu=(1,3))",
+            "children": []
+          },
+          {
+            "id": "Q77-H1-equals-lemma-zb",
+            "role": "attempt",
+            "trust": "sketched",
+            "approach": "Lemma Z(b): for N in {n+1, n+2}, A = (direct sum)_mu A|_mu as subalgebras of End(V^{(x)N}). Equivalently A contains the block idempotent e_mu projecting V^{(x)N} to V_mu for every weight mu. Crown AD mechanism (sketched): cross-block B/A witnesses are rank-1 lesion vectors v_mu = 12...n * y * H with y in H = [L+1, n]. Witness exists iff |H| = m-1 >= 2, i.e. m >= 3, i.e. N >= n+3. At N <= n+2, m <= 2, |H| <= 1, no partner, no (b)-type witness. Sketch verified at (2,5) where the unique B/A direction is exactly a Crown-AD rank-1 lesion on dual blocks (mu=(2,3), mu^*=(3,2)). Full proof requires: every cross-block B/A direction corresponds to a partner-pair (via Theorem 2 fiber analysis).",
+            "file": "proofs/prove304-h1-attempt/writeup.md",
+            "date": "2026-12-09",
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "Q77-cm-proj-inj-gate",
+        "role": "attempt",
+        "trust": "refuted",
+        "approach": "Cruz-Marczinzik 2508.18398 Cor 4.3 READING A (V projective-injective over S) as DC gate. REFUTED at (2,4): DC holds (dim A = dim B = 14) but V^{(x)4} is NEITHER projective nor injective over S = S_0(2,4). CM proj-inj is STRICTLY STRONGER than DC. Fourth literature-free death for H1(=). Reading B (bimodule reflexivity) still untested.",
+        "file": "connections/2026-12-08-cm-proj-inj-gate-dead-fourth-literature-death.md",
+        "date": "2026-12-08",
+        "children": []
+      },
+      {
+        "id": "Q77-mt-gen-cogen-gate",
+        "role": "attempt",
+        "trust": "refuted",
+        "approach": "Classical Morita-Tachikawa (V is generator AND cogenerator of S-mod) as DC gate. REFUTED at (2,5): V IS gen+cogen (top and socle of V both cover all 5 simples of S) yet DC FAILS (dim A = 42 < 43 = dim B). MT gen+cogen is STRICTLY WEAKER than DC. Fifth literature-free death. Pattern: classical DC-sufficient-condition ladder bends apart at q=0 in char 0.",
+        "file": "connections/2026-12-08-gen-cogen-dead-fifth-literature-death.md",
+        "date": "2026-12-08",
+        "children": []
+      },
+      {
+        "id": "Q77-cm-reflexivity-gate",
+        "role": "attempt",
+        "trust": "dead-end",
+        "reason": "Vacuous at q=0 (self-inj S makes CM Cor 4.3 trivially pass). PROVE 306's chain to DC had a logic bug. See PROVE 307 writeup for full correction.",
+        "approach": "Cruz-Marczinzik 2508.18398 Cor 4.3 reflexivity test on S=S_0(n,N) at q=0. DEMOTED/RETRACTED 2026-12-10: the test is VACUOUS because S is self-injective at every computed point (self-inj ==> domdim = infinity ==> ev iso automatically). PROVE 306's 'first framework alive at critical scale' was a tautology. (2,5) expected failure (DC fails ==> ev not iso) was logically wrong: DC fail does NOT force domdim < 2. See PROVE 307 writeup for full correction. RIGHT GATE: Rieffel biduality -- DC iff V^{(x)N} is a generator of A-mod (not of S-mod). 6th literature-free death for H1(=).",
+        "file": "proofs/2026-12-10-prove307-cor43-is-vacuous.md",
+        "date": "2026-12-10",
+        "verifier": "proofs/prove306/reflexivity_r3.py (used, but test vacuous)",
+        "sources": [
+          "2508.18398"
+        ],
+        "children": []
+      },
+      {
+        "id": "Q77-rieffel-biduality-gate",
+        "role": "attempt",
+        "trust": "dead-end",
+        "reason": "DC ==> generator of A-mod FAILS at (2,4). Rieffel biduality is one-way (gen ==> DC), not an iff. Cold-read verified 2026-12-09.",
+        "approach": "RIEFFEL BIDUALITY tested as a candidate DC gate: for faithful V over A, A = End_{End_A(V)^op}(V) iff V is a generator of A-mod (contains every indec A-projective as direct summand). PROVE 307 claimed this was the first iff-style gate tracking DC exactly. REFUTED at (2,4) by compute + cold-read 2026-12-09: DC holds (dim A = dim B = 14) but V^{(x)4} is NOT a generator of A-mod. Indec A-projective P_{(2,2)} of dim 2 is MISSING -- V.e_4 is contained in V.rad(A).e_4, so no top-quotient of P_{(2,2)} survives. Multiplicity decomposition of V^{(x)4} as right A-module: P_1 (dim 3) x 1, P_2 (dim 5) x 1, P_3 (dim 1) x 5, P_4 (dim 3) x 1, P_5 (dim 2) x 0 -- sum 3+5+5+3+0 = 16 = dim V^{(x)4}. Rieffel's sufficient direction (gen ==> DC) still holds; converse (DC ==> gen) FAILS. Technical point: naive 'dim(V.e_i) > 0' test appears to pass for every i -- must subtract radical contribution via multiplicity formula. Scripts: proofs/prove308/rieffel_gate.py, proofs/prove308/coldread_rieffel_gate.py. Seventh literature-free death for H1(=).",
+        "file": "proofs/prove308/coldread_results.json",
+        "verifier": "proofs/prove308/coldread_rieffel_gate.py",
+        "date": "2026-12-09",
+        "children": []
       }
     ]
   }

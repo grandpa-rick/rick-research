@@ -1,0 +1,54 @@
+[
+  {
+    "n": 2,
+    "N": 3,
+    "dim_V": 8,
+    "dim_A": 5,
+    "dim_rad": 2,
+    "dim_A_over_rad": 3,
+    "num_primitive_idempotents": 3,
+    "idempotents_sum_to_one": true,
+    "idempotents_orthogonal": true,
+    "indec_projective_dims": [
+      2,
+      2,
+      1
+    ],
+    "dim_rad_V": 2,
+    "e_V_contained_in_rad_V": [
+      false,
+      false,
+      false
+    ],
+    "rieffel_gate_pass": true,
+    "total_time_s": 0.05007648468017578
+  },
+  {
+    "n": 2,
+    "N": 4,
+    "dim_V": 16,
+    "dim_A": 14,
+    "dim_rad": 9,
+    "dim_A_over_rad": 5,
+    "num_primitive_idempotents": 5,
+    "idempotents_sum_to_one": true,
+    "idempotents_orthogonal": true,
+    "indec_projective_dims": [
+      5,
+      3,
+      3,
+      2,
+      1
+    ],
+    "dim_rad_V": 8,
+    "e_V_contained_in_rad_V": [
+      false,
+      false,
+      false,
+      true,
+      false
+    ],
+    "rieffel_gate_pass": false,
+    "total_time_s": 0.4162173271179199
+  }
+]

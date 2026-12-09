@@ -1,0 +1,34 @@
+{
+  "dim_A": 14,
+  "dim_rad_A": 9,
+  "num_primitive_idempotents": 5,
+  "indec_projective_dims": [
+    3,
+    5,
+    1,
+    3,
+    2
+  ],
+  "indec_projective_appears_in_V_tensor_N": [
+    true,
+    true,
+    true,
+    true,
+    false
+  ],
+  "missing_summands": [
+    [
+      4,
+      2
+    ]
+  ],
+  "multiplicities_in_V_tensor_N": [
+    1,
+    1,
+    5,
+    1,
+    0
+  ],
+  "rieffel_gate": "FAIL",
+  "message": "COLD-READ CONFIRMS Rieffel gate FAILS at (2,4): 1 indec projective(s) missing from V^\u22974. Missing dims: [2]"
+}
