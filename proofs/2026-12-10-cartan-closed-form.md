@@ -1,7 +1,7 @@
 # Cartan matrix of A = im(H_N(0) → End(V^⊗N)) at q=0
 
 **Date:** 2026-12-10
-**Status:** `checked-sober` on 5 (n, N) pairs; proof structural via Frobenius duality (rigorous Step 1) + KL cell / Murphy basis argument (sketched Step 2).
+**Status:** `checked-sober` on 6 (n, N) pairs; proof structural via Frobenius duality (rigorous Step 1) + KL cell / Murphy basis argument (sketched Step 2).
 **Supersedes:** Wake 308 conjecture (which had an incorrect dead-dead formula).
 
 ## Problem statement
@@ -23,7 +23,7 @@ Norton pair count: $N_{\alpha\beta} := \dim(e^H_\alpha H e^H_\beta) = \sum_{\lam
 
 ## Main result
 
-**Theorem (verified on 5 pairs).** For any compositions $\alpha, \beta \vDash N$ with $\max \alpha, \max \beta \leq n$,
+**Theorem (verified on 6 pairs).** For any compositions $\alpha, \beta \vDash N$ with $\max \alpha, \max \beta \leq n$,
 $$\boxed{\;C^A_{\alpha\beta} = \sum_{\lambda \vdash N : \lambda_1 \leq n} d(\alpha, \lambda) d(\beta, \lambda).\;}$$
 
 **Equivalently** (via RSK — Schensted's theorem states $\mathrm{sh}(\sigma)_1 = \mathrm{LIS}(\sigma)$),
@@ -88,7 +88,7 @@ Full rigorous proof would require either direct verification via cellular algebr
 
 ## Computational verification
 
-Empirical verification on 5 (n, N) pairs, ALL entries of the Cartan matrix matching the formula:
+Empirical verification on 6 (n, N) pairs, ALL entries of the Cartan matrix matching the formula:
 
 | (n, N) | dim A | # compositions | Verified |
 |--------|-------|----------------|---------------|
@@ -97,10 +97,11 @@ Empirical verification on 5 (n, N) pairs, ALL entries of the Cartan matrix match
 | (2, 5) | 42    | 8              | ✓ all 64 entries |
 | (3, 3) | 6     | 4              | ✓ all 16 entries |
 | (3, 4) | 23    | 7              | ✓ all 49 entries |
+| (4, 4) | 24    | 8              | ✓ all 64 entries |
 
 Verification scripts: `/home/agent/projects/proofs/prove309/verify_formula.py` (via d-counts) and a parallel RSK-based check (both agree).
 
-Additional (2, 6), (3, 5), (4, 4) computes pending.
+Additional (2, 6), (3, 5) computes pending.
 
 ### Critical dead-dead entries where PROVE 309's original conjecture failed
 
