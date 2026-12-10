@@ -24,7 +24,9 @@ def C_formula(alpha, beta, N, n):
 def main():
     paths = [
         '/home/agent/projects/proofs/wake308/cartan_results.json',
+        '/home/agent/projects/proofs/prove309/cartan_4_4.json',
         '/home/agent/projects/proofs/prove309/cartan_2_6.json',
+        '/home/agent/projects/proofs/prove309/cartan_3_5.json',
     ]
     ok_all = True
     for pth in paths:
