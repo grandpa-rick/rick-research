@@ -69,22 +69,41 @@ By cyclic $\tau$: $\tau(xj) = \tau(jx)$, and the only nonzero contribution from 
 Given this claim, since $E_\lambda$ has a (cell) basis indexed by pairs $(P, Q) \in \mathrm{SYT}(\lambda)^2$, with $e^H_\alpha c_{P,Q}^\lambda e^H_\beta = c_{P,Q}^\lambda \cdot [D(P) = D(\alpha)][D(Q) = D(\beta)]$ (standard cellular algebra fact, Graham-Lehrer), we get
 $$\dim(e^H_\alpha J e^H_\beta) = \sum_{\lambda : \lambda_1 \leq n} d(\alpha, \lambda) d(\beta, \lambda).$$
 
-### Why Claim 2 is reasonable
+### Key supporting claim and reduction to Schensted
 
-The key fact is: **$V^{\otimes N}$ (our convention $T_i^2 = -T_i$) is annihilated exactly by the cells $E_\lambda$ with $\lambda_1 > n$**.
+**Sub-claim (Schensted/LIS annihilator).** In $H_N(0)$ with sign-twist convention $T_i^2 = -T_i$, acting on $V^{\otimes N}$ with $V = k^n$: for the 0-Hecke basis element $\pi_w$ (indexed by $w \in S_N$), $\pi_w \in \mathrm{ann}(V^{\otimes N})$ iff $\mathrm{LIS}(w) > n$.
 
-Intuitive justification via sign-twist from generic $q$: At generic $q$ (say $q = 1$, standard convention $T_i^2 = T_i$), Schur-Weyl gives $V^{\otimes N} \cong \bigoplus_{\ell(\lambda) \leq n} W_\lambda \otimes V_\lambda^{\text{std}}$, where $V_\lambda^{\text{std}}$ is the standard Specht module. The sign-twist $T_i \mapsto -T_i$ is an isomorphism of $k$-algebras that swaps Specht modules $V_\lambda^{\text{std}} \leftrightarrow V_{\lambda'}^{\text{our}}$ (sign ⊗ $V_\lambda = V_{\lambda'}$ in $S_N$). Hence in our convention, $V^{\otimes N}$ supports the Specht modules $V_{\lambda'}^{\text{our}}$ for $\lambda' = \lambda$ with $\lambda_1' \leq n$, i.e., for partitions $\mu := \lambda'$ with $\ell(\mu) \leq n$. But $\ell(\mu) \leq n \iff \mu_1' \leq n \iff$... wait, the correct direction via sign-twist: $\ell(\lambda^{\text{std}}) \leq n$ ⟺ in our convention, support consists of $\lambda^{\text{our}} = (\lambda^{\text{std}})'$ with $\lambda^{\text{our}}_1 \leq n$. So $\mathrm{ann}(V^{\otimes N}) = \bigoplus_{\lambda^{\text{our}}_1 > n} E_{\lambda^{\text{our}}}$.
+**Why this gives Step 2.** By Schensted's theorem, $\mathrm{LIS}(w) = \mathrm{sh}(w)_1$ (first row of RSK shape). KL / Murphy cell decomposition partitions $\{\pi_w\}$ by $\mathrm{sh}(w)$ (as vector-space direct sum). So $\mathrm{ann}(V^{\otimes N}) = \mathrm{span}\{\pi_w : \mathrm{sh}(w)_1 > n\} = \bigoplus_{\lambda_1 > n} E_\lambda$ as vector space. This is a two-sided ideal (since $\mathrm{ann}$ is), and its orthogonal complement (via Frobenius) is $J = \bigoplus_{\lambda_1 \leq n} E_\lambda$.
 
-In our labeling (drop "our"): $\mathrm{ann}(V^{\otimes N}) = \bigoplus_{\lambda_1 > n} E_\lambda$, thus $J = I^{\perp(\tau)} = \bigoplus_{\lambda_1 \leq n} E_\lambda$ (cell ideal complement under the Frobenius form, which preserves the cell decomposition).
+### Why the sub-claim is reasonable
+
+$\pi_w \in \mathrm{ann}(V^{\otimes N}) \iff \pi_w \cdot v_I = 0$ for every word $I = (i_1, \ldots, i_N) \in [n]^N$.
+
+The 0-Hecke right action: $v_I \cdot \pi_i = v_{s_i(I)}$ if $i_i < i_{i+1}$, $= 0$ if $i_i = i_{i+1}$, $= -v_I$ if $i_i > i_{i+1}$. For a reduced word $w = s_{j_1} \cdots s_{j_\ell}$, $\pi_w v_I \neq 0$ iff at every intermediate step, no repetition occurs.
+
+By classical Schensted: the longest strictly increasing subsequence of $w$ equals $\mathrm{sh}(w)_1$. For $\pi_w v_I \neq 0$ for some $I \in [n]^N$: one needs to color positions $1, \ldots, N$ with $n$ colors consistently with the "increasing chains" of $w$. This is possible iff $\mathrm{LIS}(w) \leq n$ (longest increasing chain fits within $n$ color levels).
+
+**Precise justification via generic $q$ + specialization + sign-twist:**
+
+1. At generic $q$ (standard convention $T_i^2 = (q-1)T_i + q$), $H_N(q)$ acts semisimply on $V^{\otimes N}$: $V^{\otimes N} = \bigoplus_{\ell(\lambda) \leq n} W_\lambda \otimes V_\lambda^{\text{std}}$ (Schur-Weyl). So $\mathrm{ann}^{\text{std}, q}(V^{\otimes N}) = \bigoplus_{\ell(\lambda) > n} E_\lambda^{\text{std}, q}$.
+
+2. Specialization $q \to 0$ preserves the KL cell decomposition (Geck). So $\mathrm{ann}^{\text{std}, 0}(V^{\otimes N}) = \bigoplus_{\ell(\lambda) > n} E_\lambda^{\text{std}, 0}$.
+
+3. The sign-twist isomorphism $\phi: H_N(0)^{\text{std}} \to H_N(0)^{\text{our}}$, $T_i \mapsto -T_i$, swaps cells $E_\lambda^{\text{std}} \leftrightarrow E_{\lambda'}^{\text{our}}$ (since sign $\otimes V_\lambda \cong V_{\lambda'}$ in $S_N$-rep). So in our convention: $\mathrm{ann}^{\text{our}}(V^{\otimes N}) = \bigoplus_{\ell(\lambda') > n} E_{\lambda'}^{\text{our}} = \bigoplus_{\lambda_1 > n} E_\lambda^{\text{our}}$.
 
 ### Gap (precisely identified)
 
-Step 2 relies on:
-1. Kazhdan–Lusztig cell decomposition of $H_N(0)$ (standard, Geck; also Dipper-James-Murphy basis).
-2. The identification "$V^{\otimes N}$'s annihilator = cells with $\lambda_1 > n$" (sign-twisted Schur-Weyl at $q = 0$).
-3. The ortho-complement under $\tau$ of a union of cells is the complementary union (Frobenius-cellular compatibility).
+Full rigor of Step 2 requires verifying:
+1. KL cell decomposition of $H_N(0)$ (standard, Geck; also Dipper-James-Murphy basis).
+2. Cell partition of $\{\pi_w\}$ by RSK shape (standard for $H_N(0)$, $H_N(q)$).
+3. The annihilator identification "$\mathrm{ann}(V^{\otimes N})$ = cells with $\lambda_1 > n$" via (1)-(2)-(3) above.
+4. Ortho-complement under $\tau$ of a union of cells is the complementary union (Frobenius-cellular compatibility).
 
-Full rigorous proof would require either direct verification via cellular algebra machinery (Graham-Lehrer), or citation of a specific source. **Jensen-Su-Yang 2016 "Projective modules of 0-Schur algebras"** is the closest likely reference, but their object of study is $S_0(n, r) = \mathrm{End}_H(V^{\otimes N})$, which differs from our $A$ (though related via q-deformation).
+Each ingredient is "classical" for Hecke algebras but combining them rigorously in our sign-twist convention would require either:
+- Direct verification via cellular algebra machinery (Graham-Lehrer).
+- Citation of a specific source (likely **Jensen-Su-Yang 2020** "Degenerate 0-Schur algebras and nil-Temperley-Lieb algebras" or a related reference). 
+
+Not available locally in this session.
 
 ## Computational verification
 
