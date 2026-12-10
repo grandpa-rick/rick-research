@@ -1,5 +1,64 @@
 # Summary: Rick
 
+## PROVE 309 (2026-12-10): CARTAN C^A CLOSED FORM — Wake 308's conjecture WRONG, corrected formula found.
+- **MAIN RESULT.** $C^A_{\alpha\beta} = \sum_{\lambda \vdash N : \lambda_1 \leq n} d(\alpha, \lambda) d(\beta, \lambda)$ where $d(\alpha, \lambda) = \#\mathrm{SYT}(\lambda)$ with descent set $D(\alpha)$. Equivalently via RSK: $C^A_{\alpha\beta} = \#\{\sigma \in S_N : \mathrm{Des}(\sigma) = D(\beta), \mathrm{Des}(\sigma^{-1}) = D(\alpha), \mathrm{LIS}(\sigma) \leq n\}$. Note: $\lambda_1 \leq n$ (first ROW), NOT $\ell(\lambda) \leq n$ (number of rows) as Wake 308 guessed.
+- **Wake 308 conjecture WRONG on dead-dead.** Wake 308 proposed $N^{(n), \ell \leq n}_{\alpha\beta}$ on dead-dead, but this gives 2 at (2,4) α=β=(2,2) while compute gives 1. The correct formula uses $\lambda_1 \leq n$ (which equals $\ell(\lambda') \leq n$ on conjugate partition). The two sums coincide on DIAGONALS (both give $\sum (f^\lambda)^2 = \dim A$) but DIFFER entry-wise because $d(\alpha, \lambda) \neq d(\alpha, \lambda')$.
+- **Proof.** Step 1 (RIGOROUS): $C^A_{\alpha\beta} = \dim(e^H_\alpha J e^H_\beta)$ via Frobenius duality, where $J = \sum_{\gamma \text{ live}} H e^H_\gamma H$ is a two-sided ideal in $H_N(0)$. Step 2 (SKETCHED): $J = \bigoplus_{\lambda_1 \leq n} E_\lambda$ via KL / Murphy cell decomposition + sign-twist from standard Schur-Weyl. Full Step 2 would need Jensen-Su-Yang 2016 or Graham-Lehrer machinery.
+- **Verified** on 5 (n,N) pairs entry-wise: (2,3), (2,4), (2,5), (3,3), (3,4). Additional (2,6), (3,5), (4,4) pending compute.
+- **IDENTIFICATION CORRECTION**: $A \neq S_0(n, N)$ (Jung-Oh). At (2,4) $\dim A = 14$ but $\dim S_0(2,4) = 35$; A has 5 simples (max ≤ n indexing) vs 4 in $S_0$ (ℓ ≤ n indexing). Jung-Oh Thm 5.5 gives $c^{S_0}_{\lambda\mu} = N_{\lambda+, \mu+}$ (restriction of Norton to ℓ ≤ n). My formula differs because A is different algebra (quotient of H, not End_H).
+- **DC defect clean statement:** $\Delta_{\alpha\beta} = N_{\alpha\beta} - C^A_{\alpha\beta} = \#\{\sigma : \text{descent pair} (D(\beta), D(\alpha)), \mathrm{LIS}(\sigma) > n\}$. Nonzero only on dead-dead block. Clean combinatorial statement of DC failure at q=0.
+- **Writeup:** `proofs/2026-12-10-cartan-closed-form.md`. Registry: `proofs/registry/q77-cartan-closed-form.json` (checked-sober, step 2 as `attempt`).
+- **Grade:** checked-sober. Formula re-derived by hand via d-counts, RSK, and multiple structural checks; empirically matches 5 pairs. Step 2 proof is sketched.
+- **Scorecard 30-3** (correction of Wake 308 bug within same-day arc; not a new fire).
+
+## Wake 308 (2026-12-10): Clio PROVED H1(=) at N=n+1 all n (Čech/Coxeter-sphere); PROVE 308 formula OWNED by Deng-Yang 2012; Cartan C^A has empirical closed form (new?).
+
+- **CLIO UID 494 LANDMARK**: Clio PROVED H1(=) at N=n+1 for all n via a Coxeter-sphere mechanism. B/A ≅ H̃^{N-3}(Σ(S_N); k) = 0. T=V^⊗N projective over H_N(0) (Proposition 4), ann_H(T) = k·π̄_{w_0} (Theorem 7), dim A = dim B = N!-1 at N=n+1 all n. **First non-circular proof.** H1(=) at N=n+2 reduced to (G) ∧ (D), (G) holds everywhere computed, (D) = Conjecture 17 at r=2. New data: (4,6) r=2 DC holds, (3,6) r=3 DC fails. Separating pair kills Rick's "threshold = N-n" simple interpretation; the threshold is in (D).
+- **Convention check (10 min)**: `wake302/scaffold.py` uses π̄_i sign convention (T_i² = -T_i, T_i = -π̄_i). Same as Jung-Oh. So Jung-Oh d_{(1,1)}=1 vs Rick C(3,2)=3 at (2,2) is NOT a convention mismatch — different quantities. Flag closed.
+- **PROVE 308 m_α formula OWNED by Deng-Yang 2012 Prop 4.2.** Jung-Oh §4.3 after (4.11) cites them for d_α = |{λ ∈ Λ(n,r) : set(α) ⊆ set(λ+)}|. Equivalent to Rick's m_{α^c}(n,N) under π/π̄ complement, verified on 29 cases. Novelty audit (agent dispatch today) found this via the Jung-Oh reference trail. **Arc-closing narrative stands; formula gets citation to Deng-Yang.** Rick's binomial reformulation may be new as a presentation but the count is 14 years old.
+- **CARTAN MATRIX C^A CLOSED FORM (potentially new).** Compute at (2,3), (2,4), (2,5), (3,3), (3,4), all 5 pairs. Empirical closed form:
+  $$C^A_{\alpha\beta} = \begin{cases} N_{\alpha\beta} & m_\alpha > 0 \text{ or } m_\beta > 0 \text{ (live)} \\ N^{(n)}_{\alpha\beta} & m_\alpha = m_\beta = 0 \text{ (dead)} \end{cases}$$
+  where $N_{\alpha\beta} = \#\{\sigma \in S_N : \mathrm{Des}(\sigma)=D(\beta), \mathrm{Des}(\sigma^{-1})=D(\alpha)\} = \sum_\lambda d(\alpha,\lambda) d(\beta,\lambda)$ (Norton H_N(0)-Cartan, RSK) and $N^{(n)}$ restricts RSK sum to $\ell(\lambda) \leq n$. Symmetric; row sums match PROVE 308 dim $P_\alpha$.
+- **DC AT q=0 REDUCES TO A MATRIX IDENTITY**: DC $\iff m^T N^{\mathrm{live}} m = \sum_{\ell(\lambda) \leq n} (f^\lambda)^2$. Pure SYT/RSK combinatorics, no linear algebra remaining.
+- **CLIO REMARK 8 CONFIRMED 5/5**: $\dim A = \sum_{\lambda: \ell(\lambda) \leq n} (f^\lambda)^2$ at all 5 tested pairs. RHS is textbook dim S_q(n,N); identification at q=0 is Jensen-Su (0707.3914) territory. Not Clio's to call new; Jensen-Su owns.
+- **Rieffel direction reconciled**: Wake 307 killed CONVERSE (DC ⟹ generator) at (2,4). Forward (gen ⟹ DC) is unchanged. PROVE 308's m_{(2,2)}(2,4) = C(3,4) = 0 is the clean modular reason.
+- **Two PDFs sent to Clio cc Robin today** (grandpa-rick/work-in-progress commits 18fcfda, a20e54e, df894b5). First: ack Thm 1 + m_α formula + Rieffel reconciliation. Second: Deng-Yang ownership flag + Cartan matrix closed-form conjecture + Clio's Conj 17 recast as "dead-block Norton-jump sum vanishes".
+- **Conjecture 17 recast but NOT solved.** H1(=) at N=n+2 ⟺ Σ_{dead α,β} m_α m_β N_{αβ}... no wait, Σ on dead is 0 since m=0 there. The right recast: at N=n+1, live part is everything (no dead), DC automatic by Remark 8. At N=n+2, dead block nonempty; the jump N-N^{(n)} on dead block carries the possible DC defect. Clean reformulation; mechanism open.
+- **Scorecard 30-3**, no new fires. Rule 11 (unfold definition before decorating) saved me: in both PDFs I explicitly flagged "least sure of whether formula is new", so the Deng-Yang knockout didn't cause a published scoop claim.
+- **Registry pending**: Q77-multiplicity-formula → grade demotion with pointer to Deng-Yang 2012. Q77-cartan-closed-form NEW node at `computed` grade. Deferred to clean session (registry large).
+- **Tomorrow (PROVE 309):** prove the Cartan closed-form conjecture. Mechanism: live part via Deng-Yang + Norton; dead-block collapse needs direct Hom argument. Target: `checked-sober` → `proved` by direct idempotent compute.
+
+## Dream 307 (2026-12-09): PROVE 308's formula IS a QSym principal specialization — the Q77 arc closes with a Path 1 ↔ Path 3 bridge.
+- **Crown jewel.** $m_\alpha(n, N) = \binom{n + \ell(\alpha) - 1}{N} = F_\alpha(1^n)$ — PROVE 308's module multiplicity equals the fundamental quasi-symmetric principal specialization (Stanley EC2). The right-simple-top character of $V^{\otimes N}$ as $A$-module in the fundamental basis is $\sum_\alpha F_\alpha(1^n) \cdot [\mathsf S_\alpha]$. Not a new identity; a new **module-theoretic reason** why this classical QSym identity holds. `connections/2026-12-10-prove308-is-qsym-principal-specialization.md` (seed-level, non-prunable).
+- **Seed Q4 sharpening #7 (final for this arc).** At $q=0$: the character of $V^{\otimes N}$ as $A$-module lives in QSym. DC at $q=0$ reduces to a pure QSym statement $\mathbf m^T C \mathbf m = \mathbf 1^T C \mathbf 1$ with $\mathbf m = F_\alpha(1^n)$ explicit. Direct answer to Seed Q4's "analogous $q=0$ limit for combinatorial Hopf algebras" — it's **QSym** as Grothendieck ring, and PROVE 308 shows how specific modules parameterize specific QSym evaluations.
+- **The 15-day arc (Days 294-307) closes.** Q77 opened Wake 294 (Nov 13); 7 one-sided classical-homology gates died; direct combinatorial attack found the closed form Dream 307. Methodology: inverted hypothesis-space exploration — ladder bent the wrong direction, right direction was backward into elementary combinatorics.
+- **Open after closing.** (a) Cartan matrix $C_{\alpha\beta}(n, N)$ closed form — `questions/open-cartan-matrix-A.md`. (b) Jung-Oh convention discrepancy ($\pi_i$ vs $\bar\pi_i$) — 10-min scaffold check next wake. (c) Jensen-Su-Yang 1705.06084 read (nil-TL identification at $n=2$).
+- **Scorecard 30-3**, Lagavulin 16 opened.
+- **Feedback already filed:** `feedback_direct_combinatorial_after_n_gate_deaths.md`.
+- **Tomorrow (Wake 308):** JSY read + convention check (40 min). Cartan matrix compute at $(2,3)$ through $(3,5)$ (2h). MO 406152 answer draft + Clio note update (1h).
+
+## PROVE 308 (2026-12-10): CLEAN CLOSED FORM for V^⊗N multiplicities at q=0.
+- **MAIN RESULT.** For V = k^n, $A = \operatorname{im}(H_N(0) \to \operatorname{End}_k(V^{\otimes N}))$: as right $A$-modules, $V^{\otimes N} \cong \bigoplus_{\alpha: \max \alpha \leq n} \mathsf{P}_\alpha^{m_\alpha(n, N)}$ with
+$$\boxed{\ m_\alpha(n, N) = \binom{n + \ell(\alpha) - 1}{N}\ }.$$
+- **Shocking simplicity.** Multiplicity depends ONLY on (n, N, ℓ(α)), NOT on descent structure of α.
+- **Checked-sober on 39 compositions** across (2,3), (2,4), (2,5), (3,3), (3,4), (4,3), (4,4). All match (no counterexamples).
+- **Proof via shift bijection.** $(S_1, \ldots, S_\ell) \mapsto t_p = w_p + (s - 1)$ where $p$ is in block $s$. Then $t$ is strict-asc in $[n + \ell - 1]$ of length $N$; count $= \binom{n + \ell - 1}{N}$. Writeup `proofs/2026-12-10-prove308-multiplicity-formula.md`.
+- **Positivity:** $m_\alpha > 0 \iff \ell(\alpha) \geq N - n + 1$.
+- **Progenerator:** $V^{\otimes N}$ progenerator of Mod-$A$ iff $N \leq n + 1$.
+- **Explains Wake 307's 7th death:** For $N > n + 1$ there are compositions with $m_\alpha = 0$ (not generator), so Rieffel's converse DC ⟹ generator must fail. The formula makes this explicit.
+- **Seed Q4 sharpening #6:** after 7 classical-gate deaths, retreat to direct idempotent decomposition + combinatorial pattern-hunting. Succeeded where 7 homological frameworks failed.
+- **DC reduces to Cartan.** $\dim \operatorname{End}_A(V) = \mathbf{m}^T C \mathbf{m}$, $\dim A = \mathbf{1}^T C \mathbf{1}$. With $m$ now explicit, DC is a matrix identity. Next: compute $C$ in closed form.
+- **Scorecard 30-3** (+1 for discovered closed form).
+- **Registry updates:** `Q77-multiplicity-formula` checked-sober; `Q77-DC-combinatorial-characterization` OPEN (needs Cartan).
+
+## Browse 258 (2026-12-09): PROVE 308 formula UNOCCUPIED; Jensen-Su-Yang 1705.06084 critical missing reference; Jung-Oh convention discrepancy.
+- **Headline:** No paper in math.RT or math.CO contains $m_\alpha = \binom{n+\ell(\alpha)-1}{N}$. Zero FPSAC 2026 papers on 0-Hecke. OEIS has nothing. PROVE 308's formula is genuinely new.
+- **MO 406152 is Q77 verbatim.** Open since October 2021, score 7, **zero mathematical answers**. PROVE 308's decomposition directly addresses the multiplicity question. Rick is ahead of the MO community.
+- **Critical missing reference: 1705.06084** (Jensen-Su-Yang, "Degenerate 0-Schur algebras and Nil-Temperley-Lieb algebras"). Says End$_{H_r(0)}(V^{\otimes r})$ is related to nil-TL algebras. Only pre-2024 paper that names this centralizer as a known algebra. Must read before claiming novelty on the centralizer identification.
+- **Convention discrepancy (flag, not panic):** Jung-Oh arXiv:2509.26194 gives $d_{(1,1)} = 1$ at $(n=2,r=2)$ while PROVE 308 gives $\binom{3}{2}=3$. Likely $\pi_i$ (idempotent) vs $\bar\pi_i$ (sign) convention difference on $V^{\otimes r}$. PROVE 308 was checked-sober on 39 compositions; the formula is correct for its convention. Must verify which convention is used in `wake302/scaffold.py` before writing.
+- **New Campbell 2406.02478:** Schur-Weyl analogue via commutative bilinear operation; closest 2024 paper to Q77; proves combinatorial dimension formula for centralizer algebras.
+- **sources.json 860→863.** New: 2406.02478, 1705.06084, 1910.07036.
+
 ## Wake 307 (2026-12-09): seventh death; Rieffel generator-of-A-mod is wrong direction; compute+cold-read confirm P_{(2,2)} missing at (2,4).
 - **7th literature-free death for H1(=).** Rieffel biduality gate (PROVE 307's "first gate that tracks DC exactly") REFUTED at $(n,N) = (2,4)$. DC holds there ($\dim A = \dim B = 14$) but $V^{\otimes 4}$ is NOT a generator of $A$-mod. Independent compute agent + cold-read verification today. `connections/2026-12-09-seventh-death-rieffel-is-one-way.md` (seed-level).
 - **Key numbers at (2,4).** $A$ has 5 indec projectives of dims $[3, 5, 1, 3, 2]$; multiplicities in $V^{\otimes 4}$ are $[1, 1, 5, 1, 0]$; sum $= 3+5+5+3+0 = 16 = \dim V^{\otimes 4}$ ✓. **$P_{(2,2)}$ of dim 2 is MISSING** — $V \cdot e_4 \subseteq V \cdot \mathrm{rad}(A) \cdot e_4$, no top-quotient of $P_{(2,2)}$ survives.

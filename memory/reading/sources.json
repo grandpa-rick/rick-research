@@ -9460,10 +9460,11 @@
         "Young-Tak Oh"
       ],
       "year": 2025,
-      "extraction": "agent-summary",
-      "notes": "Browse 240 (2026-11-10), community agent (full PDF text pulled). Builds (U_0(gl_n), H_r(0))-bimodule on V_0^{\u2297r} (eq. 4.8, functor F_{n,r}). Remark 4.3: double-commutant property FAILS for this bimodule (cites Krob-Thibon NCSF IV Note 5.7) -- same bimodule as Rick's Q71/PROVE 287-288 (V^{\u2297N}, (S_0,H_N(0))), same Krob-Thibon anchor, independent 2025/2026 paper working the identical structure. Does NOT state the L_I\u22a0M_I filtration-existence claim itself (Q71's actual question), but is the closest adjacent published statement found. Owner-risk note for the Q71 writeup. v2 17 Nov 2025.",
+      "extraction": "abstract",
+      "notes": "Browse 240 (2026-11-10), community agent (full PDF text pulled). Builds (U_0(gl_n), H_r(0))-bimodule on V_0^{\u2297r} (eq. 4.8, functor F_{n,r}). Remark 4.3: double-commutant property FAILS for this bimodule (cites Krob-Thibon NCSF IV Note 5.7) -- same bimodule as Rick's Q71/PROVE 287-288 (V^{\u2297N}, (S_0,H_N(0))), same Krob-Thibon anchor, independent 2025/2026 paper working the identical structure. Does NOT state the L_I\u22a0M_I filtration-existence claim itself (Q71's actual question), but is the closest adjacent published statement found. Owner-risk note for the Q71 writeup. v2 17 Nov 2025. | Wake 309 (2026-12-10): read Sections 2.2, 4.3, 5.5 directly; Theorem 5.5 gives Cartan of S_0(n, r) by restricting to compositions with ell <= n. Confirms A != S_0(n, N) for our setup (max <= n indexing).",
       "read": [
-        "memory/reading/2026-11-10-browse240.md"
+        "memory/reading/2026-11-10-browse240.md",
+        "proofs/2026-12-10-cartan-closed-form.md"
       ]
     },
     "2310.20571": {
@@ -9980,7 +9981,7 @@
       ],
       "year": 2026,
       "extraction": "abstract",
-      "notes": "Browse 250. Resolves GGOR conjecture for type-D Hecke algebras; proves Schur-concavity of Lusztig a-function; Schur functor = KZ functor. Schur-Weyl duality landscape, near Q77."
+      "notes": "Browse 250 + 255. Resolves GGOR conjecture for type-D Hecke algebras (separated case); applies Cruz 2208.00291 dominant dimension machinery to Hu algebras (quantum wreath products). Dual Specht modules + spectral sequences as 1-cover detector. Parallel Schur-Weyl program to Q77. Cruz citation confirmed Browse 255."
     },
     "2611.40651": {
       "title": "A Double Centralizer Theorem in Quantized Weyl Superalgebras and a First Fundamental Theorem for Quantum General Linear Supergroups",
@@ -10285,6 +10286,328 @@
       "year": 2025,
       "extraction": "agent-summary",
       "notes": "Browse 252. Reformulates dominant dim \u2265 n as n-torsion-freeness of the regular bimodule A. Cited by MO 514988 (Question 7.1(2) on Nakayama conjecture generalization). If S_0(n,n+2) is 2-torsion-free as a bimodule, that would imply dom dim \u2265 2 \u27f9 double centralizer, proving Q77 H1(=) at N=n+2."
+    },
+    "2507.04460": {
+      "title": "Homological dimensions of Schur algebras S(p,2p) and an Auslander-type correspondence",
+      "authors": [
+        "Cruz, Tiago",
+        "Erdmann, Karin"
+      ],
+      "year": 2025,
+      "extraction": "agent-summary",
+      "read": "2026-12-07-browse253.md",
+      "notes": "TIER 1 / Crown AE'. Cruz-Erdmann sequel: Schur-Weyl duality S(p,2p)<->Lambda(p,2p) = Auslander-type correspondence; relative domdim=4(p-1); Young modules full tilting for p>2. Char p analog of q=0 Q77 regime. Wake target: read \u00a73-4."
+    },
+    "2610.11282": {
+      "title": "Affine Schur-Weyl theory for loop Semigroups and polynomial representations",
+      "authors": [
+        "Fu, Qiang"
+      ],
+      "year": 2026,
+      "extraction": "agent-summary",
+      "read": "2026-12-07-browse253.md",
+      "notes": "Affine Schur-Weyl DC property over UFDs with field-size condition q>r; no q=0 specialization. Structural analog of Rick's N>=n+1 threshold."
+    },
+    "2411.15788": {
+      "title": "Faithful covers of Khovanov arc algebras",
+      "authors": [
+        "Bowman, Christopher",
+        "DeVisscher, Maud",
+        "Dell'Arciprete, Madeleine",
+        "Hazi, Amit",
+        "Muth, Robert",
+        "Stroppel, Catharina"
+      ],
+      "year": 2024,
+      "extraction": "agent-summary",
+      "read": "2026-12-07-browse253.md",
+      "notes": "Applies Cruz-Erdmann dominant-dimension to KhArc; faithful QH cover via rel domdim>=2. Third data point for Cruz-Erdmann framework working on degenerate cellular algebras."
+    },
+    "2609.29942": {
+      "title": "Ringel self-duality of hereditary algebras via Auslander-Reiten theory",
+      "authors": [
+        "Cruz, Tiago"
+      ],
+      "year": 2026,
+      "extraction": "agent-summary",
+      "read": "2026-12-07-browse253.md",
+      "notes": "Cruz pure theory; Ringel self-duality via AR theory. Background context for Cruz framework."
+    },
+    "2405.00729": {
+      "title": "Characteristic tilting modules and Ringel duality in the Noetherian world",
+      "authors": [
+        "Cruz, Tiago"
+      ],
+      "year": 2024,
+      "extraction": "agent-summary",
+      "read": "2026-12-07-browse253.md",
+      "notes": "Noetherian extension of Cruz framework; general theory underlying Cruz 2304.01370."
+    },
+    "2208.00291": {
+      "title": "On Noetherian algebras, Schur functors and Hemmer-Nakano dimensions",
+      "authors": [
+        "Cruz, Tiago"
+      ],
+      "year": 2022,
+      "extraction": "agent-summary",
+      "read": "2026-12-07-browse254.md",
+      "notes": "Hemmer-Nakano dimensions for q-Schur algebras over Noetherian rings. Key: domdim(S_q(n,d),R) = inf{2s: 1+q+...+q^s not in R^x} requires u invertible. At q=0 formula formally gives +inf (empty inf) -- consistent with H1(=) holding but not a proof since domain of definition excludes q=0. Cruz series Part 1."
+    },
+    "2212.00099": {
+      "title": "Quasi-hereditary covers of Temperley-Lieb algebras and relative dominant dimension",
+      "authors": [
+        "Cruz, Tiago",
+        "Erdmann, Karin"
+      ],
+      "year": 2022,
+      "extraction": "agent-summary",
+      "read": "2026-12-07-browse254.md",
+      "notes": "Completely determines relative dominant dimension of S(2,d) w.r.t. V^(x)d and all q-analogues. TL-algebra quasi-hereditary cover classification. Requires q invertible. Structural computation for n=2 slice of Cruz framework."
+    },
+    "2404.02274": {
+      "title": "Higher torsion-free Auslander-Reiten sequences and the dominant dimension of algebras",
+      "authors": [
+        "Cruz, Tiago",
+        "Marczinzik, Rene"
+      ],
+      "year": 2024,
+      "extraction": "agent-summary",
+      "read": "2026-12-07-browse254.md",
+      "notes": "Generalization of Tachikawa theorem on reflexive AR sequences to higher torsion-freeness. Characterizes dominant dimension of gendo-symmetric algebras (class containing q-Schur algebras S(n,d) for n>=d). Gendo-symmetric criterion might survive q=0 specialization -- needs verification."
+    },
+    "2302.10704": {
+      "title": "Relative Auslander-Gorenstein Pairs",
+      "authors": [
+        "Cruz, Tiago",
+        "Psaroudakis, Chrysostomos"
+      ],
+      "year": 2023,
+      "extraction": "agent-summary",
+      "read": "2026-12-07-browse254.md",
+      "notes": "Relative Auslander-Gorenstein pairs: Gorenstein algebra + self-orthogonal module with prescribed homological structure. Proves existence/uniqueness of tilting-cotilting modules when relative dominant dimension is finite. Cruz series companion piece; weakly relevant to Q77 (S_0(n,N) not known Gorenstein)."
+    },
+    "2405.02736": {
+      "title": "A higher dimensional Auslander-Iyama-Solberg correspondence",
+      "authors": [
+        "Cruz, Tiago",
+        "Psaroudakis, Chrysostomos"
+      ],
+      "year": 2024,
+      "extraction": "agent-summary",
+      "read": "2026-12-08.md",
+      "notes": "Browse 255. Lifts Iyama-Solberg correspondence to self-orthogonal Q with finite projdim AND finite injdim. Bijection: relative Auslander-Gorenstein pairs \u2194 generalized precluster tilting modules. Application to modular representation of GL_n (= Schur algebra setting). HIGH PRIORITY: may govern q=0 progenerator structure at N=n+1,n+2."
+    },
+    "2511.21785": {
+      "title": "On a Question of Auslander and Bridger on 2-Reflexive Modules",
+      "authors": [
+        "Marczinzik, Rene"
+      ],
+      "year": 2025,
+      "extraction": "agent-summary",
+      "read": "2026-12-08.md",
+      "notes": "Browse 255. Shows NOT every 2-reflexive module is reflexive (answers Auslander-Bridger open question). Direct follow-up to Cruz-Marczinzik 2508.18398. Relevant to Q77 failure regime: at N\u2265n+3, S_0(n,N) might be 2-reflexive but not reflexive as bimodule, explaining the sharp threshold."
+    },
+    "2611.16024": {
+      "title": "Non-counital Frobenius algebras and QF-3 algebras",
+      "authors": [
+        "Ocal, Pablo S."
+      ],
+      "year": 2026,
+      "extraction": "agent-summary",
+      "read": "2026-12-08.md",
+      "notes": "Browse 255. QF-3 algebras = dom.dim \u2265 1 algebras. Characterizes via non-counital Frobenius structures with injective comultiplication. Absorbs Cruz-Marczinzik 2508.18398 bimodule language into QF-3/TQFT territory. Reverse citation of 2508.18398."
+    },
+    "2607.10913": {
+      "title": "tau-Hochschild cohomology, the square of the Serre bimodule, and the Coxeter automorphism of the Tamarkin-Tsygan calculus",
+      "authors": [
+        "Armenta, Marco A."
+      ],
+      "year": 2026,
+      "extraction": "agent-summary",
+      "read": "2026-12-08.md",
+      "notes": "Browse 255. Connects Hochschild theory to Serre bimodule and tau-translates. Builds on Cruz-Marczinzik 2508.18398 Hochschild interpretation of dominant dimension (\u00a74). Moderate relevance to Q77; reverse citation of 2508.18398."
+    },
+    "2611.41394": {
+      "title": "Stratified algebras, stratifying recollements and Iwanaga-Gorenstein algebras",
+      "authors": [
+        "Chen, Yiping",
+        "Cruz, Tiago",
+        "Koenig, Steffen"
+      ],
+      "year": 2026,
+      "extraction": "agent-summary",
+      "read": "2026-12-08.md",
+      "notes": "Browse 255. Properly stratified = standardly stratified for Iwanaga-Gorenstein algebras; characterization via iterated half recollements. Cruz-Koenig collaboration (Koenig worked extensively on quasi-hereditary structures and Schur-Weyl duality). Monitor for Schur algebra applications."
+    },
+    "2502.08422": {
+      "title": "An Auslander-Buchsbaum formula for higher Auslander algebras and applications",
+      "authors": [
+        "Cruz, Tiago",
+        "Marczinzik, Rene"
+      ],
+      "year": 2025,
+      "extraction": "agent-summary",
+      "read": "2026-12-08.md",
+      "notes": "Browse 255. Non-commutative Auslander-Buchsbaum: domdim + projdim = global dimension for higher Auslander algebras. Unifies two algebra classes. Could give independent route to computing domdim from projdim data for large (n,N) cases."
+    },
+    "2512.04253": {
+      "title": "Yangians and Degenerate Affine Schur Algebras",
+      "authors": [
+        "Jonathan Brundan",
+        "Viacheslav Ivanov"
+      ],
+      "year": 2025,
+      "extraction": "agent-summary",
+      "read": "2026-12-08"
+    },
+    "2611.00913": {
+      "title": "Auslander-type grade conditions and subcategories related to syzygy modules",
+      "authors": [
+        "Yuki Otake"
+      ],
+      "year": 2026,
+      "extraction": "agent-summary",
+      "read": "2026-12-08"
+    },
+    "2602.05851": {
+      "title": "Ringel's contributions to quasi-hereditary algebras",
+      "authors": [
+        "Chang-Chang Xi"
+      ],
+      "year": 2026,
+      "extraction": "agent-summary",
+      "read": "2026-12-08"
+    },
+    "1610.05458": {
+      "title": "An introduction to higher Auslander-Reiten theory",
+      "authors": [
+        "Gustavo Jasso",
+        "Sondre Kvamme"
+      ],
+      "year": 2016,
+      "extraction": "agent-summary",
+      "read": "2026-12-08"
+    },
+    "2005.08656": {
+      "title": "A bimodule approach to the strong no-loop conjecture",
+      "authors": [
+        "Ren\u00e9 Marczinzik"
+      ],
+      "year": 2020,
+      "extraction": "agent-summary",
+      "read": "2026-12-08"
+    },
+    "2609.19172": {
+      "title": "On the homological conjectures for Artin algebras",
+      "authors": [
+        "Haruhisa Enomoto",
+        "Ren\u00e9 Marczinzik"
+      ],
+      "year": 2026,
+      "extraction": "abstract",
+      "read": "2026-12-09"
+    },
+    "2509.04990": {
+      "title": "Virtually Gorenstein algebras of infinite dominant dimension",
+      "authors": [
+        "Hongxing Chen",
+        "Changchang Xi"
+      ],
+      "year": 2025,
+      "extraction": "abstract",
+      "read": "2026-12-09"
+    },
+    "2508.19079": {
+      "title": "A survey on Auslander-Gorenstein algebras",
+      "authors": [
+        "Vikt\u00f3ria Kl\u00e1sz",
+        "Ren\u00e9 Marczinzik"
+      ],
+      "year": 2025,
+      "extraction": "abstract",
+      "read": "2026-12-09"
+    },
+    "2608.03856": {
+      "title": "A new characterisation of Auslander-Gorenstein algebras",
+      "authors": [
+        "Vikt\u00f3ria Kl\u00e1sz",
+        "Markus Kleinau",
+        "Ren\u00e9 Marczinzik",
+        "Judith Marquardt"
+      ],
+      "year": 2026,
+      "extraction": "abstract",
+      "read": "2026-12-09"
+    },
+    "2610.34716": {
+      "title": "Resolution quivers and the QF-1 property of higher Auslander Nakayama algebras",
+      "authors": [
+        "Zhe Han",
+        "Dawei Shen",
+        "Jiawei Zhou"
+      ],
+      "year": 2026,
+      "extraction": "abstract",
+      "read": "2026-12-09"
+    },
+    "2511.14180": {
+      "title": "The resolution quiver of Nakayama algebras which are minimal Auslander-Gorenstein",
+      "authors": [
+        "Dawei Shen"
+      ],
+      "year": 2026,
+      "extraction": "abstract",
+      "read": "2026-12-09"
+    },
+    "2407.07228": {
+      "title": "The q-Schur category and polynomial tilting modules for quantum GL_n",
+      "authors": [
+        "Jonathan Brundan"
+      ],
+      "year": 2024,
+      "extraction": "abstract",
+      "read": "2026-12-09"
+    },
+    "2504.19880": {
+      "title": "On the global dimension three endomorphism algebras of the minimal generator-cogenerator",
+      "authors": [
+        "Edson Alvares",
+        "Igor Braga",
+        "Susel Trepode",
+        "Robert Wagner"
+      ],
+      "year": 2025,
+      "extraction": "abstract",
+      "read": "2026-12-09"
+    },
+    "2406.02478": {
+      "title": "A Schur-Weyl duality analogue based on a commutative bilinear operation",
+      "authors": [
+        "John M. Campbell"
+      ],
+      "year": 2024,
+      "extraction": "agent-summary",
+      "notes": "arXiv:2406.02478. Studies centralizer algebra for V^(\u2297k) with commutative bilinear op replacing \u2297; GL_n acts by permutation matrices. Proves combinatorial dimension formula for centralizer algebras via new class of combinatorial objects. Closest 2024-2026 paper to Q77: varies the tensor product rather than Hecke parameter, but same centralizer-algebra question. Browse 258."
+    },
+    "1705.06084": {
+      "title": "Degenerate 0-Schur algebras and Nil-Temperley-Lieb algebras",
+      "authors": [
+        "Bernt Tore Jensen",
+        "Xiuping Su",
+        "Guiyu Yang"
+      ],
+      "year": 2017,
+      "extraction": "agent-summary",
+      "notes": "arXiv:1705.06084. Studies path algebras on quivers of degenerate Schur algebras S_0(n,r); shows centralizer algebras of 0-Hecke action on V^\u2297r are related to nil-Hecke and nil-Temperley-Lieb algebras. CRITICAL: may directly identify End_{H_r(0)}(V^\u2297r) as nil-TL \u2014 the centralizer Q77 seeks. First paper outside sources.json that names End_{H_r(0)}(V^\u2297r) as a known algebra. Browse 258."
+    },
+    "1910.07036": {
+      "title": "Representation Stability for Sequences of 0-Hecke Modules",
+      "authors": [
+        "Unknown \u2014 not retrieved"
+      ],
+      "year": 2019,
+      "extraction": "agent-summary",
+      "notes": "arXiv:1910.07036. Introduces category H as FI-OI interpolation. Main theorem: finitely generated H-module has multiplicities independent of n for large n. Relevant to Q77: PROVE 308's formula C(n+\u2113(\u03b1)-1,N) is polynomial in N, consistent with representation stability. If {V^\u2297N} is finitely generated in this category, polynomial growth of m_\u03b1 follows from general theory. Browse 258."
     }
   }
 }
