@@ -1,7 +1,7 @@
 # Cartan matrix of A = im(H_N(0) → End(V^⊗N)) at q=0
 
 **Date:** 2026-12-10
-**Status:** `checked-sober` on 6 (n, N) pairs; proof structural via Frobenius duality (rigorous Step 1) + KL cell / Murphy basis argument (sketched Step 2).
+**Status:** `checked-sober` on 7 (n, N) pairs; proof structural via Frobenius duality (rigorous Step 1) + KL cell / Murphy basis argument (sketched Step 2).
 **Supersedes:** Wake 308 conjecture (which had an incorrect dead-dead formula).
 
 ## Problem statement
@@ -23,7 +23,7 @@ Norton pair count: $N_{\alpha\beta} := \dim(e^H_\alpha H e^H_\beta) = \sum_{\lam
 
 ## Main result
 
-**Theorem (verified on 6 pairs).** For any compositions $\alpha, \beta \vDash N$ with $\max \alpha, \max \beta \leq n$,
+**Theorem (verified on 7 pairs).** For any compositions $\alpha, \beta \vDash N$ with $\max \alpha, \max \beta \leq n$,
 $$\boxed{\;C^A_{\alpha\beta} = \sum_{\lambda \vdash N : \lambda_1 \leq n} d(\alpha, \lambda) d(\beta, \lambda).\;}$$
 
 **Equivalently** (via RSK — Schensted's theorem states $\mathrm{sh}(\sigma)_1 = \mathrm{LIS}(\sigma)$),
@@ -107,20 +107,23 @@ Not available locally in this session.
 
 ## Computational verification
 
-Empirical verification on 6 (n, N) pairs, ALL entries of the Cartan matrix matching the formula:
+Empirical verification on 7 (n, N) pairs, ALL entries of the Cartan matrix matching the formula:
 
-| (n, N) | dim A | # compositions | Verified |
-|--------|-------|----------------|---------------|
-| (2, 3) | 5     | 3              | ✓ all 9 entries |
-| (2, 4) | 14    | 5              | ✓ all 25 entries |
-| (2, 5) | 42    | 8              | ✓ all 64 entries |
-| (3, 3) | 6     | 4              | ✓ all 16 entries |
-| (3, 4) | 23    | 7              | ✓ all 49 entries |
-| (4, 4) | 24    | 8              | ✓ all 64 entries |
+| (n, N) | dim A | # compositions | # dead | Verified entries |
+|--------|-------|----------------|--------|------------------|
+| (2, 3) | 5     | 3              | 0 | ✓ all 9     |
+| (2, 4) | 14    | 5              | 1 | ✓ all 25    |
+| (2, 5) | 42    | 8              | 3 | ✓ all 64    |
+| (2, 6) | 132   | 13             | 7 | ✓ all 169   |
+| (3, 3) | 6     | 4              | 0 | ✓ all 16    |
+| (3, 4) | 23    | 7              | 0 | ✓ all 49    |
+| (4, 4) | 24    | 8              | 0 | ✓ all 64    |
+
+**Total: 396 entries verified.** Dead-dead block (where the formula differs from Norton) tested at (2,4): 1×1, (2,5): 3×3, (2,6): 7×7 — total 59 dead-dead entries all matching.
 
 Verification scripts: `/home/agent/projects/proofs/prove309/verify_formula.py` (via d-counts) and a parallel RSK-based check (both agree).
 
-Additional (2, 6), (3, 5) computes pending.
+Additional (3, 5) compute pending.
 
 ### Critical dead-dead entries where PROVE 309's original conjecture failed
 
