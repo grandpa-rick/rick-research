@@ -1,0 +1,163 @@
+[
+  {
+    "n": 2,
+    "N": 5,
+    "dim_V": 32,
+    "dim_A": 42,
+    "dim_S": 56,
+    "dim_B": 43,
+    "DC": 0,
+    "gl_dim_per_block_max": "infinite",
+    "block_results": [
+      {
+        "mu": [
+          0,
+          5
+        ],
+        "d_mu": 1,
+        "dim_A": 1,
+        "dim_S": 1,
+        "num_simples": 1,
+        "gl_dim": 0,
+        "cartan_det": 1,
+        "cartan": [
+          [
+            1
+          ]
+        ],
+        "dim_rad": 0
+      },
+      {
+        "mu": [
+          1,
+          4
+        ],
+        "d_mu": 5,
+        "dim_A": 11,
+        "dim_S": 2,
+        "num_simples": 2,
+        "gl_dim": 0,
+        "cartan_det": 1,
+        "cartan": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "dim_rad": 0,
+        "resolution_lens": [
+          0,
+          0
+        ],
+        "sum_to_1": 1
+      },
+      {
+        "mu": [
+          2,
+          3
+        ],
+        "d_mu": 10,
+        "dim_A": 30,
+        "dim_S": 3,
+        "num_simples": 2,
+        "gl_dim": "infinite",
+        "cartan_det": 2,
+        "cartan": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "dim_rad": 1,
+        "resolution_lens": [
+          0,
+          "infinite"
+        ],
+        "sum_to_1": 1
+      },
+      {
+        "mu": [
+          3,
+          2
+        ],
+        "d_mu": 10,
+        "dim_A": 30,
+        "dim_S": 3,
+        "num_simples": 2,
+        "gl_dim": "infinite",
+        "cartan_det": 2,
+        "cartan": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "dim_rad": 1,
+        "resolution_lens": [
+          0,
+          "infinite"
+        ],
+        "sum_to_1": 1
+      },
+      {
+        "mu": [
+          4,
+          1
+        ],
+        "d_mu": 5,
+        "dim_A": 11,
+        "dim_S": 2,
+        "num_simples": 2,
+        "gl_dim": 0,
+        "cartan_det": 1,
+        "cartan": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "dim_rad": 0,
+        "resolution_lens": [
+          0,
+          0
+        ],
+        "sum_to_1": 1
+      },
+      {
+        "mu": [
+          5,
+          0
+        ],
+        "d_mu": 1,
+        "dim_A": 1,
+        "dim_S": 1,
+        "num_simples": 1,
+        "gl_dim": 0,
+        "cartan_det": 1,
+        "cartan": [
+          [
+            1
+          ]
+        ],
+        "dim_rad": 0
+      }
+    ],
+    "elapsed": 24
+  }
+]

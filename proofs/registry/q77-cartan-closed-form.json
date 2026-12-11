@@ -1,12 +1,14 @@
 {
   "conjecture": "For A = im(H_N(0) -> End_k(V^{(x)N})) at q=0 (sign-twist T_i^2 = -T_i, V = k^n): C^A_{alpha, beta} = sum_{lambda vdash N, lambda_1 <= n} d(alpha, lambda) d(beta, lambda), where d(alpha, lambda) = #SYT(lambda) with descent set D(alpha). Equivalently via RSK: C^A_{alpha, beta} = #{sigma in S_N : Des(sigma) = D(beta), Des(sigma^{-1}) = D(alpha), LIS(sigma) <= n}. Supersedes Wake 308's conjectural formula (which was wrong on dead-dead block).",
-  "status": "proved",
+  "status": "computed",
   "date_opened": "2026-12-10",
   "date_proved": "2026-12-10",
+  "date_downgraded": "2026-12-11",
+  "downgrade_reason": "Wake 310 (Clio UID 500 review + Norton 1979 verification): Step 2 cellularity premise is FALSE. H_N(0) has 2^{N-1} simples (Norton 1979), not p(N) -- cannot be Graham-Lehrer cellular with partition-indexed cell datum. DHST 1010.3455 does NOT contain 'cellular' (verified by text search). Clio suggested repair via Norton 1979 (F1) descent-labeled partition-SYT basis + (F2) dominance-filtered two-sided ideals -- Norton 1979 verified NOT to contain either (basis is subset/composition-indexed; filtration is length-based, not dominance). Theorem STATEMENT remains endorsed 163/163 entries across 5 pairs by Clio's independent compute (computed trust level). PROOF has a genuine gap at Step 2. Grade: proved -> computed (statement is empirically secure; proof needs reconstruction).",
   "tree": {
     "id": "Q77-cartan-closed-form",
-    "approach": "Two-step proof: (1) C^A = dim(e^H_alpha J e^H_beta) via Frobenius-Perlis duality in the symmetric algebra H_N(0), where J = sum_{gamma live} He^H_gamma H. (2) Identify J = direct sum of cells E_lambda for lambda_1 <= n via direct combinatorial argument: (a) column-reading SYT of lambda with lambda_1 <= n has live descent composition; (b) for lambda_1 > n, descent bound |D(s)| <= N - lambda_1 (reading-word + Schensted) forces every SYT descent composition to have length < N - n + 1, hence not live. Cellularity of H_N(0) via Geck 2007 / DHST 2010.",
-    "trust": "proved",
+    "approach": "Two-step proof: (1) C^A = dim(e^H_alpha J e^H_beta) via Frobenius-Perlis duality in the symmetric algebra H_N(0), where J = sum_{gamma live} He^H_gamma H. (2) Identify J = direct sum of cells E_lambda for lambda_1 <= n via direct combinatorial argument: (a) column-reading SYT of lambda with lambda_1 <= n has live descent composition; (b) for lambda_1 > n, descent bound |D(s)| <= N - lambda_1 (reading-word + Schensted) forces every SYT descent composition to have length < N - n + 1, hence not live. Cellularity of H_N(0) via Geck 2007 / DHST 2010 -- FALSIFIED by Wake 310. Status: Step 1 rigorous, Step 2 gap-with-sketch-only.",
+    "trust": "computed",
     "file": "proofs/2026-12-10-cartan-closed-form.md",
     "recheck": {"date": "2026-12-10", "path": "proofs/2026-12-10-cartan-closed-form.md"},
     "sources": [
@@ -24,8 +26,8 @@
       {
         "id": "Q77-cartan-step2-cells",
         "role": "premise",
-        "trust": "proved",
-        "approach": "Step 2 PROVED 2026-12-10 via direct combinatorial argument (NOT via sign-twist specialization). Cellularity of H_N(0) (Geck 2007, DHST 2010). Characterization: E_lambda subset J iff lambda_1 <= n, proved by: (Direction <=) column-reading SYT of lambda yields alpha(s) with max <= lambda_1 <= n and ell = N - lambda_1 + 1 >= N - n + 1, live. (Direction =>) descent bound |D(s)| <= N - lambda_1 for any SYT s of shape lambda (reading-word + Schensted: N - LIS(permutation) bounds descents; applied to rho(s)^-1 which has LIS = lambda_1 and D(rho^-1) = D(s)) implies ell(alpha(s)) < N - n + 1 when lambda_1 > n, so alpha(s) not live. Cellular algebra fact dim(e_alpha E_lambda e_beta) = d(alpha,lambda) d(beta,lambda) closes the Cartan formula.",
+        "trust": "sketched",
+        "approach": "Step 2 RETRACTED to sketched 2026-12-11. Previous approach cited cellularity of H_N(0) (Geck 2007, DHST 2010) with partition-indexed cell data -- FALSE (H_N(0) has 2^{N-1} simples, DHST contains no 'cellular' claim). Clio's suggested Norton 1979 repair ALSO fails (Norton's basis is subset/composition-indexed, Norton's filtration is length-based). Characterization 'E_lambda subset J iff lambda_1 <= n' remains conjecturally true but has no secured algebraic framework. The two combinatorial sub-lemmas (max alpha(s) <= lambda_1; |D(pi)| <= N - LIS(pi)) are PROVED and endorsed by Clio. The missing piece: a partition-indexed, dominance-filtered two-sided ideal structure on H_N(0), OR an alternative route via Schur-Weyl kernel = ideal spanned by sign-twist-KL-cells with lambda_1 > n (candidate reference: Jensen-Su-Yang 1312.5487 or Jung-Oh 2509.26194 adapted via dagger involution).",
         "file": "proofs/2026-12-10-cartan-closed-form.md",
         "children": []
       },
