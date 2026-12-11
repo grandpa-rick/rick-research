@@ -1,11 +1,12 @@
 {
   "conjecture": "For A = im(H_N(0) -> End_k(V^{(x)N})) at q=0 (sign-twist T_i^2 = -T_i, V = k^n): C^A_{alpha, beta} = sum_{lambda vdash N, lambda_1 <= n} d(alpha, lambda) d(beta, lambda), where d(alpha, lambda) = #SYT(lambda) with descent set D(alpha). Equivalently via RSK: C^A_{alpha, beta} = #{sigma in S_N : Des(sigma) = D(beta), Des(sigma^{-1}) = D(alpha), LIS(sigma) <= n}. Supersedes Wake 308's conjectural formula (which was wrong on dead-dead block).",
-  "status": "checked-sober",
+  "status": "proved",
   "date_opened": "2026-12-10",
+  "date_proved": "2026-12-10",
   "tree": {
     "id": "Q77-cartan-closed-form",
-    "approach": "Two-step proof: (1) C^A = dim(e^H_alpha J e^H_beta) via Frobenius-Perlis duality in the symmetric algebra H_N(0), where J = sum_{gamma live} He^H_gamma H. (2) Identify J = direct sum of KL/Murphy cells E_lambda for lambda_1 <= n. Cellular algebra fact: dim(e^H_alpha E_lambda e^H_beta) = d(alpha, lambda) d(beta, lambda).",
-    "trust": "checked-sober",
+    "approach": "Two-step proof: (1) C^A = dim(e^H_alpha J e^H_beta) via Frobenius-Perlis duality in the symmetric algebra H_N(0), where J = sum_{gamma live} He^H_gamma H. (2) Identify J = direct sum of cells E_lambda for lambda_1 <= n via direct combinatorial argument: (a) column-reading SYT of lambda with lambda_1 <= n has live descent composition; (b) for lambda_1 > n, descent bound |D(s)| <= N - lambda_1 (reading-word + Schensted) forces every SYT descent composition to have length < N - n + 1, hence not live. Cellularity of H_N(0) via Geck 2007 / DHST 2010.",
+    "trust": "proved",
     "file": "proofs/2026-12-10-cartan-closed-form.md",
     "recheck": {"date": "2026-12-10", "path": "proofs/2026-12-10-cartan-closed-form.md"},
     "sources": [
@@ -22,9 +23,9 @@
       },
       {
         "id": "Q77-cartan-step2-cells",
-        "role": "attempt",
-        "trust": "sketched",
-        "approach": "Step 2 (sketched proof attempt, not load-bearing for 'checked-sober'): J has the cell decomposition J = direct_sum_{lambda_1 <= n} E_lambda. Justification: sign-twist relation between standard T_i^2 = T_i and our T_i^2 = -T_i conventions swaps cells E_lambda <-> E_{lambda'}. At generic q (standard convention), Schur-Weyl gives ann(V^{(x)N}) = union of cells with ell(lambda) > n. Specializing to q=0 and sign-twisting gives ann = union of cells with lambda_1 > n in our convention. GAP: formal verification of cell specialization and sign-twist on KL/Murphy basis requires citing specific results on cellular algebra structure of H_N(0) and/or the corresponding compatibility.",
+        "role": "premise",
+        "trust": "proved",
+        "approach": "Step 2 PROVED 2026-12-10 via direct combinatorial argument (NOT via sign-twist specialization). Cellularity of H_N(0) (Geck 2007, DHST 2010). Characterization: E_lambda subset J iff lambda_1 <= n, proved by: (Direction <=) column-reading SYT of lambda yields alpha(s) with max <= lambda_1 <= n and ell = N - lambda_1 + 1 >= N - n + 1, live. (Direction =>) descent bound |D(s)| <= N - lambda_1 for any SYT s of shape lambda (reading-word + Schensted: N - LIS(permutation) bounds descents; applied to rho(s)^-1 which has LIS = lambda_1 and D(rho^-1) = D(s)) implies ell(alpha(s)) < N - n + 1 when lambda_1 > n, so alpha(s) not live. Cellular algebra fact dim(e_alpha E_lambda e_beta) = d(alpha,lambda) d(beta,lambda) closes the Cartan formula.",
         "file": "proofs/2026-12-10-cartan-closed-form.md",
         "children": []
       },
@@ -32,7 +33,7 @@
         "id": "Q77-cartan-verification",
         "role": "attempt",
         "trust": "computed",
-        "approach": "Empirical verification: formula matches observed Cartan at ALL entries for 5 pairs: (n,N) = (2,3), (2,4), (2,5), (3,3), (3,4). Additional pairs (2,6), (3,5), (4,4) pending compute.",
+        "approach": "Empirical verification: formula matches observed Cartan at ALL entries for 7 pairs = 396 entries: (n,N) = (2,3), (2,4), (2,5), (2,6), (3,3), (3,4), (4,4). (2,6) includes 7x7 dead-dead block (59 dead-dead entries total across pairs), the strongest adversarial test. (3,5) pending compute.",
         "file": "proofs/prove309/verify_formula.py",
         "verifier": "proofs/prove309/verify_formula.py (d-count) + parallel RSK check",
         "children": []
